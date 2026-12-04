@@ -1,3 +1,8 @@
 version https://git-lfs.github.com/spec/v1
-oid sha256:d324586879a81444e3f2f959db2272d17466aab66d7c9618eec2b5432d2fdbf6
-size 174
+oid sha256:5809827101d8d3d16ddf934f1beda23b98757dceca01b4c139c9d759c250ae9b
+size 218
+*.png !text !filter !merge !diff
+*.jpg !text !filter !merge !diff
+*.jpeg !text !filter !merge !diff
+*.gif !text !filter !merge !diff
+*.svg !text !filter !merge !diff
