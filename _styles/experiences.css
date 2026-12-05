@@ -1,3 +1,192 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3cdc5c78c720d212c84ff7406f1d85e7b9278c57f161e06db67661aa3cecbe6c
-size 3491
+.experiences {
+  position: relative;
+  padding: 2rem 0 4rem;
+  background: transparent;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.filters input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--gray4);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.experience-sidebar {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.experience-filter-group + .experience-filter-group {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--gray4);
+}
+
+.experience-filter-group h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.3rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  font-weight: 700;
+  color: var(--white);
+}
+
+.experience-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.experience-filter-option {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.6rem;
+  text-align: left;
+  line-height: 1.25;
+  width: fit-content !important;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.experience-filter-option:hover,
+.experience-filter-option--active {
+  background: var(--blue);
+  color: #fff;
+}
+
+.experience-content {
+  min-width: 0;
+}
+
+.company-group {
+  max-width: none;
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.experience-empty-state {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--white);
+  color: var(--gray);
+  text-align: center;
+}
+
+.company-header {
+  margin-bottom: 1rem;
+}
+
+.company-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--white);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.company-header p {
+  color: var(--white);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  max-width: 282px;
+  gap: 0.75rem;
+  padding: 2.5rem;
+  background: url('../_media/marco-2.png') no-repeat center;
+  background-size: 100% 100%;
+}
+
+.card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.card p {
+  color: var(--gray);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  max-height: 90px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--black);
+  font-size: 0.82rem;
+}
+
+.tag--active {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .experience-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-sidebar {
+    position: static;
+    max-height: none;
+  }
+}

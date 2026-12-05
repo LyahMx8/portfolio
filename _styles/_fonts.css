@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:67cf4bb71166a99abf58c3850d8f544e90b6e46d16ea72d259ea1dd09a5a13e4
-size 332
+@import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans:ital,wght@0,100;0,300;0,500;0,700;0,900;1,100;1,300;1,500;1,700;1,900&display=swap');
+
+:root{
+	--font-sans: 'Noto Sans', sans-serif;
+	--emoji: 'Noto Color Emoji', sans-serif;
+	--serif: Georgia, Cambria, "Times New Roman", Times, serif;;
+}
