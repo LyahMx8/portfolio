@@ -2,7 +2,7 @@ const experiences = [
   {
     "id": "exp_7",
     "company": "EPAM Neoris",
-    "logo": "_media/empresas/neoris-epam-white.png",
+    "logo": "./_media/empresas/neoris-epam-white.png",
     "position": "Sr. Frontend Developer (Multi-Client Portfolio)",
     "period": { "start": "2024-07-01", "end": "2026-02-01" },
     "location": "Bogotá, Distrito Capital, Colombia · Híbrido",
@@ -12,28 +12,31 @@ const experiences = [
       {
         "id": "proj_101",
         "name": "NorthStar Bluescope",
+        "logo": "./_media/empresas/northstar.svg",
         "featured": true,
         "showcase": true,
         "description": "Arquitectura desde cero (greenfield) de la aplicación Sales Planning para optimizar la compra, planificación y logística de acero a gran escala, con UI pixel-perfect, micro-interacciones CSS avanzadas e integración en tiempo real con APIs REST .NET.",
         "dates": { "start": "2025-01-01", "end": "2025-12-01" },
-        "mediaFolder": "_media/projects/Sales-Plan",
+        "mediaFolder": "./_media/projects/Sales-Plan",
         "technologies": ["Typescript", "Angular 21", "CSS", "HTML", "Javascript", "JSON"]
       },
       {
         "id": "proj_102",
         "name": "Cemex",
+        "logo": "./_media/empresas/cemex.png",
         "dates": { "start": "2025-01-01", "end": "2025-12-01" },
         "description": "Desarrollo de componentes frontend escalables para Cemex Go App y Cemex OLS, permitiendo a clientes B2B en más de 50 países gestionar, rastrear y modificar órdenes de materiales de construcción en tiempo real.",
-        "mediaFolder": "_media/projects/Cemex",
+        "mediaFolder": "./_media/projects/Cemex",
         "technologies": ["Typescript", "Angular 16", "CSS", "HTML", "Javascript", "JSON"]
       },
       {
         "id": "proj_103",
         "name": "Banco Pichincha",
+        "logo": "./_media/empresas/banco_pichincha_nuevo.png",
         "featured": true,
         "dates": { "start": "2025-01-01", "end": "2025-12-01" },
         "description": "Liderazgo frontend en 'BPOne', la plataforma CRM interna del banco en Ecuador para consulta de clientes naturales y jurídicos, integrando GraphQL, generación dinámica de reportes financieros en PDF y más del 90% de cobertura en pruebas con Jest.",
-        "mediaFolder": "_media/projects/Pichincha",
+        "mediaFolder": "./_media/projects/Pichincha",
         "technologies": ["Typescript", "Angular 18", "CSS", "HTML", "Javascript", "JSON"]
       }
     ]
@@ -41,7 +44,7 @@ const experiences = [
   {
     "id": "exp_6",
     "company": "Publicis Global Delivery (PGD)",
-    "logo": "_media/empresas/pgd.jpg",
+    "logo": "./_media/empresas/pgd.png",
     "position": "Senior Frontend Engineer",
     "period": { "start": "2022-05-01", "end": "2024-04-01" },
     "location": "Bogotá, Distrito Capital, Colombia",
@@ -51,6 +54,7 @@ const experiences = [
       { 
         "id": "proj_201", 
         "name": "Veklury", 
+        "logo": "./_media/empresas/gilead.png",
         "featured": true,
         "url": "https://www.veklury.com", 
         "description": "Desarrollo desde cero del portal oficial del tratamiento antiviral Remdesivir de Gilead Sciences, cumpliendo con estrictos estándares regulatorios, de rendimiento y accesibilidad web (WCAG) del sector farmacéutico.",
@@ -59,6 +63,7 @@ const experiences = [
       { 
         "id": "proj_202", 
         "name": "Healthy Sexuals", 
+        "logo": "./_media/empresas/healthy-sexuals.png",
         "url": "https://www.healthysexuals.com/", 
         "description": "Construcción integral desde cero de plataforma educativa y de concientización sobre salud sexual y prevención para Gilead Sciences, implementando componentes interactivos con .NET, Razor y Blazor.",
         "technologies": ["Razor", ".NET", "CSS", "HTML", "Javascript"] 
@@ -66,6 +71,7 @@ const experiences = [
       { 
         "id": "proj_203", 
         "name": "Rinvoq", 
+        "logo": "./_media/empresas/rinvoq.png",
         "url": "https://www.rinvoqpr.com/", 
         "description": "Implementación de nuevas funcionalidades y resolución de incidencias QA para el portal del medicamento inmunológico de AbbVie, gestionado sobre Adobe Experience Manager (AEM).",
         "technologies": ["Adobe Experience Manager", "CSS", "HTML", "Javascript"] 
@@ -73,6 +79,7 @@ const experiences = [
       { 
         "id": "proj_204", 
         "name": "Biktarvy", 
+        "logo": "./_media/empresas/biktarvy-logo.svg",
         "url": "https://www.biktarvy.com/", 
         "description": "Desarrollo y mantenimiento de componentes UI reutilizables y accesibles en AEM para el portal informativo de pacientes y profesionales de la salud del tratamiento antirretroviral de Gilead.",
         "technologies": ["Adobe Experience Manager", "CSS", "HTML", "Javascript"] 
@@ -80,6 +87,7 @@ const experiences = [
       { 
         "id": "proj_205", 
         "name": "Help Stop The Virus", 
+        "logo": "./_media/empresas/help-stop-the-virus.png",
         "url": "https://www.helpstopthevirus.com", 
         "description": "Plataforma informativa de Gilead enfocada en la educación y prevención del VIH, desarrollada con componentes modulares de alta fidelidad visual en Adobe Experience Manager.",
         "technologies": ["Adobe Experience Manager", "CSS", "HTML", "Javascript"] 
@@ -99,24 +107,28 @@ const experiences = [
       { 
         "id": "proj_208", 
         "name": "Crohn's and Colitis", 
+        "logo": "./_media/empresas/crohns-and-colitis.png",
         "description": "Portal de recursos y soporte para pacientes con enfermedades inflamatorias intestinales, construido con componentes dinámicos y accesibles sobre AEM.",
         "technologies": ["Adobe Experience Manager", "CSS", "HTML", "Javascript"] 
       },
       { 
         "id": "proj_209", 
         "name": "Eczema HQ", 
+        "logo": "./_media/empresas/eczema-hq.png",
         "description": "Sitio educativo interactivo sobre dermatitis atópica respaldado por AbbVie, enfocado en ofrecer información clara mediante interfaces limpias y responsivas.",
         "technologies": ["Adobe Experience Manager", "CSS", "HTML", "Javascript"] 
       },
       { 
         "id": "proj_210", 
         "name": "Supernus", 
+        "logo": "./_media/empresas/supernus.png",
         "description": "Desarrollo frontend y actualización de activos digitales corporativos para la biofarmacéutica especializada en el sistema nervioso central Supernus Pharmaceuticals.",
         "technologies": ["Adobe Experience Manager", "CSS", "HTML", "Javascript"] 
       },
       { 
         "id": "proj_211", 
         "name": "Apokyn", 
+        "logo": "./_media/empresas/supernus.png",
         "description": "Mantenimiento y evolución de componentes web en AEM para el portal de tratamiento de episodios motores asociados a la enfermedad de Parkinson de Supernus.",
         "technologies": ["Adobe Experience Manager", "CSS", "HTML", "Javascript"] 
       }
@@ -125,7 +137,7 @@ const experiences = [
   {
     "id": "exp_5",
     "company": "BlackSip",
-    "logo": "_media/empresas/logoBlacksip.webp",
+    "logo": "./_media/empresas/logoBlacksip.webp",
     "position": "Frontend Developer Specialist",
     "period": { "start": "2020-09-01", "end": "2022-03-01" },
     "location": "Bogotá, Distrito Capital, Colombia",
@@ -135,57 +147,65 @@ const experiences = [
       { 
         "id": "proj_301", 
         "name": "Glauser", 
+        "logo": "./_media/empresas/Glauser.png",
         "description": "Desarrollo frontend pixel-perfect para el e-commerce de alta relojería y joyería de lujo en Colombia, optimizando la experiencia de compra digital.",
         "technologies": ["Vtex Legacy", "AngularJS", "CSS", "HTML", "Javascript", "JSON"] 
       },
       { 
         "id": "proj_302", 
         "name": "Haceb (Vtex Legacy)", 
+        "logo": "./_media/empresas/Haceb.png",
         "description": "Implementación y personalización de vistas y flujos de compra en VTEX Legacy para una de las marcas líderes de electrodomésticos en Colombia.",
         "technologies": ["Vtex Legacy", "AngularJS", "CSS", "HTML", "Javascript", "JSON"] 
       },
       { 
         "id": "proj_303", 
         "name": "Calzacosta", 
+        "logo": "./_media/empresas/calzacosta.svg",
         "description": "Desarrollo de funcionalidades y ajustes de interfaz para la tienda virtual de la reconocida cadena colombiana de calzado y marroquinería.",
         "technologies": ["Vtex Legacy", "AngularJS", "CSS", "HTML", "Javascript", "JSON"] 
       },
       { 
         "id": "proj_304", 
         "name": "adidas Colombia", 
+        "logo": "./_media/empresas/adidas.webp",
         "description": "Soporte y desarrollo de componentes frontend sobre VTEX Legacy para la tienda oficial en línea de adidas en Colombia, asegurando altos estándares visuales y de rendimiento.",
         "technologies": ["Vtex Legacy", "AngularJS", "CSS", "HTML", "Javascript", "JSON"] 
       },
       { 
         "id": "proj_305", 
         "name": "Vivanda", 
+        "logo": "./_media/empresas/Vivanda.webp",
         "description": "Desarrollo frontend para la cadena de supermercados premium de Perú, optimizando la navegación de catálogo y el proceso de checkout en VTEX.",
         "technologies": ["Vtex Legacy", "AngularJS", "CSS", "HTML", "Javascript", "JSON"] 
       },
       { 
         "id": "proj_306", 
         "name": "Mic", 
+        "logo": "./_media/empresas/MIC.png",
         "description": "Construcción de microcomponentes en React sobre VTEX IO para la tienda multicanal de moda infantil y juvenil líder en Colombia.",
         "technologies": ["Vtex IO", "React Microcomponents", "AngularJS", "CSS", "HTML", "Javascript", "JSON"] 
       },
       { 
         "id": "proj_307", 
         "name": "LittleMic", 
+        "logo": "./_media/empresas/MIC.png",
         "description": "Desarrollo de componentes personalizados en React y VTEX IO para la línea especializada en ropa para bebés y primera infancia.",
         "technologies": ["Vtex IO", "React Microcomponents", "AngularJS", "CSS", "HTML", "Javascript", "JSON"] 
       },
       { 
         "id": "proj_308", 
         "name": "Movies",
-        "logo": "_media/empresas/movies-white.png",
+        "logo": "./_media/empresas/Movies-white.png",
         "description": "Desarrollo e-commerce en VTEX IO con microcomponentes React para la marca de ropa urbana inspirada en licencias oficiales de cine, series y cultura pop.",
         "technologies": ["Vtex IO", "React Microcomponents", "AngularJS", "CSS", "HTML", "Javascript", "JSON"] 
       },
       { 
         "id": "proj_309", 
         "name": "Farmacias Pasteur", 
+        "logo": "./_media/empresas/farmacias-pasteur.png",
         "showcase": true,
-        "mediaFolder": "_media/projects/Pasteur",
+        "mediaFolder": "./_media/projects/Pasteur",
         "description": "Implementación de arquitectura moderna en VTEX IO y React para una de las cadenas de droguerías y productos de salud más importantes de Colombia.",
         "technologies": ["Vtex IO", "React Microcomponents"] 
       },
@@ -205,8 +225,8 @@ const experiences = [
         "id": "proj_312", 
         "name": "SAP CDC - Haceb", 
         "showcase": true,
-        "showcaseMedia": "_media/projects/Haceb-SAP-CDC-integration.mp4",
-        "logo": "_media/empresas/Haceb.png",
+        "showcaseMedia": "./_media/projects/Haceb-SAP-CDC-integration.mp4",
+        "logo": "./_media/empresas/Haceb.png",
         "description": "Integración de SAP Customer Data Cloud (Gigya) para la gestión centralizada de identidad, registro, inicio de sesión y consentimiento de datos de clientes en Haceb.",
         "technologies": ["CDC", "Javascript", "GTM", "PHP", "MasterData"] 
       }
@@ -215,7 +235,7 @@ const experiences = [
   {
     "id": "exp_4",
     "company": "Wunderman Thompson Colombia",
-    "logo": "_media/empresas/wunderman.png",
+    "logo": "./_media/empresas/wunderman.png",
     "position": "Front-end Developer",
     "period": { "start": "2019-09-01", "end": "2020-09-01" },
     "location": "Bogotá D.C., Colombia",
@@ -225,45 +245,52 @@ const experiences = [
       { 
         "id": "proj_401", 
         "name": "adidas FasterThan", 
+        "logo": "./_media/empresas/adidas.webp",
         "description": "Aplicación web interactiva de alto impacto visual desarrollada end-to-end para la campaña global de running de adidas.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_402", 
         "name": "adidas Playbook", 
+        "logo": "./_media/empresas/adidas.webp",
         "featured": true,
         "showcase": true,
-        "mediaFolder": "_media/projects/Playbook",
+        "mediaFolder": "./_media/projects/Playbook",
         "description": "Plataforma intranet multilenguaje desarrollada desde cero con Angular, Laravel y JWT para la capacitación, gestión de sesiones y consulta de lineamientos de franquiciados y retailers de adidas en Latinoamérica.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_403", 
         "name": "adidas labpersonalización", 
+        "logo": "./_media/empresas/adidas.webp",
         "description": "Experiencia web interactiva que permitía a los usuarios personalizar productos y prendas deportivas de adidas en tiempo real.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_404", 
         "name": "Universo adidas", 
+        "logo": "./_media/empresas/adidas.webp",
         "description": "Ecosistema digital centralizado para campañas promocionales, activaciones de marca y fidelización de clientes de adidas.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_405", 
         "name": "Pulseboost", 
+        "logo": "./_media/empresas/adidas.webp",
         "description": "Landing page interactiva y dinámica para el lanzamiento de la línea de calzado urbano Pulseboost HD de adidas.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_406", 
         "name": "Colombina", 
+        "logo": "./_media/empresas/colombina.png",
         "description": "Desarrollo frontend y soporte backend en Laravel para experiencias digitales corporativas y promocionales de la multinacional colombiana de alimentos.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_407", 
         "name": "adidas Faro", 
+        "logo": "./_media/empresas/adidas.webp",
         "url": "https://www.behance.net/gallery/96293413/ADIDAS-FARO-UX-UI", 
         "description": "Plataforma web de inteligencia de negocio y visualización de métricas UX/UI diseñada para optimizar la toma de decisiones comerciales de adidas.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
@@ -271,46 +298,60 @@ const experiences = [
       { 
         "id": "proj_408", 
         "name": "adidas Superstar", 
+        "logo": "./_media/empresas/adidas.webp",
         "description": "Experiencia web conmemorativa e interactiva desarrollada para celebrar el aniversario de la icónica silueta adidas Superstar.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_409", 
         "name": "Honda Motos", 
+        "logo": "./_media/empresas/honda-motos.png",
         "description": "Optimización integral del portal web de Honda Motos en Colombia, logrando una reducción del 88% en el peso de recursos y tiempos de carga de estilos.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_410", 
         "name": "adidas Reebok Esis", 
+        "logo": "./_media/empresas/reebok.png",
         "description": "Sistema web interno de gestión y soporte operativo para las líneas comerciales de adidas y Reebok.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_411", 
         "name": "adidas planner", 
+        "logo": "./_media/empresas/adidas.webp",
         "description": "Herramienta web de planificación comercial y gestión de calendarios de lanzamientos para equipos internos y aliados de adidas.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_412", 
         "name": "adidas speedrunners", 
+        "logo": "./_media/empresas/adidas.webp",
         "description": "Aplicación web gamificada y de registro para comunidades de corredores y retos deportivos impulsados por adidas.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
       },
       { 
         "id": "proj_413", 
         "name": "UltraBoost", 
+        "logo": "./_media/empresas/adidas.webp",
         "url": "https://www.behance.net/gallery/90639093/ADIDAS-ULTRA-BOOST-20-LANDING-INTERFACE", 
         "description": "Interfaz de lanzamiento de alto rendimiento con animaciones fluidas para presentar la tecnología espacial de las zapatillas adidas Ultraboost 20.",
         "technologies": ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"] 
+      },
+      { 
+        "id": "proj_414", 
+        "name": "Universidad Sergio Arboleda", 
+        "logo": "./_media/empresas/sergio-arboleda.png",
+        "url": "https://www.sergioarboleda.edu.co", 
+        "description": "Portal web institucional para la Universidad Sergio Arboleda.",
+        "technologies": ["Wordpress", "Custom Plugins", "SQL"] 
       }
     ]
   },
   {
     "id": "exp_3",
     "company": "Zalemto Studios",
-    "logo": "_media/empresas/logo-zalemto.png",
+    "logo": "./_media/empresas/logo-zalemto.png",
     "position": "Founder, Developer",
     "period": { "start": "2019-01-01", "end": "2023-01-01" },
     "location": "Bogotá D.C., Colombia · Híbrido",
@@ -320,12 +361,14 @@ const experiences = [
       { 
         "id": "proj_501", 
         "name": "Ecoquim", 
+        "logo": "./_media/empresas/ecoquim-LOGOTIPO.png",
         "description": "Diseño y desarrollo del portal corporativo y catálogo digital para empresa especializada en productos químicos industriales y ecológicos.",
         "technologies": ["Wordpress", "PHP", "Javascript"] 
       },
       { 
         "id": "proj_502", 
         "name": "HTColombia", 
+        "logo": "./_media/empresas/LOGO-HTC.png.webp",
         "url": "https://htcolombia.com/", 
         "description": "Desarrollo web y creación de un plugin personalizado en WordPress (Product Editor) para agilizar la gestión masiva de inventario y productos de HomeTech Colombia.",
         "technologies": ["Wordpress", "PHP", "Javascript"] 
@@ -333,12 +376,14 @@ const experiences = [
       { 
         "id": "proj_503", 
         "name": "Ayuda en Acción Colombia", 
+        "logo": "./_media/empresas/AEA-Imagotipo.png",
         "description": "Auditoría técnica, SEO y optimización de rendimiento web para el portal de la ONG internacional enfocada en la lucha contra la pobreza y la desigualdad.",
         "technologies": ["Wordpress", "PHP", "Javascript"] 
       },
       { 
         "id": "proj_504", 
         "name": "Fuego Entretenimiento", 
+        "logo": "./_media/empresas/fuego.png",
         "description": "Diseño y desarrollo desde cero de plataforma e-commerce y boletería digital para la gestión y venta de eventos y espectáculos.",
         "technologies": ["Wordpress", "PHP", "Javascript"] 
       },
@@ -374,12 +419,14 @@ const experiences = [
       { 
         "id": "proj_601", 
         "name": "Cavelier", 
+        "logo": "./_media/empresas/Cavelier.png",
         "description": "Desarrollo web corporativo para Cavelier Abogados, una de las firmas de propiedad intelectual y derecho empresarial más prestigiosas de Colombia.",
         "technologies": ["Wordpress", "PHP", "Angular", "NodeJS"] 
       },
       { 
         "id": "proj_602", 
         "name": "Avvio", 
+        "logo": "./_media/empresas/avvio.png",
         "description": "Desarrollo fullstack de interfaz web y módulos interactivos para plataforma tecnológica de servicios digitales.",
         "technologies": ["Wordpress", "PHP", "Angular", "NodeJS"] 
       },
@@ -392,6 +439,7 @@ const experiences = [
       { 
         "id": "proj_604", 
         "name": "Indyon Streaming Crowdfunding", 
+        "logo": "./_media/empresas/Indyon.png",
         "description": "Arquitectura fullstack (MEAN stack) de plataforma de streaming y crowdfunding para cine independiente, integrando Vimeo API, control de acceso por roles y pagos.",
         "technologies": ["Angular 6", "Typescript", "NodeJS", "Express", "MongoDB", "REST"] 
       },
@@ -418,7 +466,7 @@ const experiences = [
   {
     "id": "exp_1",
     "company": "SERO Taller Audiovisual",
-    "logo": "_media/empresas/sero.png",
+    "logo": "./_media/empresas/serotav.png",
     "position": "Web developer and photographer",
     "period": { "start": "2017-06-01", "end": "2017-12-01" },
     "location": "Bogotá D.C., Colombia",
@@ -452,6 +500,7 @@ const experiences = [
       { 
         "id": "proj_705", 
         "name": "MercadoLibre-Tu Carro", 
+        "logo": "./_media/empresas/mercadolibre-tucarro.png",
         "description": "Producción fotográfica comercial y soporte digital para publicación de vehículos en la plataforma líder de clasificados automotrices.",
         "technologies": ["Javascript", "HTML", "PHP", "MySQL"] 
       },
@@ -472,7 +521,7 @@ const experiences = [
   {
     "id": "exp_0",
     "company": "Laboratorios Merey Ltda",
-    "logo": "_media/empresas/LogoMerey.png",
+    "logo": "./_media/empresas/LogoMerey.png",
     "position": "Web Developer, coordinador de diseño, fotógrafo",
     "period": { "start": "2016-06-01", "end": "2016-12-01" },
     "location": "Bogotá, Distrito Capital, Colombia · Presencial",
@@ -482,6 +531,7 @@ const experiences = [
       { 
         "id": "proj_801", 
         "name": "Plataforma Merey", 
+        "logo": "./_media/empresas/LogoMerey.png",
         "description": "Desarrollo web fullstack y tienda en línea para laboratorio cosmético y farmacéutico, complementado con fotografía de producto, carnetización, instalaciones y estrategia de marketing digital.",
         "technologies": ["PHP", "HTML", "CSS", "Javascript", "Marketing Analytics"] 
       }

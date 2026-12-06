@@ -14,7 +14,7 @@ const experiences = [
         "featured": true,
         "description": "Greenfield architecture for the Sales Planning application to optimize large-scale steel purchasing, planning, and logistics, featuring pixel-perfect UI, advanced CSS micro-interactions, and real-time integration with .NET REST APIs.",
         "dates": { "start": "2025-01-01", "end": "2025-12-01" },
-        "mediaFolder": "_media/projects/Sales-Plan",
+        "mediaFolder": "./_media/projects/Sales-Plan",
         "technologies": ["Typescript", "Angular 21", "CSS", "HTML", "Javascript", "JSON"]
       },
       {
@@ -22,7 +22,7 @@ const experiences = [
         "name": "Cemex",
         "dates": { "start": "2025-01-01", "end": "2025-12-01" },
         "description": "Engineered scalable frontend components for Cemex Go App and Cemex OLS, enabling B2B clients across 50+ countries to manage, track, and modify building material orders in real time.",
-        "mediaFolder": "_media/projects/Cemex",
+        "mediaFolder": "./_media/projects/Cemex",
         "technologies": ["Typescript", "Angular 16", "CSS", "HTML", "Javascript", "JSON"]
       },
       {
@@ -31,7 +31,7 @@ const experiences = [
         "featured": true,
         "dates": { "start": "2025-01-01", "end": "2025-12-01" },
         "description": "Frontend leadership on 'BPOne', the bank's internal CRM platform in Ecuador for querying individual and corporate clients, integrating GraphQL, dynamic financial PDF report generation, and over 90% test coverage with Jest.",
-        "mediaFolder": "_media/projects/Pichincha",
+        "mediaFolder": "./_media/projects/Pichincha",
         "technologies": ["Typescript", "Angular 18", "CSS", "HTML", "Javascript", "JSON"]
       }
     ]

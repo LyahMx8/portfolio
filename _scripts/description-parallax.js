@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!description) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const verticalOnlyParallax = window.matchMedia("(min-width: 768px)");
   const scrollSpeed = 5;
   const lakeScrollSpeeds = [3.5, 4, 4.2, 6];
   const pointerDepths = [12, 24, 36, 48];
@@ -30,7 +31,10 @@ document.addEventListener("DOMContentLoaded", function () {
       `${reduceMotion.matches ? 0 : window.scrollY * scrollSpeed}px`,
     );
 
-    const pointerX = pointer ? (pointer.x / window.innerWidth - 0.5) * 2 : 0;
+    const pointerX =
+      !verticalOnlyParallax.matches && pointer
+        ? (pointer.x / window.innerWidth - 0.5) * 2
+        : 0;
     const pointerY = pointer ? (pointer.y / window.innerHeight - 0.5) * 2 : 0;
     lakeLayers.forEach(function (layer, index) {
       const speed = lakeScrollSpeeds[index] * 0.15 || scrollSpeed;

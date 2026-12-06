@@ -4,15 +4,24 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!menu || !cover) return;
 
   const links = Array.from(menu.querySelectorAll('a.site-menu__link[href^="#"]'));
+  const menuToggle = menu.querySelector(".site-menu__brand");
   const homeLink = links.find(function (link) {
     return link.hash === "#inicio";
   });
   const jobs = document.querySelector(".jobs");
 
+  function setMenuExpanded(expanded) {
+    menu.classList.toggle("site-menu--expanded", expanded);
+    if (menuToggle) {
+      menuToggle.setAttribute("aria-expanded", String(expanded));
+    }
+  }
+
   function updateMenu() {
     const coverHeight = cover.getBoundingClientRect().height;
     const pastCover = window.scrollY >= coverHeight;
     menu.classList.toggle("site-menu--visible", pastCover);
+    if (!pastCover) setMenuExpanded(false);
 
     let activeLink = homeLink;
     let activePosition = Number.NEGATIVE_INFINITY;
@@ -39,6 +48,18 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      setMenuExpanded(!menu.classList.contains("site-menu--expanded"));
+    });
+  }
+
+  menu.addEventListener("click", function (event) {
+    if (event.target.closest(".site-menu__link")) {
+      setMenuExpanded(false);
+    }
+  });
 
   window.addEventListener("scroll", updateMenu, { passive: true });
   window.addEventListener("resize", updateMenu, { passive: true });

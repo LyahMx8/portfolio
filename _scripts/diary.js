@@ -6,8 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const diaryTrigger = document.querySelector(
     "[data-scroll-target='my-diary']",
   );
-  const cornerSize = 180;
-
   function updateControls() {
     const page = book.turn("page");
     const pages = book.turn("pages");
@@ -15,26 +13,17 @@ document.addEventListener("DOMContentLoaded", function () {
     next.prop("disabled", page >= pages);
   }
 
-  function configurePageCorners() {
-    book.find(".page").each(function () {
-      if ($.fn.flip) {
-        $(this).flip("options", { cornerSize });
-      }
-    });
-  }
-
   function resizeBook() {
     const mobile = mobileQuery.matches;
     const controls = document.querySelector(".diary-controls");
     const controlsWidth = controls ? controls.clientWidth : window.innerWidth;
-    const controlsPadding = mobile ? 64 : 96;
     const width = mobile
-      ? Math.min(Math.max(260, controlsWidth - controlsPadding), 520)
-      : Math.min(Math.max(420, controlsWidth - controlsPadding), 900);
+      ? Math.min(Math.round(window.innerWidth * 0.95), controlsWidth)
+      : Math.min(Math.max(420, controlsWidth - 96), 900);
     const height = mobile
-      ? Math.round(width * 1.3)
+      ? Math.round((width / 2) * 1.3)
       : Math.round(width * 0.614);
-    const pageWidth = mobile ? width : width / 2;
+    const pageWidth = width / 2;
 
     book.css({
       "--book-page-width": `${pageWidth}px`,
@@ -42,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "--book-width": `${width}px`,
       "--book-height": `${height}px`,
     });
-    book.turn("display", mobile ? "single" : "double");
+    book.turn("display", "double");
     book.turn("size", width, height);
     book.turn("center");
     updateControls();
@@ -64,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
   book.turn({
     width: 700,
     height: 430,
-    display: mobileQuery.matches ? "single" : "double",
+    display: "double",
     autoCenter: true,
     duration: 900,
     elevation: 180,
@@ -74,13 +63,10 @@ document.addEventListener("DOMContentLoaded", function () {
     acceleration: true,
     when: {
       turned: function () {
-        configurePageCorners();
         updateControls();
       },
     },
   });
-  configurePageCorners();
-  configurePageCorners();
   previous.on("click", function () {
     book.turn("previous");
   });

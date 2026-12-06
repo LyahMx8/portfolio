@@ -1,720 +1,586 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lyah Motta ~ Portafolio</title>
-    <link rel="stylesheet" href="./_styles/_colors.css" />
-    <link rel="stylesheet" href="./_styles/_fonts.css" />
-    <link rel="stylesheet" href="./_styles/global-styles.css" />
-    <link rel="stylesheet" href="./_styles/cover.css" />
-    <link rel="stylesheet" href="./_styles/description.css" />
-    <link rel="stylesheet" href="./_styles/experiences.css" />
-    <link rel="stylesheet" href="./_styles/menu.css" />
-    <link rel="stylesheet" href="./_styles/contact.css" />
-  </head>
 
-  <body>
-    <span id="inicio" class="site-menu__page-start" aria-hidden="true"></span>
-    <section class="portada" id="portada">
-      <div class="cover-logo" id="logo-lyah">
-        <img src="./_media/Ria-Mota-1.png" alt="" class="lyah" id="logo-img" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyah Motta ~ Portafolio</title>
+  <link rel="stylesheet" href="./_styles/_colors.css" />
+  <link rel="stylesheet" href="./_styles/_fonts.css" />
+  <link rel="stylesheet" href="./_styles/global-styles.css" />
+  <link rel="stylesheet" href="./_styles/cover.css" />
+  <link rel="stylesheet" href="./_styles/description.css" />
+  <link rel="stylesheet" href="./_styles/experiences.css" />
+  <link rel="stylesheet" href="./_styles/menu.css" />
+  <link rel="stylesheet" href="./_styles/contact.css" />
+</head>
+
+<body>
+  <span id="inicio" class="site-menu__page-start" aria-hidden="true"></span>
+  <section class="portada" id="portada">
+    <div class="cover-logo" id="logo-lyah">
+      <img src="./_media/Ria-Mota-1.png" alt="" class="lyah" id="logo-img" />
+    </div>
+
+    <div class="portada-fondo portada-fondo__8"></div>
+    <div class="portada-fondo portada-fondo__7"></div>
+    <div class="portada-fondo portada-fondo__6"></div>
+    <div class="portada-fondo portada-fondo__5"></div>
+    <div class="portada-fondo portada-fondo__4"></div>
+    <div class="portada-fondo portada-fondo__3"></div>
+    <div class="portada-fondo portada-fondo__2"></div>
+    <div class="portada-fondo portada-fondo__1"></div>
+  </section>
+
+  <nav class="site-menu" id="site-menu" aria-label="Navegación del portafolio">
+    <button class="site-menu__brand" type="button" aria-label="Alternar menú de navegación" aria-expanded="false">LM</button>
+    <a class="site-menu__link" href="#inicio" aria-current="page">
+      <span class="site-menu__icon" aria-hidden="true">01</span>
+      <span class="site-menu__label">Inicio</span>
+    </a>
+    <a class="site-menu__link" href="#sobre-mi">
+      <span class="site-menu__icon" aria-hidden="true">02</span>
+      <span class="site-menu__label">Sobre mí</span>
+    </a>
+    <a class="site-menu__link" href="#scrollTrack">
+      <span class="site-menu__icon" aria-hidden="true">03</span>
+      <span class="site-menu__label">Proyectos</span>
+    </a>
+    <a class="site-menu__link" href="#experiencia">
+      <span class="site-menu__icon" aria-hidden="true">04</span>
+      <span class="site-menu__label">Experiencia</span>
+    </a>
+    <button class="site-menu__link" type="button" data-contact-open>
+      <span class="site-menu__icon" aria-hidden="true">05</span>
+      <span class="site-menu__label">Contacto</span>
+    </button>
+  </nav>
+
+  <div class="contact-overlay" id="contact-popup" aria-hidden="true">
+    <section class="contact-panel" role="dialog" aria-modal="true" aria-labelledby="contact-title" tabindex="-1">
+      <header class="contact-header">
+        <div>
+          <p class="contact-eyebrow">CONVERSEMOS</p>
+          <h2 id="contact-title">Cuéntame tu idea</h2>
+          <p class="contact-intro">
+            Elige el motivo y déjame tus datos para ponernos en contacto.
+          </p>
+        </div>
+        <button class="contact-close" type="button" aria-label="Cerrar contacto" data-contact-close>
+          &times;
+        </button>
+      </header>
+
+      <div class="contact-tabs" role="tablist" aria-label="Motivo del contacto">
+        <button class="contact-tab" id="contact-tab-project" type="button" role="tab" aria-selected="true"
+          aria-controls="contact-tab-panel" tabindex="0" data-topic="Quiero que construyamos un proyecto">
+          Quiero que construyamos un proyecto
+        </button>
+        <button class="contact-tab" id="contact-tab-hire" type="button" role="tab" aria-selected="false"
+          aria-controls="contact-tab-panel" tabindex="-1" data-topic="Quiero contratarte">
+          Quiero contratarte
+        </button>
+        <button class="contact-tab" id="contact-tab-other" type="button" role="tab" aria-selected="false"
+          aria-controls="contact-tab-panel" tabindex="-1" data-topic="Otros temas">
+          Otros temas
+        </button>
       </div>
 
-      <div class="portada-fondo portada-fondo__8"></div>
-      <div class="portada-fondo portada-fondo__7"></div>
-      <div class="portada-fondo portada-fondo__6"></div>
-      <div class="portada-fondo portada-fondo__5"></div>
-      <div class="portada-fondo portada-fondo__4"></div>
-      <div class="portada-fondo portada-fondo__3"></div>
-      <div class="portada-fondo portada-fondo__2"></div>
-      <div class="portada-fondo portada-fondo__1"></div>
-    </section>
-
-    <nav class="site-menu" id="site-menu" aria-label="Navegación del portafolio">
-      <span class="site-menu__brand" aria-hidden="true">LM</span>
-      <a class="site-menu__link" href="#inicio" aria-current="page">
-        <span class="site-menu__icon" aria-hidden="true">01</span>
-        <span class="site-menu__label">Inicio</span>
-      </a>
-      <a class="site-menu__link" href="#sobre-mi">
-        <span class="site-menu__icon" aria-hidden="true">02</span>
-        <span class="site-menu__label">Sobre mí</span>
-      </a>
-      <a class="site-menu__link" href="#scrollTrack">
-        <span class="site-menu__icon" aria-hidden="true">03</span>
-        <span class="site-menu__label">Proyectos</span>
-      </a>
-      <a class="site-menu__link" href="#experiencia">
-        <span class="site-menu__icon" aria-hidden="true">04</span>
-        <span class="site-menu__label">Experiencia</span>
-      </a>
-      <button class="site-menu__link" type="button" data-contact-open>
-        <span class="site-menu__icon" aria-hidden="true">05</span>
-        <span class="site-menu__label">Contacto</span>
-      </button>
-    </nav>
-
-    <div class="contact-overlay" id="contact-popup" aria-hidden="true">
-      <section
-        class="contact-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="contact-title"
-        tabindex="-1"
-      >
-        <header class="contact-header">
-          <div>
-            <p class="contact-eyebrow">CONVERSEMOS</p>
-            <h2 id="contact-title">Cuéntame tu idea</h2>
-            <p class="contact-intro">
-              Elige el motivo y déjame tus datos para ponernos en contacto.
-            </p>
+      <div class="contact-tab-panel" id="contact-tab-panel" role="tabpanel" aria-labelledby="contact-tab-project"
+        tabindex="0">
+        <form id="contact-form" action="https://formsubmit.co/lyahmotta0@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Nuevo contacto desde mi portafolio" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none" />
+          <input id="contact-topic" name="topic" type="hidden" value="Quiero que construyamos un proyecto" />
+          <div class="contact-fields">
+            <label class="contact-field">
+              <span>Nombre completo</span>
+              <input name="name" type="text" autocomplete="name" placeholder="Tu nombre" required />
+            </label>
+            <label class="contact-field">
+              <span>Empresa</span>
+              <input name="company" type="text" autocomplete="organization" placeholder="Nombre de la empresa"
+                required />
+            </label>
+            <label class="contact-field contact-field--wide">
+              <span>Correo electrónico</span>
+              <input name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required />
+            </label>
+            <label class="contact-field">
+              <span>Indicativo del país</span>
+              <input name="countryCode" type="tel" inputmode="tel" autocomplete="tel-country-code"
+                pattern="\+[1-9][0-9]{0,2}" placeholder="+57" title="Usa el formato +57" required />
+            </label>
+            <label class="contact-field">
+              <span>Teléfono</span>
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="300 000 0000"
+                required />
+            </label>
+            <label class="contact-field contact-field--wide">
+              <span>Descripción <small>(máximo 500 caracteres)</small></span>
+              <textarea name="description" rows="4" maxlength="500" placeholder="Cuéntame un poco más..."
+                required></textarea>
+              <span class="contact-counter" aria-live="polite">
+                <span data-character-count>0</span> / 500
+              </span>
+            </label>
+            <label class="contact-field contact-field--wide">
+              <span>Enlace <small>(opcional)</small></span>
+              <input name="link" type="url" placeholder="https://" />
+            </label>
           </div>
-          <button
-            class="contact-close"
-            type="button"
-            aria-label="Cerrar contacto"
-            data-contact-close
-          >
-            &times;
-          </button>
-        </header>
 
-        <div class="contact-tabs" role="tablist" aria-label="Motivo del contacto">
-          <button
-            class="contact-tab"
-            id="contact-tab-project"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="contact-tab-panel"
-            tabindex="0"
-            data-topic="Quiero que construyamos un proyecto"
-          >
-            Quiero que construyamos un proyecto
+          <p class="contact-notice" id="contact-notice" role="status" aria-live="polite">
+            Tu mensaje se enviará a través de FormSubmit.
+          </p>
+          <button class="contact-submit" type="submit">
+            Enviar mensaje
+            <span aria-hidden="true">&rarr;</span>
           </button>
-          <button
-            class="contact-tab"
-            id="contact-tab-hire"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="contact-tab-panel"
-            tabindex="-1"
-            data-topic="Quiero contratarte"
-          >
-            Quiero contratarte
-          </button>
-          <button
-            class="contact-tab"
-            id="contact-tab-other"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="contact-tab-panel"
-            tabindex="-1"
-            data-topic="Otros temas"
-          >
-            Otros temas
-          </button>
-        </div>
+        </form>
+      </div>
+    </section>
+  </div>
 
-        <div
-          class="contact-tab-panel"
-          id="contact-tab-panel"
-          role="tabpanel"
-          aria-labelledby="contact-tab-project"
-          tabindex="0"
-        >
-          <form
-            id="contact-form"
-            action="https://formsubmit.co/lyahmotta0@gmail.com"
-            method="POST"
-          >
-            <input
-              type="hidden"
-              name="_subject"
-              value="Nuevo contacto desde mi portafolio"
-            />
-            <input type="hidden" name="_template" value="table" />
-            <input
-              type="text"
-              name="_honey"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-              style="display: none"
-            />
-            <input
-              id="contact-topic"
-              name="topic"
-              type="hidden"
-              value="Quiero que construyamos un proyecto"
-            />
-            <div class="contact-fields">
-              <label class="contact-field">
-                <span>Nombre completo</span>
-                <input
-                  name="name"
-                  type="text"
-                  autocomplete="name"
-                  placeholder="Tu nombre"
-                  required
-                />
-              </label>
-              <label class="contact-field">
-                <span>Empresa</span>
-                <input
-                  name="company"
-                  type="text"
-                  autocomplete="organization"
-                  placeholder="Nombre de la empresa"
-                  required
-                />
-              </label>
-              <label class="contact-field contact-field--wide">
-                <span>Correo electrónico</span>
-                <input
-                  name="email"
-                  type="email"
-                  autocomplete="email"
-                  placeholder="nombre@correo.com"
-                  required
-                />
-              </label>
-              <label class="contact-field">
-                <span>Indicativo del país</span>
-                <input
-                  name="countryCode"
-                  type="tel"
-                  inputmode="tel"
-                  autocomplete="tel-country-code"
-                  pattern="\+[1-9][0-9]{0,2}"
-                  placeholder="+57"
-                  title="Usa el formato +57"
-                  required
-                />
-              </label>
-              <label class="contact-field">
-                <span>Teléfono</span>
-                <input
-                  name="phone"
-                  type="tel"
-                  inputmode="tel"
-                  autocomplete="tel-national"
-                  placeholder="300 000 0000"
-                  required
-                />
-              </label>
-              <label class="contact-field contact-field--wide">
-                <span>Descripción <small>(máximo 500 caracteres)</small></span>
-                <textarea
-                  name="description"
-                  rows="4"
-                  maxlength="500"
-                  placeholder="Cuéntame un poco más..."
-                  required
-                ></textarea>
-                <span class="contact-counter" aria-live="polite">
-                  <span data-character-count>0</span> / 500
-                </span>
-              </label>
-              <label class="contact-field contact-field--wide">
-                <span>Enlace <small>(opcional)</small></span>
-                <input
-                  name="link"
-                  type="url"
-                  placeholder="https://"
-                />
-              </label>
-            </div>
-
-            <p class="contact-notice" id="contact-notice" role="status" aria-live="polite">
-              Tu mensaje se enviará a través de FormSubmit.
-            </p>
-            <button class="contact-submit" type="submit">
-              Enviar mensaje
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </form>
+  <!-- x-data="{ showDiary: false }" x-show="showDiary" -->
+  <section class="description" id="sobre-mi">
+    <div class="lago lago-1"></div>
+    <div class="lago lago-2"></div>
+    <div class="lago lago-3"></div>
+    <div class="lago lago-4"></div>
+    <div class="empresas-stage">
+      <section class="empresas" role="region" aria-label="Logos de empresas y marcas">
+        <div class="empresas__viewport">
+          <div class="empresas__track"></div>
         </div>
       </section>
     </div>
+    <div class="lago diary-layout">
+      <section class="diary-controls">
+        <button type="button" class="diary-control diary-control--previous" aria-label="Página anterior">
+          &#8249;
+        </button>
+        <div id="my-diary" class="my-diary" role="region" tabindex="0"
+          aria-label="Portafolio interactivo. Usa las flechas izquierda y derecha para cambiar de página.">
+          <div class="book-page cover-page" aria-label="Portada"></div>
+          <div class="book-page spine-page" aria-label="Interior de portada"></div>
 
-    <!-- x-data="{ showDiary: false }" x-show="showDiary" -->
-    <section class="description" id="sobre-mi">
-      <div class="lago lago-1"></div>
-      <div class="lago lago-2"></div>
-      <div class="lago lago-3"></div>
-      <div class="lago lago-4"></div>
-      <div class="lago diary-layout">
-        <section class="diary-controls">
-          <button
-            type="button"
-            class="diary-control diary-control--previous"
-            aria-label="Página anterior"
-          >
-            &#8249;
-          </button>
-          <div
-            id="my-diary"
-            class="my-diary"
-            role="region"
-            tabindex="0"
-            aria-label="Portafolio interactivo. Usa las flechas izquierda y derecha para cambiar de página."
-          >
-            <div class="book-page cover-page" aria-label="Portada"></div>
-            <div
-              class="book-page spine-page"
-              aria-label="Interior de portada"
-            ></div>
-
-            <div class="book-page index-page" aria-label="Índice">
-              <div class="book-content">
-                <h2>Índice</h2>
-                <ul>
-                  <li>Mi historia</li>
-                  <li>Mis hobbies</li>
-                  <li>Mis gathijos</li>
-                  <li>Formación profesional</li>
-                  <li>Formación complementaria</li>
-                  <li>Lo que me mueve y lo que construyo</li>
-                </ul>
-              </div>
+          <div class="book-page index-page" aria-label="Índice">
+            <div class="book-content">
+              <h2>Índice</h2>
+              <ul>
+                <li>Mi historia</li>
+                <li>Mis hobbies</li>
+                <li>Mis gathijos</li>
+                <li>Formación profesional</li>
+                <li>Formación complementaria</li>
+                <li>Lo que me mueve y lo que construyo</li>
+              </ul>
             </div>
-            <div class="book-page bio-page" aria-label="Mi historia, primera página">
-              <div class="book-content">
-                <h2>Mi historia</h2>
-                <p>
-                  Siempre fui una niña con una mente llena de curiosidad hacia
-                  todo lo que me rodeaba. Viví explorando y aprendiendo, soñando
-                  con construir cosas, así que con cartón y plástico hice
-                  robots, baterías, carros y todo lo que mi imaginación diera
-                  lugar con lo que encontrara. A veces hacía preguntas
-                  incómodas, a veces me salía de lo que se considera
-                  "convencional", porque mi curiosidad me permitía explorar el
-                  mundo exterior, pero también mi mundo interior.
-                </p>
-                <p>
-                  Desde pequeña me interesé por la tecnología cuando toqué mi
-                  primer computador con Windows 98: descubrir PowerPoint, Word,
-                  Publisher y juegos que despertaban un interés diferente casi
-                  se volvió una obsesión, lo que me llevó a estudiar Ingeniería
-                  de Sistemas. Con el tiempo, ese camino se volvió un puente
-                  entre dos mundos que amo: el orden y la lógica del código, y
-                  la sensibilidad visual del diseño, el multimedia y el
-                  movimiento.
-                </p>
-              </div>
-            </div>
-            <div
-              class="book-page bio-back-page"
-              aria-label="Mi historia, continuación"
-            >
-              <div class="book-content">
-                <p>
-                  A lo largo de mi carrera he trabajado en diversos proyectos,
-                  desde desarrollo web hasta integración de sistemas, pasando
-                  por e-commerce, plataformas empresariales y soluciones para
-                  distintas industrias, siempre buscando mejorar mis
-                  habilidades, aprender de forma autodidacta y hacer que la
-                  tecnología se sienta cercana, útil y bien hecha.
-                </p>
-                <p>
-                  Soy autodidacta, creativa y curiosa; amante de los
-                  videojuegos, la comedia, los animales y la naturaleza. 👾🏳️‍🌈
-                </p>
-              </div>
-            </div>
-
-            <div class="book-page hobbies-page" aria-label="Hobbies">
-              <div class="book-content">
-                <h2>Mis hobbies</h2>
-                <p>
-                  Cuando cierro el editor y dejo descansar las pantallas,
-                  aparece otra parte de mí: la que busca movimiento, aire
-                  fresco, risas con amigos y esa energía de golden retriever que
-                  no se queda quieta por mucho tiempo.
-                </p>
-                <p>
-                  Me encanta salir a rodar en mi moto, sentir la pista y
-                  disfrutar el viento, la velocidad; también me gusta subirme al skate,
-                  caminar por senderos donde la naturaleza baje el ruido del
-                  mundo, reírme con buenas comedias y perderme un rato en
-                  videojuegos o en proyectos creativos en 3D y diseño. Cada plan
-                  me recarga de una forma distinta y me recuerda que la vida
-                  también se trata de disfrutar el trayecto.
-                </p>
-              </div>
-            </div>
-            <div
-              class="book-page hobbies-back-page"
-              aria-label="Interior de hobbies"
-            ></div>
-
-            <div class="book-page cats-page" aria-label="Mis gathijos">
-              <div class="book-content">
-                <h2>Mis gathijos 🐾</h2>
-                <p>
-                  Hay un capítulo aparte para quienes llenan mi casa de
-                  ronroneos, miradas curiosas y compañía incondicional. Mis
-                  gathijos son parte de mi cotidianidad y de mi refugio
-                  emocional: los que me acompañan en madrugadas de código, en
-                  tardes tranquilas o cuando simplemente necesito bajar el
-                  ritmo.
-                </p>
-                <p>
-                  Cuidarlos y compartir con ellos —junto con mi cariño por los
-                  animales— me enseña paciencia, ternura y presencia en lo
-                  simple.
-                </p>
-              </div>
-            </div>
-            <div
-              class="book-page cats-back-page"
-              aria-label="Interior de mis gathijos"
-            ></div>
-
-            <div
-              class="book-page education-page"
-              aria-label="Formación profesional"
-            >
-              <div class="book-content">
-                <h2>Formación profesional</h2>
-                <p>
-                  Mi formación no ha sido una línea recta, sino una suma de
-                  etapas que fueron dándole forma a mi manera de pensar, diseñar
-                  y resolver problemas. Cada proceso académico me aportó una
-                  mirada distinta: desde la gestión y la organización hasta el
-                  diseño web y multimedia y la ingeniería.
-                </p>
-                <p>
-                  Más allá de los títulos, lo que más valoro es haber aprendido
-                  a aprender, a adaptar lo que sé a contextos reales y a seguir
-                  creciendo con los pies en la tierra y la curiosidad encendida.
-                </p>
-              </div>
-            </div>
-            <div
-              class="book-page education-back-page"
-              aria-label="Interior de formación profesional"
-            ></div>
-
-            <div
-              class="book-page complementary-page"
-              aria-label="Formación complementaria"
-            >
-              <div class="book-content">
-                <h2>Formación complementaria</h2>
-                <p>
-                  Gran parte de lo que sé nació de las ganas de explorar por mi
-                  cuenta: cursos, prácticas, experimentos, herramientas nuevas y
-                  horas probando cómo funcionan las cosas por dentro.
-                </p>
-                <p>
-                  Me gusta mezclar saberes técnicos, diseño, animación,
-                  metodologías ágiles y nuevas herramientas sin quedarme en una
-                  sola cajita. Cuando algo me llama la atención, me meto de
-                  lleno hasta entenderlo y hacerlo mío.
-                </p>
-              </div>
-            </div>
-            <div
-              class="book-page complementary-back-page"
-              aria-label="Interior de formación complementaria"
-            ></div>
-
-            <div class="book-page purpose-page" aria-label="Lo que me mueve">
-              <div class="book-content">
-                <h2>Lo que me mueve y lo que construyo</h2>
-                <p>
-                  Si hay algo que atraviesa todo lo que hago —desde aquellos
-                  juguetes de cartón hasta los sistemas en los que trabajo hoy—
-                  es el impulso de transformar ideas en algo real que conecte,
-                  sume y tenga sentido.
-                </p>
-                <p>
-                  No me interesa solo que algo funcione; me importa cómo se
-                  siente, cómo acompaña a las personas y qué huella deja. Este
-                  diario es apenas un pedacito de ese camino: una mezcla de
-                  código, curiosidad, afecto y ganas de seguir descubriendo qué
-                  viene después.
-                </p>
-              </div>
-            </div>
-            <div
-              class="book-page purpose-back-page"
-              aria-label="Interior de lo que me mueve"
-            ></div>
-
-            <div class="book-page skills-page" aria-label="Skills">
-              <div class="book-content">
-                <h2>Herramientas en mi mochila</h2>
-                <ul class="skills-list">
-                  <li>
-                    <strong>🔹 Development &amp; Technologies:</strong> PHP,
-                    Laravel, Angular, React, NodeJS, NestJS, JavaScript,
-                    TypeScript, HTML5, CSS3, Java.
-                  </li>
-                  <li>
-                    <strong>🔹 Databases:</strong> SQL &amp; NoSQL, MySQL,
-                    TypeORM, MongoDB.
-                  </li>
-                  <li><strong>🔹 Services &amp; APIs:</strong> REST, SOAP.</li>
-                  <li>
-                    <strong>🔹 CMS &amp; Repositories:</strong> WordPress,
-                    Sitecore, AEM, VTEX, Git.
-                  </li>
-                  <li>
-                    <strong>🔹 Cloud &amp; Servers:</strong> Azure, Amazon,
-                    Firebase, RedHat, Apache, Unix, Linux.
-                  </li>
-                  <li>
-                    <strong>🔹 Design &amp; Multimedia:</strong> Photoshop,
-                    After Effects, Illustrator, Blender, Unity, Premiere Pro.
-                  </li>
-                  <li>
-                    <strong>🔹 Agile Methodologies:</strong> Scrum &amp; Kanban.
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div
-              class="book-page back-cover-page"
-              aria-label="Contraportada"
-            ></div>
           </div>
-          <button
-            type="button"
-            class="diary-control diary-control--next"
-            aria-label="Página siguiente"
-          >
-            &#8250;
-          </button>
-        </section>
-      </div>
-    </section>
-
-    <div id="scrollTrack" class="video-container">
-      <div class="sticky-video-wrapper">
-        <video
-          class="video"
-          id="miVideo"
-          src="_media/cabana.mp4"
-          muted
-          playsinline
-          preload="auto"
-        ></video>
-        <video
-          id="loopVideo"
-          src="_media/cabanaloop.webm"
-          muted
-          playsinline
-          loop
-          preload="auto"
-          class="video video--loop"
-        ></video>
-      </div>
-    </div>
-
-    <div id="imageWrapper" class="image-wrapper">
-      <div id="zoomImage" class="zoom-image">
-        <img src="_media/ventana.png" class="zoom-image__background" />
-        <section class="jobs">
-          <div class="cards-section" x-data="experienceApp()">
-            <template
-              x-for="(project, index) in showcaseProjects"
-              :key="project.id"
-            >
-              <article class="job-card" :id="'job-card-' + (index + 1)">
-                <video
-                  :src="project.media"
-                  :aria-label="'Vista previa de ' + project.name"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                ></video>
-                <img
-                  class="job-company-logo"
-                  :src="project.companyLogo"
-                  :alt="'Logo de ' + project.companyName"
-                />
-                <h3 class="job-title" x-text="project.name"></h3>
-                <p class="job-description" x-text="project.description"></p>
-                <div class="chip-block">
-                  <template
-                    x-for="technology in project.technologies.slice(0, 3)"
-                    :key="technology"
-                  >
-                    <span class="chip" x-text="technology"></span>
-                  </template>
-                </div>
-              </article>
-            </template>
+          <div class="book-page bio-page" aria-label="Mi historia, primera página">
+            <div class="book-content">
+              <h2>Mi historia</h2>
+              <p>
+                Siempre fui una niña con una mente llena de curiosidad hacia
+                todo lo que me rodeaba. Viví explorando y aprendiendo, soñando
+                con construir cosas, así que con cartón y plástico hice
+                robots, baterías, carros y todo lo que mi imaginación diera
+                lugar con lo que encontrara. A veces hacía preguntas
+                incómodas, a veces me salía de lo que se considera
+                "convencional", porque mi curiosidad me permitía explorar el
+                mundo exterior, pero también mi mundo interior.
+              </p>
+              <p>
+                Desde pequeña me interesé por la tecnología cuando toqué mi
+                primer computador con Windows 98: descubrir PowerPoint, Word,
+                Publisher y juegos que despertaban un interés diferente casi
+                se volvió una obsesión, lo que me llevó a estudiar Ingeniería
+                de Sistemas. Con el tiempo, ese camino se volvió un puente
+                entre dos mundos que amo: el orden y la lógica del código, y
+                la sensibilidad visual del diseño, el multimedia y el
+                movimiento.
+              </p>
+            </div>
+          </div>
+          <div class="book-page bio-back-page" aria-label="Mi historia, continuación">
+            <div class="book-content">
+              <p>
+                A lo largo de mi carrera he trabajado en diversos proyectos,
+                desde desarrollo web hasta integración de sistemas, pasando
+                por e-commerce, plataformas empresariales y soluciones para
+                distintas industrias, siempre buscando mejorar mis
+                habilidades, aprender de forma autodidacta y hacer que la
+                tecnología se sienta cercana, útil y bien hecha.
+              </p>
+              <p>
+                Soy autodidacta, creativa y curiosa; amante de los
+                videojuegos, la comedia, los animales y la naturaleza. 👾🏳️‍🌈
+              </p>
+            </div>
           </div>
 
-          <div x-data="experienceApp()" class="experiences" id="experiencia">
-            <div class="experience-layout">
-              <aside
-                class="experience-sidebar"
-                aria-label="Filtros de experiencias"
-              >
-                <section class="experience-filter-group">
-                  <h2>Años</h2>
-                  <div class="experience-filter-options">
-                    <button
-                      type="button"
-                      class="experience-filter-option"
-                      :class="{ 'experience-filter-option--active': selectedYear === '' }"
-                      :aria-pressed="selectedYear === ''"
-                      @click="selectedYear = ''; selectedCompany = ''"
-                    >
-                      Todos los años
-                    </button>
-                    <template x-for="year in availableYears" :key="year">
-                      <button
-                        type="button"
-                        class="experience-filter-option"
-                        :class="{ 'experience-filter-option--active': selectedYear === year }"
-                        :aria-pressed="selectedYear === year"
-                        x-text="year"
-                        @click="selectedYear = year; selectedCompany = ''"
-                      ></button>
-                    </template>
-                  </div>
-                </section>
+          <div class="book-page hobbies-page" aria-label="Hobbies">
+            <div class="book-content">
+              <h2>Mis hobbies</h2>
+              <p>
+                Cuando cierro el editor y dejo descansar las pantallas,
+                aparece otra parte de mí: la que busca movimiento, aire
+                fresco, risas con amigos y esa energía de golden retriever que
+                no se queda quieta por mucho tiempo.
+              </p>
+              <p>
+                Me encanta salir a rodar en mi moto, sentir la pista y
+                disfrutar el viento, la velocidad; también me gusta subirme al skate,
+                caminar por senderos donde la naturaleza baje el ruido del
+                mundo, reírme con buenas comedias y perderme un rato en
+                videojuegos o en proyectos creativos en 3D y diseño. Cada plan
+                me recarga de una forma distinta y me recuerda que la vida
+                también se trata de disfrutar el trayecto.
+              </p>
+            </div>
+          </div>
+          <div class="book-page hobbies-back-page" aria-label="Interior de hobbies"></div>
 
-                <section class="experience-filter-group">
-                  <h2>Empresas</h2>
-                  <div class="experience-filter-options">
-                    <button
-                      type="button"
-                      class="experience-filter-option"
-                      :class="{ 'experience-filter-option--active': selectedCompany === '' }"
-                      :aria-pressed="selectedCompany === ''"
-                      @click="selectedCompany = ''"
-                    >
-                      Todas las empresas
-                    </button>
-                    <template
-                      x-for="company in companiesForSelectedYear"
-                      :key="company.id"
-                    >
-                      <button
-                        type="button"
-                        class="experience-filter-option"
-                        :class="{ 'experience-filter-option--active': selectedCompany === company.id }"
-                        :aria-pressed="selectedCompany === company.id"
-                        x-text="company.company"
-                        @click="selectedCompany = company.id"
-                      ></button>
-                    </template>
-                  </div>
-                </section>
-              </aside>
+          <div class="book-page cats-page" aria-label="Mis gathijos">
+            <div class="book-content">
+              <h2>Mis gathijos 🐾</h2>
+              <p>
+                Hay un capítulo aparte para quienes llenan mi casa de
+                ronroneos, miradas curiosas y compañía incondicional. Mis
+                gathijos son parte de mi cotidianidad y de mi refugio
+                emocional: los que me acompañan en madrugadas de código, en
+                tardes tranquilas o cuando simplemente necesito bajar el
+                ritmo.
+              </p>
+              <p>
+                Cuidarlos y compartir con ellos —junto con mi cariño por los
+                animales— me enseña paciencia, ternura y presencia en lo
+                simple.
+              </p>
+            </div>
+          </div>
+          <div class="book-page cats-back-page" aria-label="Interior de mis gathijos"></div>
 
-              <main class="experience-content">
-                <div class="filters">
-                  <input
-                    type="text"
-                    x-model.debounce.500ms="search"
-                    placeholder="Filtrar por tecnología o empresa..."
-                  />
+          <div class="book-page education-page" aria-label="Formación profesional">
+            <div class="book-content">
+              <h2>Formación profesional</h2>
+              <p>
+                Mi formación no ha sido una línea recta, sino una suma de
+                etapas que fueron dándole forma a mi manera de pensar, diseñar
+                y resolver problemas. Cada proceso académico me aportó una
+                mirada distinta: desde la gestión y la organización hasta el
+                diseño web y multimedia y la ingeniería.
+              </p>
+              <p>
+                Más allá de los títulos, lo que más valoro es haber aprendido
+                a aprender, a adaptar lo que sé a contextos reales y a seguir
+                creciendo con los pies en la tierra y la curiosidad encendida.
+              </p>
+            </div>
+          </div>
+          <div class="book-page education-back-page" aria-label="Interior de formación profesional">
 
-                  <div
-                    class="filter-list"
-                    role="list"
-                    aria-label="Filtros de tecnologías"
-                  >
-                    <button
-                      type="button"
-                      class="tag"
-                      :class="{ 'tag--active': selectedFilter === '' }"
-                      @click="selectedFilter = ''"
-                    >
-                      Todos
-                    </button>
-                    <template x-for="tech in availableFilters" :key="tech">
-                      <button
-                        type="button"
-                        class="tag"
-                        :class="{ 'tag--active': selectedFilter === tech }"
-                        x-text="tech"
-                        @click="selectedFilter = tech"
-                      ></button>
-                    </template>
-                  </div>
-                </div>
-
-                <div class="grid">
-                  <template
-                    x-for="company in filteredExperiences"
-                    :key="company.id"
-                  >
-                    <div class="company-group">
-                      <div class="company-header">
-                        <h3 x-text="company.company"></h3>
-                        <p x-text="company.position"></p>
-                      </div>
-
-                      <div class="cards">
-                        <template
-                          x-for="project in projectsForSelectedYear(company)"
-                          :key="project.id"
-                        >
-                          <article class="card">
-                            <h4 x-text="project.name"></h4>
-                            <p x-text="project.description"></p>
-                            <div class="tags">
-                              <template
-                                x-for="tech in project.technologies"
-                                :key="tech"
-                              >
-                                <span class="chip" x-text="tech"></span>
-                              </template>
-                            </div>
-                          </article>
-                        </template>
-                      </div>
-                    </div>
-                  </template>
-                  <p
-                    class="experience-empty-state"
-                    x-show="filteredExperiences.length === 0"
-                  >
-                    No se encontraron experiencias con estos filtros.
+            <div class="book-content">
+              <ul>
+                <li>
+                  <strong>Software Engineering</strong> (In Progress, 6th semester) |
+                  Fundación Universitaria Compensar
+                </li>
+                <li>
+                  <strong>Software Engineering Foundation &amp; Transfer Credits</strong>
+                  (2017 – 2021) | Uniempresarial
+                  <p>
+                    Completed 3 semesters of core software engineering coursework,
+                    successfully transferring credits toward current degree.
                   </p>
-                </div>
-              </main>
+                  <p>
+                    Awarded a full academic scholarship to study abroad at UPAEP (Mexico)
+                    due to outstanding academic performance.
+                  </p>
+                </li>
+                <li>
+                  <strong>Business Management Technologist</strong> (2025) |
+                  National Learning Services SENA
+                </li>
+                <li>
+                  <strong>Professional Technician in Web and Multimedia Design</strong>
+                  (2016) | CET Colsubsidio AIRBUS
+                </li>
+                <li>
+                  <strong>Technician in Computer Systems Maintenance</strong> (2015) |
+                  Cenescala College
+                </li>
+                <li>
+                  <strong>Technician in Database Administration</strong> (2015) |
+                  Cenescala College
+                </li>
+              </ul>
             </div>
           </div>
-        </section>
-      </div>
+
+          <div class="book-page complementary-page" aria-label="Formación complementaria">
+            <div class="book-content">
+              <h2>Formación complementaria</h2>
+              <p>
+                Gran parte de lo que sé, nació de las ganas de explorar por mi
+                cuenta: cursos, prácticas, experimentos, documentación, herramientas nuevas y
+                horas probando cómo funcionan las cosas por dentro.
+              </p>
+              <p>
+                Me gusta mezclar saberes técnicos, diseño, animación,
+                metodologías ágiles y nuevas herramientas sin quedarme en una
+                sola cajita. Cuando algo me llama la atención, me meto de
+                lleno hasta entenderlo y hacerlo mío.
+              </p>
+            </div>
+          </div>
+          <div class="book-page complementary-back-page" aria-label="Interior de formación complementaria">
+
+            <div class="book-content">
+              <ul>
+                <li><strong>Java Programming</strong> | Oracle Academy (May. 2026)</li>
+                <li><strong>Introduction to Cloud Infrastructure in Azure</strong> | Microsoft Learn (Oct. 2026)</li>
+                <li><strong>2026 Aspire Leaders Program</strong> | Aspire Institute (Sep. 2026)</li>
+                <li><strong>JAVA Fundamentals</strong> | Oracle Academy (Oct. 2025)</li>
+                <li><strong>Database Design and Programming</strong> | Oracle Academy (Oct. 2025)</li>
+                <li><strong>Certificación en Fundamentos de Scrum (SFC™)</strong> | SCRUMstudy (2021)</li>
+                <li><strong>Angular avanzado: MEAN, JWT y animaciones</strong> | Udemy (2021)</li>
+                <li><strong>Máster en Frameworks de JavaScript</strong> | Udemy (2020)</li>
+                <li><strong>Introducción al desarrollo de videojuegos en Unity</strong> | Universidad de los Andes /
+                  Coursera (2018)</li>
+                <li><strong>Modelado de productos en 3D y motion graphics After Effects y Cinema 4D</strong> | Autodesk
+                  /
+                  Naska Digital (2016)</li>
+                <li><strong>Programación para todos - Python</strong> | Universidad de Michigan / Coursera (May. 2017)
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="book-page purpose-page" aria-label="Lo que me mueve">
+            <div class="book-content">
+              <h2>Lo que me mueve y lo que construyo</h2>
+              <p>
+                Si hay algo que atraviesa todo lo que hago —desde aquellos
+                juguetes de cartón hasta los sistemas en los que trabajo hoy—
+                es el impulso de transformar ideas en algo real que conecte,
+                sume y tenga sentido.
+              </p>
+              <p>
+                No me interesa solo que algo funcione; me importa cómo se
+                siente, cómo acompaña a las personas y qué huella deja. Este
+                diario es apenas un pedacito de ese camino: una mezcla de
+                código, curiosidad, afecto y ganas de seguir descubriendo qué
+                viene después.
+              </p>
+            </div>
+          </div>
+          <div class="book-page purpose-back-page" aria-label="Interior de lo que me mueve"></div>
+
+          <div class="book-page skills-page" aria-label="Skills">
+            <div class="book-content">
+              <h2>Mi kit de herramientas</h2>
+              <ul class="skills-list">
+                <li>
+                  <strong>🔹 Development &amp; Technologies:</strong> PHP (plain &amp; Laravel),
+                  Angular (AngularJS to latest versions, RxJS), React, Node.js, NestJS,
+                  Express, JavaScript (ES6+), TypeScript, HTML5, CSS3 (Sass, Less, BEM),
+                  Java, .NET (Razor, Blazor), Ionic, Apache Cordova, jQuery.
+                </li>
+                <li>
+                  <strong>🔹 Databases &amp; Data:</strong> SQL &amp; NoSQL, MySQL, MariaDB,
+                  TypeORM, MongoDB, GraphQL.
+                </li>
+                <li>
+                  <strong>🔹 Services, APIs &amp; Testing:</strong> REST, SOAP, GraphQL,
+                  WebSockets, JWT, Jest.
+                </li>
+                <li>
+                  <strong>🔹 CMS, E-commerce &amp; Repositories:</strong> WordPress (plugins &amp;
+                  administration), Joomla, Sitecore, Adobe Experience Manager (AEM), VTEX
+                  (Legacy &amp; IO, MasterData), SAP CDC, Git.
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="book-page skills-back-page" aria-label="Skills">
+            <div class="book-content">
+              <ul>
+                
+                <li>
+                  <strong>🔹 Cloud, Servers &amp; DevOps:</strong> Azure, Amazon Web
+                  Services (AWS), Firebase, RedHat, Apache, Unix, Linux, CloudBees, cPanel,
+                  Hostinger, GoDaddy, DreamHost.
+                </li>
+                <li>
+                  <strong>🔹 Design, Multimedia &amp; 3D:</strong> Photoshop, After Effects,
+                  Illustrator, Premiere Pro, Figma, Blender, Cinema 4D, 3ds Max, Unity.
+                </li>
+                <li>
+                  <strong>🔹 Agile, Management &amp; Dev Tools:</strong> Scrum, Kanban, Jira,
+                  Confluence, Notion, Trello, Webpack, Gulp, Google Tag Manager (GTM), VSCode,
+                  XAMPP, HeidySQL, Robo3T, Charles, AI tools (Claude Code, Gemini, GPT,
+                  Cursor, Copilot, Ollama).
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="book-page thanks-back-page">
+            <div class="book-content">
+            <h3>¡Gracias!</h3>
+            </div>
+          </div>
+          <div class="book-page back-cover-page" aria-label="Contraportada"></div>
+        </div>
+        <button type="button" class="diary-control diary-control--next" aria-label="Página siguiente">
+          &#8250;
+        </button>
+      </section>
     </div>
+  </section>
 
-    <script src="./_scripts/scroll-animation.js"></script>
-    <script src="./_scripts/description-parallax.js"></script>
-    <script src="./_scripts/smooth-page-scroll.js"></script>
-    <script src="./_scripts/site-menu.js"></script>
-    <script src="./_scripts/contact.js"></script>
+  <div id="scrollTrack" class="video-container">
+    <div class="sticky-video-wrapper">
+      <video class="video" id="miVideo" src="./_media/cabana.mp4" muted playsinline preload="auto"></video>
+      <video id="loopVideo" src="./_media/cabanaloop.webm" muted playsinline loop preload="auto"
+        class="video video--loop"></video>
+    </div>
+  </div>
 
-    <canvas id="slashCanvas"></canvas>
+  <div id="imageWrapper" class="image-wrapper">
+    <div id="zoomImage" class="zoom-image">
+      <img src="./_media/ventana.png" class="zoom-image__background" />
+      <section class="jobs">
+        <div class="cards-section" x-data="experienceApp()">
+          <template x-for="(project, index) in showcaseProjects" :key="project.id">
+            <article class="job-card" :id="'job-card-' + (index + 1)">
+              <video :src="project.media" :aria-label="'Vista previa de ' + project.name" autoplay loop muted
+                playsinline preload="metadata"></video>
+              <img class="job-company-logo" :src="project.companyLogo" :alt="'Logo de ' + project.companyName" />
+              <h3 class="job-title" x-text="project.name"></h3>
+              <p class="job-description" x-text="project.description"></p>
+              <div class="chip-block">
+                <template x-for="technology in project.technologies.slice(0, 3)" :key="technology">
+                  <span class="chip" x-text="technology"></span>
+                </template>
+              </div>
+            </article>
+          </template>
+        </div>
 
-    <script defer src="_scripts/external/alpine.min.js"></script>
+        <div x-data="experienceApp()" class="experiences" id="experiencia">
+          <div class="experience-layout">
+            <aside class="experience-sidebar" aria-label="Filtros de experiencias">
+              <section class="experience-filter-group">
+                <h2>Años</h2>
+                <div class="experience-filter-options">
+                  <button type="button" class="experience-filter-option"
+                    :class="{ 'experience-filter-option--active': selectedYear === '' }"
+                    :aria-pressed="selectedYear === ''" @click="selectedYear = ''; selectedCompany = ''">
+                    Todos los años
+                  </button>
+                  <template x-for="year in availableYears" :key="year">
+                    <button type="button" class="experience-filter-option"
+                      :class="{ 'experience-filter-option--active': selectedYear === year }"
+                      :aria-pressed="selectedYear === year" x-text="year"
+                      @click="selectedYear = year; selectedCompany = ''"></button>
+                  </template>
+                </div>
+              </section>
 
-    <script src="./experiences.js"></script>
+              <section class="experience-filter-group">
+                <h2>Empresas</h2>
+                <div class="experience-filter-options">
+                  <button type="button" class="experience-filter-option"
+                    :class="{ 'experience-filter-option--active': selectedCompany === '' }"
+                    :aria-pressed="selectedCompany === ''" @click="selectedCompany = ''">
+                    Todas las empresas
+                  </button>
+                  <template x-for="company in companiesForSelectedYear" :key="company.id">
+                    <button type="button" class="experience-filter-option"
+                      :class="{ 'experience-filter-option--active': selectedCompany === company.id }"
+                      :aria-pressed="selectedCompany === company.id" x-text="company.company"
+                      @click="selectedCompany = company.id"></button>
+                  </template>
+                </div>
+              </section>
+            </aside>
 
-    <script src="./_scripts/experience-app.js"></script>
+            <main class="experience-content">
+              <div class="filters">
+                <input type="text" x-model.debounce.500ms="search" placeholder="Filtrar por tecnología o empresa..." />
 
-    <script src="./_scripts/external/jquery.min.js"></script>
-    <script src="./_scripts/external/turn.min.js"></script>
-    <script src="./_scripts/diary.js"></script>
-    <script src="./_scripts/scripts.js"></script>
-    <script src="./_scripts/cover-movement-effect.js"></script>
-    <script src="./_scripts/cursor.js" async></script>
-  </body>
+                <div class="filter-list" role="list" aria-label="Filtros de tecnologías">
+                  <button type="button" class="tag" :class="{ 'tag--active': selectedFilter === '' }"
+                    @click="selectedFilter = ''">
+                    Todos
+                  </button>
+                  <template x-for="tech in availableFilters" :key="tech">
+                    <button type="button" class="tag" :class="{ 'tag--active': selectedFilter === tech }" x-text="tech"
+                      @click="selectedFilter = tech"></button>
+                  </template>
+                </div>
+              </div>
+
+              <div class="grid">
+                <template x-for="company in filteredExperiences" :key="company.id">
+                  <div class="company-group">
+                    <div class="company-header">
+                      <h3 x-text="company.company"></h3>
+                      <p x-text="company.position"></p>
+                    </div>
+
+                    <div class="cards">
+                      <template x-for="project in projectsForSelectedYear(company)" :key="project.id">
+                        <article class="card">
+                          <h4 x-text="project.name"></h4>
+                          <p x-text="project.description"></p>
+                          <div class="tags">
+                            <template x-for="tech in project.technologies" :key="tech">
+                              <span class="chip" x-text="tech"></span>
+                            </template>
+                          </div>
+                        </article>
+                      </template>
+                    </div>
+                  </div>
+                </template>
+                <p class="experience-empty-state" x-show="filteredExperiences.length === 0">
+                  No se encontraron experiencias con estos filtros.
+                </p>
+              </div>
+            </main>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="./_scripts/scroll-animation.js"></script>
+  <script src="./_scripts/description-parallax.js"></script>
+  <script src="./_scripts/smooth-page-scroll.js"></script>
+  <script src="./_scripts/site-menu.js"></script>
+  <script src="./_scripts/contact.js"></script>
+
+  <canvas id="slashCanvas"></canvas>
+
+  <script defer src="_scripts/external/alpine.min.js"></script>
+
+  <script src="./experiences.js"></script>
+
+  <script src="./_scripts/experience-app.js"></script>
+
+  <script src="./_scripts/external/jquery.min.js"></script>
+  <script src="./_scripts/external/turn.min.js"></script>
+  <script src="./_scripts/diary.js"></script>
+  <script src="./_scripts/scripts.js"></script>
+  <script src="./_scripts/cover-movement-effect.js"></script>
+  <script src="./_scripts/cursor.js" async></script>
+  <script src="./_scripts/company-logo-carousel.js"></script>
+</body>
+
 </html>

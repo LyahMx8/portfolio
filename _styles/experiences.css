@@ -181,6 +181,14 @@
 }
 
 @media (max-width: 760px) {
+  
+  .company-group {
+    padding: 0;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  
   .experience-layout {
     grid-template-columns: 1fr;
   }
@@ -188,5 +196,12 @@
   .experience-sidebar {
     position: static;
     max-height: none;
+    display: flex;
+    gap: 20px;
+  }
+  .experience-filter-group + .experience-filter-group {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
   }
 }
