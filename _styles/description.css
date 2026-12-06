@@ -1,3 +1,528 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:ed711ef64009ccc1706f9211b1eea8b8fedb7bb7a97d5618282ee748d339a415
-size 5834
+.description {
+  margin: 195vh auto -15vh;
+  position: relative;
+  width: 100%;
+  height: 1955px;
+  overflow-x: clip;
+  perspective: 700px;
+  --parallax-scroll-offset: 0px;
+  --parallax-scroll-distance: 0px;
+}
+@media (max-width: 768px) {
+  .description {
+    margin: 176vh auto -15vh;
+  }
+}
+
+.lago {
+  position: absolute;
+  top: -120vh;
+  left: -5%;
+  width: 110%;
+  height: 1600px;
+  z-index: -2;
+  background-position: top center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.lago-1 {
+  z-index: -4;
+  background-image: url("../_media/lago.png");
+}
+
+.lago-2 {
+  z-index: -3;
+  background-image: url("../_media/lago-2.png");
+}
+
+.lago-3 {
+  z-index: -2;
+  background-image: url("../_media/lago-3.png");
+}
+.lago-4 {
+  z-index: -1;
+  background-image: url("../_media/lago-4.png");
+  background-size: cover;
+  background-position: bottom center;
+  margin-top: 838px;
+}
+
+/* .description::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  margin-top: -20px;
+  background-image: url("../_media/rocas.png");
+  background-position: center calc(0% - var(--parallax-scroll-distance));
+  background-size: 105% auto;
+  background-repeat: no-repeat;
+} */
+
+.diary-controls {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  right: 0;
+  left: 0;
+  margin: 0 auto;
+  width: min(100%, 980px);
+  transform: translate3d(0, var(--parallax-scroll-offset), 0) scale(0.7);
+}
+.diary-layout {
+  z-index: 4;
+  top: 160vh;
+}
+.diary-layout::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 90%;
+  margin-top: -20px;
+  background: url("../_media/rocas-locas.png") top center / contain no-repeat;
+}
+
+.my-diary {
+  max-width: 100%;
+}
+
+.book-page {
+  position: relative;
+  overflow: hidden;
+  background-image: url("../_media/Libro/Pagina4.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 103% 100%;
+}
+
+.book-content {
+  padding: 75px 66px 0;
+  height: 458px;
+  overflow-y: auto;
+}
+
+.index-page { background-image: url("../_media/libro/Pagina3.png"); }
+.index-back-page { background-image: url("../_media/libro/Pagina1.png"); }
+.education-back-page, 
+.complementary-back-page {
+  background-image: url("../_media/libro/Pagina5.png");
+} 
+.education-back-page .book-content, 
+.complementary-back-page .book-content { 
+  padding: 56px 16px 0 43px;
+  height: 506px;
+}
+.book-page.p3 .book-content {
+  padding: 135px 66px;
+}
+
+.book-content h2 {
+  font-size: 1.5rem;
+  line-height: 1.2em;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.book-content h3 {
+  font-size: 1.8rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  line-height: 1.6em;
+  text-align: center;
+  margin-top: 90%;
+  margin-left: 20%;
+}
+.book-content ul li {
+  list-style: disc;
+  line-height: 1.5em;
+}
+
+.cover-page {
+  background-image: url("../_media/Libro/Portada.png");
+}
+.spine-page {
+  background-image: url("../_media/Libro/LomoIzq.png");
+  transform: scale(1.02) translateX(9px);
+  background-size: 100% 100%;
+}
+.back-cover-page {
+  background-image: url("../_media/Libro/LomoDer.png");
+}
+
+#my-diary .page-wrapper {
+  perspective: 2000px !important;
+  -webkit-perspective: 2000px !important;
+}
+
+#my-diary .turn-page {
+  transition: transform 0.3s ease;
+}
+.diary-control {
+  position: absolute;
+  height: 100%;
+  width: 40%;
+  z-index: 9;
+}
+.diary-control--previous {
+  left: 0;
+}
+.diary-control--next {
+  right: 0;
+}
+
+.diary-control:disabled {
+  visibility: hidden;
+}
+
+@media (max-width: 760px) {
+  .diary-controls {
+    transform: translate3d(0, var(--parallax-scroll-offset), 0);
+  }
+
+  .book-content,
+  .education-back-page .book-content,
+  .complementary-back-page .book-content,
+  .book-page.p3 .book-content {
+    height: 100%;
+    padding: 40px 12px 12px;
+  }
+
+  .book-content h2 {
+    font-size: clamp(0.9rem, 3.8vw, 1.2rem);
+  }
+
+  .book-content h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-diary {
+    scroll-behavior: auto;
+  }
+}
+
+.video-container {
+  --scroll-distance: 1200px;
+  width: 100%;
+  height: calc(100vh + var(--scroll-distance));
+  position: relative;
+}
+.sticky-video-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transition: opacity 0.25s ease;
+}
+
+.video--loop {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.image-wrapper {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.zoom-image {
+  width: 100%;
+  height: 100vh;
+  opacity: 0;
+  transform: scale(3);
+  transition: transform 0.05s linear;
+}
+
+.zoom-image__background {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+@media (max-width: 768px) {
+  .zoom-image__background {
+    object-fit: cover;
+    object-position: right;
+  }
+}
+
+.jobs {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow-y: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.jobs--scrollable {
+  pointer-events: auto;
+}
+
+.cards-section {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+}
+
+.job-card {
+  position: absolute;
+  width: 308px;
+  height: 155px;
+  background: url("../_media/marco.png") no-repeat center center;
+  background-size: contain;
+}
+
+#job-card-1 {
+  top: 17%;
+  left: 22%;
+}
+#job-card-2 {
+  bottom: 20%;
+  left: 10%;
+}
+#job-card-3 {
+  top: 10%;
+  right: 23%;
+}
+#job-card-4 {
+  bottom: 10%;
+  right: 24%;
+}
+@media (max-width: 1129px) {
+  #job-card-1 {
+    top: 15%;
+    left: 10%;
+  }
+  #job-card-2 {
+    bottom: 15%;
+    left: 5%;
+  }
+  #job-card-3 {
+    top: 5%;
+    right: 10%;
+  }
+  #job-card-4 {
+    bottom: 5%;
+    right: 10%;
+  }
+}
+@media (max-width: 772px) {
+  .cards-section {
+    height: auto;
+    margin: 20px 0;
+  }
+  .job-card {
+    position: relative;
+    top: initial !important;
+    bottom: initial !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 0 auto 15px;
+  }
+}
+
+
+.job-card img:not(.job-company-logo),
+.job-card video {
+  width: 147px;
+  height: 86px;
+  object-fit: fill;
+  position: absolute;
+  top: 23px;
+  left: 23px;
+  border-radius: 6px;
+}
+
+.job-company-logo[src*="white"] {
+  mix-blend-mode: difference;
+}
+
+.job-company-logo {
+  position: absolute;
+  width: 53px;
+  height: 27px;
+  bottom: 15px;
+  right: 23px;
+  object-fit: contain;
+}
+
+.job-description {
+  position: absolute;
+  font-size: 10px;
+  color: #2f2f2f;
+  width: 109px;
+  height: 50px;
+  top: 56px;
+  right: 24px;
+  display: webkit-box;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}
+.job-title {
+  position: absolute;
+  font-family: var(--serif);
+  width: 110px;
+  top: 22px;
+  right: 24px;
+  color: #2f2f2f;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.chip-block {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  bottom: 17px;
+  left: 19px;
+}
+.chip {
+  font-size: 10px;
+  padding: 2px 6px;
+  background-color: #009bcf19;
+  border-radius: 12px;
+  border: 1px solid #009acf;
+}
+
+.empresas-stage {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 160vh;
+  pointer-events: none;
+}
+
+.empresas {
+  position: sticky;
+  top: 10vh;
+  margin: 0 60px;
+  padding: 1rem 0;
+  pointer-events: auto;
+}
+
+@media screen and (max-width: 600px) {
+  .empresas {
+    margin: 0 20px;
+  }
+}
+
+.empresas__title {
+  margin: 0 0 1rem;
+  color: var(--white);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.empresas__viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.5rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.empresas__track {
+  display: flex;
+  width: max-content;
+  animation: empresas-scroll 150s linear infinite;
+  animation-play-state: running;
+}
+
+.empresas__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0 1.5rem 0 0;
+  list-style: none;
+}
+
+.empresas__item {
+  display: flex;
+  flex: 0 0 9.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 9.5rem;
+  height: 5.5rem;
+  padding: 0.75rem;
+}
+
+.empresas__item img {
+  display: block;
+  max-width: 100%;
+  max-height: 3.75rem;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.16));
+}
+
+@keyframes empresas-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .empresas__group {
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .empresas__item {
+    flex-basis: 7.5rem;
+    width: 7.5rem;
+    height: 4.75rem;
+    padding: 0.6rem;
+  }
+
+  .empresas__item img {
+    max-height: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empresas__viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .empresas__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+}

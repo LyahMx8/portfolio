@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:e252c815ec6b640635d954ebb0cb7b25601457ce3d7c69c3699b44cd805e2248
-size 210
+:root {
+  --black: #505050;
+  --white: #f5f5f8;
+  --grey: #e4e5ec;
+  --darkgrey: #969696;
+  --red: #e37174;
+  --purple: #b16578;
+  --darkpurple: #81395b;
+  --blue: #122268;
+  --lightblue: #202f71;
+}

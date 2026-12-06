@@ -1,3 +1,196 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:c41b7b362c01e289a3e401c4deb5ce0032fd5ff61852a2f1556e87b31afe56d6
-size 3701
+.site-menu__page-start {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.site-menu {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  z-index: 10001;
+  display: flex;
+  width: 56px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 36px;
+  background: rgba(255, 247, 250, 0.86);
+  box-shadow:
+    0 16px 42px rgba(18, 34, 104, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-130%, -50%, 0) scale(0.96);
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1),
+    width 0.4s cubic-bezier(0.2, 0.75, 0.25, 1),
+    visibility 0s linear 0.55s;
+}
+@media (max-width: 768px) {
+  .site-menu {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: blur(4px);
+  }
+}
+
+.site-menu--visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, -50%, 0) scale(1);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.site-menu--expanded {
+  width: 198px;
+}
+
+.site-menu__brand {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #f3a5bd, #8299df);
+  box-shadow: 0 5px 13px rgba(111, 93, 160, 0.2);
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.site-menu__brand:focus-visible {
+  outline: 2px solid #b16578;
+  outline-offset: 2px;
+}
+
+.site-menu__link {
+  display: none;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 3px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--blue);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.site-menu__link:hover,
+.site-menu__link:focus-visible,
+.site-menu__link[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 5px 16px rgba(18, 34, 104, 0.1);
+}
+
+.site-menu__link:hover {
+  transform: translateX(2px);
+}
+
+.site-menu__link:focus-visible {
+  outline: 2px solid #b16578;
+  outline-offset: 1px;
+}
+
+.site-menu__icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid rgba(18, 34, 104, 0.08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 700;
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.35s ease;
+}
+
+.site-menu__link:hover .site-menu__icon,
+.site-menu__link:focus-visible .site-menu__icon,
+.site-menu__link[aria-current="page"] .site-menu__icon {
+  transform: rotate(-8deg) scale(1.05);
+  background: linear-gradient(140deg, #f3a5bd, #8299df);
+  color: #fff;
+}
+
+.site-menu__label {
+  max-width: 0;
+  overflow: hidden;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  white-space: nowrap;
+  transform: translateX(-6px);
+  transition:
+    max-width 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.35s ease;
+}
+
+.site-menu--expanded .site-menu__link {
+  display: flex;
+}
+
+.site-menu--expanded .site-menu__brand {
+  margin-bottom: 5px;
+}
+
+.site-menu--expanded .site-menu__label {
+  max-width: 120px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 600px) {
+  .site-menu {
+    left: 8px;
+  }
+}
+
+@media (hover: none) {
+  .site-menu.site-menu--expanded {
+    width: 160px;
+  }
+
+  .site-menu.site-menu--expanded .site-menu__label {
+    max-width: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu,
+  .site-menu__brand,
+  .site-menu__link,
+  .site-menu__icon,
+  .site-menu__label {
+    transition-duration: 0.01ms;
+  }
+}

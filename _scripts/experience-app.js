@@ -1,3 +1,147 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:88f537be0e4be210d65ea536933b7589e91fdadb20e966cd7892d03405e28934
-size 4784
+document.addEventListener("alpine:init", () => {
+  Alpine.data("experienceApp", () => ({
+    experiences: [],
+    search: "",
+    selectedFilter: "",
+    selectedYear: "",
+    selectedCompany: "",
+    async init() {
+      try {
+        if (!experiences) throw new Error("No se pudo cargar el JSON");
+        this.experiences = experiences;
+        console.log("Experiencias cargadas:", this.experiences);
+      } catch (error) {
+        console.error(error);
+        this.experiences = [];
+      }
+    },
+    get showcaseProjects() {
+      return this.experiences.flatMap((company) =>
+        (company.projects || [])
+          .filter((project) => project.showcase)
+          .map((project) => ({
+            ...project,
+            companyName: company.company,
+            companyLogo: project.logo || company.logo || "",
+            media:
+              project.showcaseMedia ||
+              (project.mediaFolder
+                ? `${project.mediaFolder}/featured.mp4`
+                : ""),
+          })),
+      );
+    },
+    getYear(value) {
+      const yearText = String(value ?? "").slice(0, 4);
+      const year = Number(yearText);
+      return /^\d{4}$/.test(yearText) && year > 0 ? year : null;
+    },
+    yearsInRange(dates) {
+      const startYear = this.getYear(dates?.start);
+      const endYear = this.getYear(dates?.end);
+      if (startYear === null && endYear === null) return [];
+
+      const firstYear = startYear ?? endYear;
+      const lastYear = endYear ?? startYear;
+      if (firstYear > lastYear) return [];
+
+      return Array.from(
+        { length: lastYear - firstYear + 1 },
+        (_, index) => firstYear + index,
+      );
+    },
+    yearsForProject(company, project) {
+      const projectYears = this.yearsInRange(project?.dates);
+      return projectYears.length
+        ? projectYears
+        : this.yearsInRange(company?.period);
+    },
+    yearsForExperience(company) {
+      const projects = Array.isArray(company?.projects) ? company.projects : [];
+      if (!projects.length) return this.yearsInRange(company?.period);
+
+      return Array.from(
+        new Set(
+          projects.flatMap((project) =>
+            this.yearsForProject(company, project),
+          ),
+        ),
+      );
+    },
+    get availableYears() {
+      return Array.from(
+        new Set(
+          this.experiences.flatMap((company) =>
+            this.yearsForExperience(company),
+          ),
+        ),
+      ).sort((a, b) => b - a);
+    },
+    matchesSelectedYear(company) {
+      if (!this.selectedYear) return true;
+
+      return this.yearsForExperience(company).includes(
+        Number(this.selectedYear),
+      );
+    },
+    projectsForSelectedYear(company) {
+      const projects = Array.isArray(company?.projects) ? company.projects : [];
+      if (!this.selectedYear) return projects;
+
+      const selectedYear = Number(this.selectedYear);
+      return projects.filter((project) =>
+        this.yearsForProject(company, project).includes(selectedYear),
+      );
+    },
+    get companiesForSelectedYear() {
+      return this.experiences.filter((company) =>
+        this.matchesSelectedYear(company),
+      );
+    },
+    get availableFilters() {
+      const filters = new Set();
+      this.experiences.forEach((company) => {
+        (company.projects || []).forEach((project) => {
+          (project.technologies || []).forEach((tech) => filters.add(tech));
+        });
+      });
+      return Array.from(filters).sort();
+    },
+    get filteredExperiences() {
+      const query = this.search.trim().toLowerCase();
+      return this.experiences.filter((company) => {
+        const matchesYear = this.matchesSelectedYear(company);
+        const matchesCompany =
+          !this.selectedCompany || company.id === this.selectedCompany;
+        const companyText =
+          `${company.company} ${company.position}`.toLowerCase();
+        const matchesQuery =
+          !query ||
+          companyText.includes(query) ||
+          (company.projects || []).some((project) => {
+            const projectText = [
+              project.name,
+              project.description,
+              ...(project.technologies || []),
+            ]
+              .join(" ")
+              .toLowerCase();
+            return projectText.includes(query);
+          });
+
+        const matchesFilter =
+          !this.selectedFilter ||
+          (company.projects || []).some((project) =>
+            (project.technologies || []).includes(this.selectedFilter),
+          );
+
+        return (
+          matchesYear &&
+          matchesCompany &&
+          matchesQuery &&
+          matchesFilter
+        );
+      });
+    },
+  }));
+});
