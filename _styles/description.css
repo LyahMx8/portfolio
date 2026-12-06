@@ -70,8 +70,8 @@
   right: 0;
   left: 0;
   margin: 0 auto;
+  transform:scale(0.7);
   width: min(100%, 980px);
-  transform: translate3d(0, var(--parallax-scroll-offset), 0) scale(0.7);
 }
 .diary-layout {
   z-index: 4;
@@ -180,9 +180,6 @@
 }
 
 @media (max-width: 760px) {
-  .diary-controls {
-    transform: translate3d(0, var(--parallax-scroll-offset), 0);
-  }
 
   .book-content,
   .education-back-page .book-content,
