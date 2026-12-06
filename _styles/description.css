@@ -94,10 +94,13 @@
 .book-page {
   position: relative;
   overflow: hidden;
-  background-image: url("../_media/Libro/Pagina4.png");
+  background-image: url("../_media/Libro/Pagina2.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: 103% 100%;
+}
+[class*="back-page"] {
+  background-image: url("../_media/Libro/Pagina4.png");
 }
 
 .book-content {
