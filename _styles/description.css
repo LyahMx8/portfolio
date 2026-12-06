@@ -106,11 +106,11 @@
   overflow-y: auto;
 }
 
-.index-page { background-image: url("../_media/libro/Pagina3.png"); }
-.index-back-page { background-image: url("../_media/libro/Pagina1.png"); }
+.index-page { background-image: url("../_media/Libro/Pagina3.png"); }
+.index-back-page { background-image: url("../_media/Libro/Pagina1.png"); }
 .education-back-page, 
 .complementary-back-page {
-  background-image: url("../_media/libro/Pagina5.png");
+  background-image: url("../_media/Libro/Pagina5.png");
 } 
 .education-back-page .book-content, 
 .complementary-back-page .book-content { 
