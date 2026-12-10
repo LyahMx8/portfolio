@@ -1,4 +1,56 @@
 document.addEventListener("alpine:init", () => {
+  Alpine.store("projectModal", {
+    isOpen: false,
+    project: null,
+    companyName: "",
+    companyLogo: "",
+    position: "",
+    location: "",
+    period: "",
+    media: [],
+    activeMediaIndex: 0,
+    open(project, company = {}) {
+      const sourceFiles = [
+        ...(project.mediaFiles || []),
+        ...(project.showcaseMedia ? [project.showcaseMedia] : []),
+      ];
+      const files = Array.from(new Set(sourceFiles));
+
+      this.project = project;
+      this.companyName =
+        company.companyName || company.company || project.companyName || "";
+      this.companyLogo =
+        company.logo ||
+        project.employerLogo ||
+        project.companyLogo ||
+        project.logo ||
+        "";
+      this.position = company.position || project.companyPosition || "";
+      this.location = company.location || project.companyLocation || "";
+      const dates =
+        project.dates || company.period || project.companyPeriod;
+      this.period = dates
+        ? [dates.start, dates.end].filter(Boolean).map((date) => date.slice(0, 4)).join(" – ")
+        : "";
+      this.media = files.map((src) => {
+        const name = src.split("/").pop();
+        return {
+          src,
+          name,
+          type: /\.(mp4|webm|ogg)$/i.test(name) ? "video" : "image",
+        };
+      });
+      this.activeMediaIndex = 0;
+      this.isOpen = true;
+    },
+    selectMedia(index) {
+      this.activeMediaIndex = index;
+    },
+    close() {
+      this.isOpen = false;
+    },
+  });
+
   Alpine.data("experienceApp", () => ({
     experiences: [],
     search: "",
@@ -22,6 +74,10 @@ document.addEventListener("alpine:init", () => {
           .map((project) => ({
             ...project,
             companyName: company.company,
+            companyPosition: company.position,
+            companyLocation: company.location,
+            companyPeriod: company.period,
+            employerLogo: company.logo || "",
             companyLogo: project.logo || company.logo || "",
             media:
               project.showcaseMedia ||

@@ -182,15 +182,30 @@
 
 @media (max-width: 760px) {
   
+  .experience-filter-option {
+    font-size: 0.9rem;
+  }
+
   .company-group {
     padding: 0;
   }
+
   .cards {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 48% 49%;
+    gap: 0.5rem;
+  }
+  
+  .card {
+    padding: 2.5rem 1rem;
+    gap: 0.5rem;
+  }
+  .card p {
+    font-size: 0.7rem;
   }
   
   .experience-layout {
     grid-template-columns: 1fr;
+    padding: 0 .5rem;
   }
 
   .experience-sidebar {

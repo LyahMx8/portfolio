@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./_styles/experiences.css" />
   <link rel="stylesheet" href="./_styles/menu.css" />
   <link rel="stylesheet" href="./_styles/contact.css" />
+  <link rel="stylesheet" href="./_styles/modal.css" />
 </head>
 
 <body>
@@ -457,7 +458,10 @@
       <section class="jobs">
         <div class="cards-section" x-data="experienceApp()">
           <template x-for="(project, index) in showcaseProjects" :key="project.id">
-            <article class="job-card" :id="'job-card-' + (index + 1)">
+            <article class="job-card" :id="'job-card-' + (index + 1)" role="button" tabindex="0"
+              aria-haspopup="dialog" @click.prevent.stop="$store.projectModal.open(project)"
+              @keydown.enter.prevent.stop="$store.projectModal.open(project)"
+              @keydown.space.prevent.stop="$store.projectModal.open(project)">
               <video :src="project.media" :aria-label="'Vista previa de ' + project.name" autoplay loop muted
                 playsinline preload="metadata"></video>
               <img class="job-company-logo" :src="project.companyLogo" :alt="'Logo de ' + project.companyName" />
@@ -536,7 +540,10 @@
 
                     <div class="cards">
                       <template x-for="project in projectsForSelectedYear(company)" :key="project.id">
-                        <article class="card">
+                        <article class="card" role="button" tabindex="0" aria-haspopup="dialog"
+                          @click.prevent.stop="$store.projectModal.open(project, company)"
+                          @keydown.enter.prevent.stop="$store.projectModal.open(project, company)"
+                          @keydown.space.prevent.stop="$store.projectModal.open(project, company)">
                           <h4 x-text="project.name"></h4>
                           <p x-text="project.description"></p>
                           <div class="tags">
@@ -558,7 +565,100 @@
         </div>
       </section>
     </div>
-  </div>
+  </div>`
+
+  <section class="modal-backdrop" x-data x-cloak x-show="$store.projectModal.isOpen"
+    x-effect="$store.projectModal.isOpen && $nextTick(() => $refs.projectDialog.focus())"
+    @click.self="$store.projectModal.close()" @keydown.escape.window="$store.projectModal.close()">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"
+      tabindex="-1" x-ref="projectDialog">
+      <button class="modal-close" type="button" aria-label="Cerrar detalles del proyecto"
+        @click="$store.projectModal.close()">&times;</button>
+      <aside class="modal-sidebar">
+        <div class="modal-brand">
+          <img x-show="$store.projectModal.companyLogo" :src="$store.projectModal.companyLogo"
+            :alt="'Logo de ' + $store.projectModal.companyName" />
+          <span class="modal-brand__fallback" x-show="!$store.projectModal.companyLogo"
+            x-text="$store.projectModal.companyName.slice(0, 2).toUpperCase()"></span>
+          <p x-text="$store.projectModal.companyName"></p>
+        </div>
+        <div class="modal-sidebar__caption">
+          <span>PROYECTO</span>
+          <p x-text="$store.projectModal.project?.name"></p>
+        </div>
+      </aside>
+
+      <main class="modal-center">
+        <section class="modal-hero">
+          <div class="modal-hero__copy">
+            <p class="modal-eyebrow"
+              x-text="$store.projectModal.period ? 'PROYECTO · ' + $store.projectModal.period : 'PROYECTO'"></p>
+            <h2 id="project-modal-title" x-text="$store.projectModal.project?.name"></h2>
+            <p class="modal-description" x-text="$store.projectModal.project?.description"></p>
+            <a class="modal-project-link" x-show="$store.projectModal.project?.url"
+              :href="$store.projectModal.project?.url" target="_blank" rel="noopener noreferrer">
+              Explorar proyecto <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="modal-feature" aria-label="Vista destacada del proyecto">
+            <template x-if="$store.projectModal.media[$store.projectModal.activeMediaIndex]?.type === 'image'">
+              <img :src="$store.projectModal.media[$store.projectModal.activeMediaIndex].src"
+                :alt="$store.projectModal.project?.name + ' — ' + $store.projectModal.media[$store.projectModal.activeMediaIndex].name" />
+            </template>
+            <template x-if="$store.projectModal.media[$store.projectModal.activeMediaIndex]?.type === 'video'">
+              <video :src="$store.projectModal.media[$store.projectModal.activeMediaIndex].src"
+                controls playsinline preload="metadata"></video>
+            </template>
+            <div class="modal-feature__empty" x-show="!$store.projectModal.media.length">
+              <span>PROYECTO</span>
+              <p x-text="$store.projectModal.project?.name"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="modal-gallery" x-show="$store.projectModal.media.length > 1"
+          aria-label="Galería del proyecto">
+          <template x-for="(item, index) in $store.projectModal.media" :key="item.src">
+            <button type="button" class="modal-thumb"
+              :class="{ 'modal-thumb--active': $store.projectModal.activeMediaIndex === index }"
+              :aria-label="'Mostrar ' + item.name" :aria-pressed="$store.projectModal.activeMediaIndex === index"
+              @click="$store.projectModal.selectMedia(index)">
+              <img x-show="item.type === 'image'" :src="item.type === 'image' ? item.src : null" alt="" />
+              <span class="modal-thumb__video" x-show="item.type === 'video'" aria-hidden="true">▶ VIDEO</span>
+              <span class="modal-thumb__name" x-text="item.name"></span>
+            </button>
+          </template>
+        </div>
+      </main>
+
+      <aside class="modal-details">
+        <div class="modal-detail">
+          <span>EMPRESA</span>
+          <p x-text="$store.projectModal.companyName"></p>
+        </div>
+        <div class="modal-detail" x-show="$store.projectModal.period">
+          <span>PERIODO</span>
+          <p x-text="$store.projectModal.period"></p>
+        </div>
+        <div class="modal-detail" x-show="$store.projectModal.location">
+          <span>UBICACION</span>
+          <p x-text="$store.projectModal.location"></p>
+        </div>
+        <div class="modal-detail" x-show="$store.projectModal.position">
+          <span>ROL</span>
+          <p x-text="$store.projectModal.position"></p>
+        </div>
+        <div class="modal-detail modal-detail--technologies">
+          <span>TECNOLOGIAS</span>
+          <div class="modal-tags">
+            <template x-for="tech in ($store.projectModal.project?.technologies || [])" :key="tech">
+              <span class="modal-tag" x-text="tech"></span>
+            </template>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
 
   <script src="./_scripts/scroll-animation.js"></script>
   <script src="./_scripts/description-parallax.js"></script>

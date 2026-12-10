@@ -426,15 +426,8 @@
 .empresas {
   position: sticky;
   top: 10vh;
-  margin: 0 60px;
   padding: 1rem 0;
   pointer-events: auto;
-}
-
-@media screen and (max-width: 600px) {
-  .empresas {
-    margin: 0 20px;
-  }
 }
 
 .empresas__title {
@@ -517,12 +510,8 @@
     overflow-x: auto;
     -webkit-mask-image: none;
     mask-image: none;
-    scrollbar-width: none;
     -ms-overflow-style: none;
   }
 
-  .empresas__viewport::-webkit-scrollbar {
-    display: none;
-  }
 
 }
