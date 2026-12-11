@@ -443,8 +443,9 @@
 
   <div id="scrollTrack" class="video-container">
     <div class="sticky-video-wrapper">
-      <video class="video" id="miVideo" src="./_media/cabana.mp4" muted playsinline preload="auto"></video>
-      <video id="loopVideo" src="./_media/cabanaloop.webm" muted playsinline loop preload="auto"
+      <video class="video" id="miVideo" data-lazy-src="./_media/cabana.mp4" muted playsinline
+        preload="none"></video>
+      <video id="loopVideo" data-lazy-src="./_media/cabanaloop.webm" muted playsinline loop preload="none"
         class="video video--loop"></video>
     </div>
   </div>
@@ -459,8 +460,8 @@
               aria-haspopup="dialog" @click.prevent.stop="$store.projectModal.open(project)"
               @keydown.enter.prevent.stop="$store.projectModal.open(project)"
               @keydown.space.prevent.stop="$store.projectModal.open(project)">
-              <video :src="project.media" :aria-label="'Vista previa de ' + project.name" autoplay loop muted
-                playsinline preload="metadata"></video>
+              <video :data-lazy-src="project.media" :aria-label="'Vista previa de ' + project.name"
+                x-init="window.observeShowcaseVideo($el)" loop muted playsinline preload="none"></video>
               <img class="job-company-logo" :src="project.companyLogo" :alt="'Logo de ' + project.companyName" />
               <h3 class="job-title" x-text="project.name"></h3>
               <p class="job-description" x-text="project.description"></p>
@@ -600,11 +601,12 @@
           <div class="modal-feature" aria-label="Vista destacada del proyecto">
             <template x-if="$store.projectModal.media[$store.projectModal.activeMediaIndex]?.type === 'image'">
               <img :src="$store.projectModal.media[$store.projectModal.activeMediaIndex].src"
-                :alt="$store.projectModal.project?.name + ' — ' + $store.projectModal.media[$store.projectModal.activeMediaIndex].name" />
+                :alt="$store.projectModal.project?.name + ' — ' + $store.projectModal.media[$store.projectModal.activeMediaIndex].name"
+                loading="lazy" decoding="async" />
             </template>
             <template x-if="$store.projectModal.media[$store.projectModal.activeMediaIndex]?.type === 'video'">
               <video :src="$store.projectModal.media[$store.projectModal.activeMediaIndex].src"
-                controls playsinline preload="metadata"></video>
+                controls playsinline preload="none"></video>
             </template>
             <div class="modal-feature__empty" x-show="!$store.projectModal.media.length">
               <span>PROYECTO</span>
@@ -620,7 +622,8 @@
               :class="{ 'modal-thumb--active': $store.projectModal.activeMediaIndex === index }"
               :aria-label="'Mostrar ' + item.name" :aria-pressed="$store.projectModal.activeMediaIndex === index"
               @click="$store.projectModal.selectMedia(index)">
-              <img x-show="item.type === 'image'" :src="item.type === 'image' ? item.src : null" alt="" />
+              <img x-show="item.type === 'image'" :src="item.type === 'image' ? item.src : null" alt=""
+                loading="lazy" decoding="async" />
               <span class="modal-thumb__video" x-show="item.type === 'video'" aria-hidden="true">▶ VIDEO</span>
               <span class="modal-thumb__name" x-text="item.name"></span>
             </button>
@@ -657,6 +660,7 @@
     </div>
   </section>
 
+  <script src="./_scripts/lazy-media.js"></script>
   <script src="./_scripts/scroll-animation.js"></script>
   <script src="./_scripts/description-parallax.js"></script>
   <script src="./_scripts/smooth-page-scroll.js"></script>
@@ -671,8 +675,6 @@
 
   <script src="./_scripts/experience-app.js"></script>
 
-  <script src="./_scripts/external/jquery.min.js"></script>
-  <script src="./_scripts/external/turn.min.js"></script>
   <script src="./_scripts/diary.js"></script>
   <script src="./_scripts/scripts.js"></script>
   <script src="./_scripts/cover-movement-effect.js"></script>

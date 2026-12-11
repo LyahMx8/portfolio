@@ -45,6 +45,19 @@ body.contact-popup-open {
   top: 0;
   display: block;
 }
+.contact-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: url(../_media/farol.png) no-repeat right / 100% 100%;
+  width: 139px;
+  height: 164px;
+  right: 73px;
+  left: auto;
+  top: 11%;
+  display: block;
+}
 
 .contact-panel {
   position: relative;
@@ -52,20 +65,12 @@ body.contact-popup-open {
   padding: 40px;
   height: 60%;
   overflow-y: auto;
-  right: 141px;
-  top: 20%;
+  right: 110px;
+  top: 28%;
   border-radius: 32px;
   background: color-mix(in srgb, var(--white) 86%, transparent);
-  box-shadow: -18px 0 55px color-mix(in srgb, var(--blue) 20%, transparent);
   overscroll-behavior: contain;
-  transform: translate3d(100%, 0, 0);
-  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
-  scrollbar-color: var(--grey) color-mix(in srgb, var(--white) 86%, transparent);
-
-}
-
-.contact-overlay.is-open .contact-panel {
-  transform: translate3d(0, 0, 0);
+  scrollbar-color: transparent transparent;
 }
 
 .contact-header {

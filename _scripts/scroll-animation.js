@@ -133,6 +133,7 @@
       ? Math.min(Math.max((scrollTop - trackStart) / trackRange, 0), 1)
       : 0;
     latestProgress = scrollProgress;
+    window.setShowcaseMediaActive?.(scrollProgress >= zoomStartProgress);
 
     jobs?.classList.toggle("jobs--scrollable", scrollProgress >= zoomEndProgress);
 

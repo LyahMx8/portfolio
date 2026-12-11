@@ -3,6 +3,7 @@ const ctx = canvas.getContext("2d");
 
 let points = [];
 const maxAge = 8;
+let animationFrame = null;
 
 function resize() {
   canvas.width = window.innerWidth;
@@ -13,9 +14,13 @@ resize();
 
 window.addEventListener("mousemove", (e) => {
   points.push({ x: e.clientX, y: e.clientY, age: 0 });
+  if (animationFrame === null) {
+    animationFrame = requestAnimationFrame(animate);
+  }
 });
 
 function animate() {
+  animationFrame = null;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   for (let i = points.length - 1; i >= 0; i--) {
@@ -80,6 +85,7 @@ function animate() {
     ctx.fill();
   }
 
-  requestAnimationFrame(animate);
+  if (points.length > 0) {
+    animationFrame = requestAnimationFrame(animate);
+  }
 }
-animate();
