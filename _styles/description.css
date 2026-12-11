@@ -375,7 +375,7 @@
 .job-description {
   position: absolute;
   font-size: 10px;
-  color: #2f2f2f;
+  color: var(--black);
   width: 109px;
   height: 50px;
   top: 56px;
@@ -393,7 +393,7 @@
   width: 110px;
   top: 22px;
   right: 24px;
-  color: #2f2f2f;
+  color: var(--black);
   font-size: 12px;
   font-weight: bold;
 }
@@ -408,9 +408,9 @@
 .chip {
   font-size: 10px;
   padding: 2px 6px;
-  background-color: #009bcf19;
+  background-color: color-mix(in srgb, var(--lightblue) 10%, transparent);
   border-radius: 12px;
-  border: 1px solid #009acf;
+  border: 1px solid var(--lightblue);
 }
 
 .empresas-stage {
@@ -435,15 +435,15 @@
   color: var(--white);
   font-size: clamp(1.1rem, 2vw, 1.6rem);
   text-align: center;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--black) 60%, transparent);
 }
 
 .empresas__viewport {
   width: 100%;
   overflow: hidden;
   padding: 0.5rem 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--black) 7%, var(--black) 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--black) 7%, var(--black) 93%, transparent);
 }
 
 .empresas__track {
@@ -478,7 +478,7 @@
   max-width: 100%;
   max-height: 3.75rem;
   object-fit: contain;
-  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.16));
+  filter: drop-shadow(0 6px 20px color-mix(in srgb, var(--black) 16%, transparent));
 }
 
 @keyframes empresas-scroll {

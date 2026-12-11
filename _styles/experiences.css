@@ -22,7 +22,7 @@
 .filters input {
   width: 100%;
   padding: 0.8rem 1rem;
-  border: 1px solid var(--gray4);
+  border: 1px solid var(--grey);
   border-radius: 999px;
   background: var(--white);
 }
@@ -50,19 +50,19 @@
   overflow-y: auto;
   padding: 1rem;
   border-radius: 1rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--black) 6%, transparent);
 }
 
 .experience-filter-group + .experience-filter-group {
   margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--gray4);
+  border-top: 1px solid var(--grey);
 }
 
 .experience-filter-group h2 {
   margin-bottom: 0.75rem;
   font-size: 1.3rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--black) 60%, transparent);
   font-weight: 700;
   color: var(--white);
 }
@@ -80,13 +80,13 @@
   text-align: left;
   line-height: 1.25;
   width: fit-content !important;
-  background: rgba(255, 255, 255, 0.5);
+  background: color-mix(in srgb, var(--white) 50%, transparent);
 }
 
 .experience-filter-option:hover,
 .experience-filter-option--active {
   background: var(--blue);
-  color: #fff;
+  color: var(--white);
 }
 
 .experience-content {
@@ -98,14 +98,14 @@
   margin: 0 0 1.5rem;
   padding: 1.25rem;
   border-radius: 1rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--black) 6%, transparent);
 }
 
 .experience-empty-state {
   padding: 1.25rem;
   border-radius: 1rem;
   background: var(--white);
-  color: var(--gray);
+  color: var(--black);
   text-align: center;
 }
 
@@ -118,12 +118,12 @@
   font-weight: 700;
   margin-bottom: 0.25rem;
   color: var(--white);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--black) 60%, transparent);
 }
 
 .company-header p {
   color: var(--white);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--black) 60%, transparent);
 }
 
 .cards {
@@ -149,7 +149,7 @@
 }
 
 .card p {
-  color: var(--gray);
+  color: var(--black);
   font-size: 0.9rem;
   line-height: 1.4;
   max-height: 90px;
@@ -170,14 +170,14 @@
   justify-content: center;
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5);
+  background: color-mix(in srgb, var(--white) 50%, transparent);
   color: var(--black);
   font-size: 0.82rem;
 }
 
 .tag--active {
   background: var(--blue);
-  color: #ffffff;
+  color: var(--white);
 }
 
 @media (max-width: 760px) {

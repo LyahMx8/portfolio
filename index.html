@@ -59,31 +59,31 @@
 
   <div class="contact-overlay" id="contact-popup" aria-hidden="true">
     <section class="contact-panel" role="dialog" aria-modal="true" aria-labelledby="contact-title" tabindex="-1">
+      <button class="contact-close" type="button" aria-label="Cerrar contacto" data-contact-close>
+        &times;
+      </button>
       <header class="contact-header">
         <div>
-          <p class="contact-eyebrow">CONVERSEMOS</p>
-          <h2 id="contact-title">Cuéntame tu idea</h2>
+          <p class="contact-eyebrow">CONTACTO</p>
           <p class="contact-intro">
-            Elige el motivo y déjame tus datos para ponernos en contacto.
+            Cuéntame tu idea
           </p>
+          <p>Hablemos sobre tu próximo proyecto</p>
         </div>
-        <button class="contact-close" type="button" aria-label="Cerrar contacto" data-contact-close>
-          &times;
-        </button>
       </header>
 
       <div class="contact-tabs" role="tablist" aria-label="Motivo del contacto">
-        <button class="contact-tab" id="contact-tab-project" type="button" role="tab" aria-selected="true"
-          aria-controls="contact-tab-panel" tabindex="0" data-topic="Quiero que construyamos un proyecto">
-          Quiero que construyamos un proyecto
-        </button>
         <button class="contact-tab" id="contact-tab-hire" type="button" role="tab" aria-selected="false"
           aria-controls="contact-tab-panel" tabindex="-1" data-topic="Quiero contratarte">
-          Quiero contratarte
+          <i class="font-emoji">💼</i> Quiero contratarte
+        </button>
+        <button class="contact-tab" id="contact-tab-project" type="button" role="tab" aria-selected="true"
+          aria-controls="contact-tab-panel" tabindex="0" data-topic="Quiero que construyamos un proyecto">
+          <i class="font-emoji">💡</i> Tengo un proyecto que quiero que hagamos
         </button>
         <button class="contact-tab" id="contact-tab-other" type="button" role="tab" aria-selected="false"
           aria-controls="contact-tab-panel" tabindex="-1" data-topic="Otros temas">
-          Otros temas
+          <i class="font-emoji"></i> Otros temas
         </button>
       </div>
 
@@ -132,9 +132,6 @@
             </label>
           </div>
 
-          <p class="contact-notice" id="contact-notice" role="status" aria-live="polite">
-            Tu mensaje se enviará a través de FormSubmit.
-          </p>
           <button class="contact-submit" type="submit">
             Enviar mensaje
             <span aria-hidden="true">&rarr;</span>

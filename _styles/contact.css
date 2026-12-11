@@ -15,7 +15,7 @@ body.contact-popup-open {
   z-index: 10020;
   display: flex;
   justify-content: flex-end;
-  background: rgba(18, 24, 53, 0.38);
+  background: color-mix(in srgb, var(--blue) 13%, transparent);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   opacity: 0;
@@ -32,20 +32,36 @@ body.contact-popup-open {
   visibility: visible;
   transition-delay: 0s;
 }
+.contact-overlay.is-open::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(../_media/tori.png) no-repeat right/100% 100%;
+  width: 500px;
+  height: 100vh;
+  right: 0;
+  left: auto;
+  top: 0;
+  display: block;
+}
 
 .contact-panel {
   position: relative;
   width: min(620px, 100%);
-  height: 100%;
+  padding: 40px;
+  height: 60%;
   overflow-y: auto;
-  padding: clamp(24px, 5vw, 56px);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(243, 165, 189, 0.2), transparent 36%),
-    linear-gradient(155deg, rgba(255, 252, 253, 0.99), rgba(241, 245, 255, 0.99));
-  box-shadow: -18px 0 55px rgba(18, 34, 104, 0.2);
+  right: 141px;
+  top: 20%;
+  border-radius: 32px;
+  background: color-mix(in srgb, var(--white) 86%, transparent);
+  box-shadow: -18px 0 55px color-mix(in srgb, var(--blue) 20%, transparent);
   overscroll-behavior: contain;
   transform: translate3d(100%, 0, 0);
   transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
+  scrollbar-color: var(--grey) color-mix(in srgb, var(--white) 86%, transparent);
+
 }
 
 .contact-overlay.is-open .contact-panel {
@@ -62,10 +78,11 @@ body.contact-popup-open {
 
 .contact-eyebrow {
   margin-bottom: 10px;
-  color: #b16578;
+  color: var(--darkpurple);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.16em;
+  font-family: var(--serif);
 }
 
 .contact-header h2 {
@@ -77,31 +94,33 @@ body.contact-popup-open {
 
 .contact-intro {
   max-width: 420px;
-  color: #62677c;
+  color: var(--black);
   line-height: 1.5;
 }
 
 .contact-close {
-  display: grid;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  display: flex;
   width: 42px;
   height: 42px;
-  flex: 0 0 42px;
+  justify-content: center;
   place-items: center;
-  border: 1px solid rgba(18, 34, 104, 0.12);
+  border: 1px solid color-mix(in srgb, var(--blue) 12%, transparent);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
+  background: color-mix(in srgb, var(--white) 45%, transparent);
   color: var(--blue);
   font-size: 28px;
   line-height: 1;
-  transition:
-    transform 0.25s ease,
-    background-color 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
+  .contact-close:hover {background: var(--red);color: var(--white);}
 
 .contact-close:hover,
 .contact-close:focus-visible {
   transform: rotate(90deg);
-  background: #fff;
+  background: var(--white);
 }
 
 .contact-tabs {
@@ -118,10 +137,10 @@ body.contact-popup-open {
   min-height: 54px;
   flex: 1 0 0;
   padding: 9px 12px;
-  border: 1px solid rgba(18, 34, 104, 0.1);
+  border: 1px solid color-mix(in srgb, #ffff00 10%, #ffc400 90%);
   border-radius: 15px;
-  background: rgba(255, 255, 255, 0.56);
-  color: #62677c;
+  background: transparent;
+  color: var(--black);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
@@ -139,16 +158,16 @@ body.contact-popup-open {
 
 .contact-tab[aria-selected="true"] {
   border-color: transparent;
-  background: linear-gradient(135deg, #f3a5bd, #8299df);
-  box-shadow: 0 7px 18px rgba(82, 98, 167, 0.2);
-  color: #fff;
+  background: var(--blue);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--lightblue) 20%, transparent);
+  color: var(--white);
 }
 
 .contact-tab:focus-visible,
 .contact-field input:focus-visible,
 .contact-field textarea:focus-visible,
 .contact-submit:focus-visible {
-  outline: 2px solid #8299df;
+  outline: 2px solid var(--lightblue);
   outline-offset: 2px;
 }
 
@@ -164,7 +183,7 @@ body.contact-popup-open {
   min-width: 0;
   flex-direction: column;
   gap: 7px;
-  color: #454b63;
+  color: var(--black);
   font-size: 12px;
   font-weight: 600;
 }
@@ -174,7 +193,7 @@ body.contact-popup-open {
 }
 
 .contact-field small {
-  color: #7d8295;
+  color: var(--darkgrey);
   font-size: 11px;
   font-weight: 400;
 }
@@ -184,10 +203,10 @@ body.contact-popup-open {
   width: 100%;
   min-width: 0;
   padding: 12px 14px;
-  border: 1px solid rgba(18, 34, 104, 0.14);
+  border: 1px solid color-mix(in srgb, var(--blue) 14%, transparent);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.76);
-  color: #34394e;
+  background: color-mix(in srgb, var(--white) 76%, transparent);
+  color: var(--blue);
   font-size: 14px;
   line-height: 1.4;
   transition:
@@ -198,9 +217,9 @@ body.contact-popup-open {
 
 .contact-field input:focus,
 .contact-field textarea:focus {
-  border-color: #8299df;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(130, 153, 223, 0.14);
+  border-color: var(--lightblue);
+  background: var(--white);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lightblue) 14%, transparent);
   outline: none;
 }
 
@@ -211,14 +230,14 @@ body.contact-popup-open {
 
 .contact-counter {
   align-self: flex-end;
-  color: #7d8295;
+  color: var(--darkgrey);
   font-size: 11px;
   font-weight: 400;
 }
 
 .contact-notice {
   margin: 20px 0 14px;
-  color: #73788b;
+  color: var(--darkgrey);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -231,9 +250,9 @@ body.contact-popup-open {
   justify-content: space-between;
   padding: 0 18px;
   border-radius: 14px;
-  background: linear-gradient(110deg, #b16578, #5269b4);
-  box-shadow: 0 10px 24px rgba(82, 98, 167, 0.2);
-  color: #fff;
+  background: linear-gradient(110deg, var(--purple), var(--lightblue));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--lightblue) 20%, transparent);
+  color: var(--white);
   font-size: 14px;
   font-weight: 700;
   transition:
@@ -243,11 +262,11 @@ body.contact-popup-open {
 
 .contact-submit:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(82, 98, 167, 0.27);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--lightblue) 27%, transparent);
 }
 
 .contact-submit span {
-  color: #fff;
+  color: var(--white);
   font-size: 20px;
 }
 

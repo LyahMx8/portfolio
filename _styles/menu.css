@@ -18,12 +18,12 @@
   gap: 7px;
   padding: 8px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid color-mix(in srgb, var(--white) 80%, transparent);
   border-radius: 36px;
-  background: rgba(255, 247, 250, 0.86);
+  background: color-mix(in srgb, var(--white) 86%, transparent);
   box-shadow:
-    0 16px 42px rgba(18, 34, 104, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 16px 42px color-mix(in srgb, var(--blue) 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--white) 90%, transparent);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   opacity: 0;
@@ -66,9 +66,9 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: linear-gradient(140deg, #f3a5bd, #8299df);
-  box-shadow: 0 5px 13px rgba(111, 93, 160, 0.2);
-  color: #fff;
+  background: linear-gradient(140deg, var(--red), var(--lightblue));
+  box-shadow: 0 5px 13px color-mix(in srgb, var(--purple) 20%, transparent);
+  color: var(--white);
   cursor: pointer;
   font-family: inherit;
   font-size: 11px;
@@ -77,7 +77,7 @@
 }
 
 .site-menu__brand:focus-visible {
-  outline: 2px solid #b16578;
+  outline: 2px solid var(--purple);
   outline-offset: 2px;
 }
 
@@ -101,8 +101,8 @@
 .site-menu__link:hover,
 .site-menu__link:focus-visible,
 .site-menu__link[aria-current="page"] {
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 5px 16px rgba(18, 34, 104, 0.1);
+  background: color-mix(in srgb, var(--white) 82%, transparent);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--blue) 10%, transparent);
 }
 
 .site-menu__link:hover {
@@ -110,7 +110,7 @@
 }
 
 .site-menu__link:focus-visible {
-  outline: 2px solid #b16578;
+  outline: 2px solid var(--purple);
   outline-offset: 1px;
 }
 
@@ -120,9 +120,9 @@
   height: 34px;
   flex: 0 0 34px;
   place-items: center;
-  border: 1px solid rgba(18, 34, 104, 0.08);
+  border: 1px solid color-mix(in srgb, var(--blue) 8%, transparent);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
+  background: color-mix(in srgb, var(--white) 72%, transparent);
   color: var(--blue);
   font-size: 10px;
   font-weight: 700;
@@ -136,8 +136,8 @@
 .site-menu__link:focus-visible .site-menu__icon,
 .site-menu__link[aria-current="page"] .site-menu__icon {
   transform: rotate(-8deg) scale(1.05);
-  background: linear-gradient(140deg, #f3a5bd, #8299df);
-  color: #fff;
+  background: linear-gradient(140deg, var(--red), var(--lightblue));
+  color: var(--white);
 }
 
 .site-menu__label {
