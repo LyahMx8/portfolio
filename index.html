@@ -5,6 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lyah Motta ~ Portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&amp;family=Noto+Sans:ital,wght@0,100;0,300;0,500;0,700;0,900;1,100;1,300;1,500;1,700;1,900&amp;display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&amp;display=swap"
+  />
   <link rel="stylesheet" href="./_styles/_colors.css" />
   <link rel="stylesheet" href="./_styles/_fonts.css" />
   <link rel="stylesheet" href="./_styles/global-styles.css" />
@@ -21,7 +31,7 @@
   <span id="inicio" class="site-menu__page-start" aria-hidden="true"></span>
   <section class="portada" id="portada">
     <div class="cover-logo" id="logo-lyah">
-      <img src="./_media/Ria-Mota-1.png" alt="" class="lyah" id="logo-img" />
+      <img src="./_media/Ria-Mota-1.png" alt="" class="lyah" id="logo-img" fetchpriority="high" />
     </div>
 
     <div class="portada-fondo portada-fondo__8"></div>
@@ -288,7 +298,8 @@
                 fresco, risas con amigos y esa energía de golden retriever que
                 no se queda quieta por mucho tiempo.
               </p>
-              <img src="./_media/Libro/hobbies-pic.png" alt="Mis hobbies en el automovilismo">
+              <img src="./_media/Libro/hobbies-pic.png" alt="Mis hobbies en el automovilismo" width="811" height="900"
+                loading="lazy" decoding="async">
             </div>
           </div>
           <div class="book-page hobbies-back-page" aria-label="Hobbies, otros planes que disfruto">
@@ -460,7 +471,8 @@
           </div>
           <div class="book-page purpose-back-page" aria-label="Lo que me mueve, lo que queda">
             <div class="book-content">
-              <img src="./_media/Libro/pasado.jpg" alt="foto del pasado pasado">
+              <img src="./_media/Libro/pasado.jpg" alt="foto del pasado pasado" width="480" height="269"
+                loading="lazy" decoding="async">
             </div>
           </div>
 
@@ -539,7 +551,7 @@
 
   <div id="imageWrapper" class="image-wrapper">
     <div id="zoomImage" class="zoom-image">
-      <img src="./_media/ventana.png" class="zoom-image__background" />
+      <img src="./_media/ventana.png" class="zoom-image__background" alt="" decoding="async" fetchpriority="low" />
       <section class="jobs">
         <div class="cards-section" x-data="experienceApp()">
           <template x-for="(project, index) in showcaseProjects" :key="project.id">
