@@ -70,6 +70,7 @@
   display: block;
   position: absolute;
   padding: 0 14px;
+  width: 180px;
   height: calc(100vh - 150px);
   max-height: 315px;
   overflow-y: scroll;
@@ -233,6 +234,9 @@
 
 @media (max-width: 600px) {
   .site-menu {
+    left: 8px;
+  }
+  .site-menu--expanded .site-menu__brand {
     left: 8px;
   }
 }
