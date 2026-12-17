@@ -53,6 +53,33 @@ document.addEventListener("click", (e) => {
   const target = document.getElementById(hash.slice(1));
   if (!target) return;
   e.preventDefault();
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  if (hash === "#experiencia") {
+    const jobs = document.querySelector(".jobs");
+    const scrollTrack = document.getElementById("scrollTrack");
+    if (!jobs || !scrollTrack) {
+      throw new Error("No se encontró el recorrido necesario para volver a Experiencias.");
+    }
+
+    const trackRange = Number.parseFloat(
+      getComputedStyle(scrollTrack).getPropertyValue("--scroll-distance"),
+    );
+    if (!Number.isFinite(trackRange) || trackRange <= 0) {
+      throw new Error("La distancia de scroll debe ser mayor que cero.");
+    }
+
+    const trackStart = scrollTrack.getBoundingClientRect().top + window.scrollY;
+    jobs.scrollTop = target.offsetTop;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "instant"
+      : "smooth";
+    window.scrollTo({
+      top: trackStart + trackRange * 0.8,
+      behavior,
+    });
+  } else {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   if (history.pushState) history.pushState(null, "", hash);
 });

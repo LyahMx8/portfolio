@@ -22,7 +22,7 @@ const experiences = [
         id: "proj_101",
         name: "NorthStar Bluescope",
         client: null,
-        logo: "./_media/empresas/northstar.svg",
+        logo: "./_media/empresas/northstar.png",
         featured: true,
         showcase: true,
         description:
@@ -54,6 +54,9 @@ const experiences = [
         description:
           "Desarrollo de componentes frontend escalables para Cemex Go App y Cemex OLS, permitiendo a clientes B2B en más de 50 países gestionar, rastrear y modificar órdenes de materiales de construcción en tiempo real.",
         mediaFolder: "./_media/projects/Cemex",
+        mediaFiles: [
+          "https://www.youtube-nocookie.com/embed/vh0vA3rpDCw?start=741",
+        ],
         technologies: [
           "Typescript",
           "Angular 16",

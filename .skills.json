@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "design-animate": {
+      "version": "1.1.0",
+      "installedAt": "2026-12-17T17:38:06.379Z",
+      "platform": "copilot",
+      "contentHash": "e0ca07513f31b73afcf277783eeb6c12b3ac0129fd75611f3deaa30c7ad291c7"
+    }
+  }
+}

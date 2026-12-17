@@ -33,6 +33,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const $ = window.jQuery;
     const book = $("#my-diary");
+    const diaryPages = book.children(".book-page").toArray();
+    const indexPage = diaryPages.findIndex((page) =>
+      page.classList.contains("index-page"),
+    );
     const previous = $(".diary-control--previous");
     const next = $(".diary-control--next");
     const mobileQuery = window.matchMedia("(max-width: 760px)");
@@ -44,6 +48,17 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error("No se pudo inicializar el libro con turn.js.");
       return;
     }
+
+    diaryPages.forEach(function (page, index) {
+      if (index <= indexPage || index % 2 !== 0) return;
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "diary-return-index";
+      button.dataset.pageTarget = "index-page";
+      button.setAttribute("aria-label", "Volver al índice");
+      page.appendChild(button);
+    });
 
     function updateControls() {
       const page = book.turn("page");
@@ -83,6 +98,33 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       book.trigger("focus");
     });
+
+    book[0].addEventListener(
+      "click",
+      function (event) {
+        const link = event.target.closest(
+          ".diary-index-link, .diary-return-index",
+        );
+        if (!link || !book[0].contains(link)) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const targetClass = link.dataset.pageTarget;
+        const targetPage = diaryPages.findIndex((page) =>
+          page.classList.contains(targetClass),
+        );
+
+        if (targetPage === -1) {
+          console.error(`No se encontró la página del índice: ${targetClass}`);
+          return;
+        }
+
+        book.turn("page", targetPage + 1);
+        book.trigger("focus");
+      },
+      true,
+    );
 
     book.turn({
       width: 700,

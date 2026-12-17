@@ -50,14 +50,14 @@ document.addEventListener("DOMContentLoaded", function () {
     layers.forEach(function (layer, i) {
       const offsetX = lastMouseX * multipliers[i];
       const offsetY = lastMouseY * multipliers[i];
-      layer.style.backgroundPosition = `${50 + offsetX}% ${50 + offsetY}%`;
+      layer.style.backgroundPosition = `${80 + offsetX}% ${50 + offsetY}%`;
 
       if (i >= 3) {
         let blur = Math.min(8, dist * 32);
-        if (i === 6) blur /= 2;
+        if (i === 6) blur /= 0;
         if (i === 5) blur /= 3;
         if (i === 4) blur /= 15;
-        if (i === 3) blur /= 19;
+        if (i === 3) blur /= 3;
         layer.style.filter = `blur(${blur}px)`;
       }
     });
@@ -82,7 +82,6 @@ document.addEventListener("DOMContentLoaded", function () {
     queuePointerRender(e);
   });
 
-  // Remove blur when the pointer leaves the browser window
   document.addEventListener("mouseleave", function () {
     clearTimeout(blurTimeout);
     pointerEvent = null;
@@ -93,7 +92,6 @@ document.addEventListener("DOMContentLoaded", function () {
     portadaRect = portada.getBoundingClientRect();
   });
 
-  // Logo shake and image cycling on fast mouse movement
   let lastX = null, lastY = null, lastTime = null;
   let logomedia = [
     "./_media/Ria-Mota-1.png",

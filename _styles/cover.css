@@ -30,7 +30,7 @@
 .portada-fondo__6 { background-image: url("../_media/cover/6.png"); z-index: 1; }
 .portada-fondo__7 { background-image: url("../_media/cover/7.png"); z-index: 0; }
 .portada-fondo__8 {
-  background: radial-gradient(circle at 3.1% 8.2%, color-mix(in srgb, var(--red) 60%, transparent) 0%, color-mix(in srgb, var(--purple) 20%, transparent) 98.2%);
+  background: radial-gradient(circle at 3.1% 8.2%, color-mix(in srgb, #f3d47a 60%, transparent) 0%, color-mix(in srgb, #fffaeb 20%, transparent) 98.2%);
   z-index: 0;
 }
 
