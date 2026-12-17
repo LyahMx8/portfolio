@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="./_styles/experiences.css" />
   <link rel="stylesheet" href="./_styles/menu.css" />
   <link rel="stylesheet" href="./_styles/contact.css" />
+  <link rel="stylesheet" href="./_styles/modal.css" />
+  <link rel="stylesheet" href="./_styles/creaciones.css" />
 </head>
 
 <body>
@@ -33,56 +35,58 @@
   </section>
 
   <nav class="site-menu" id="site-menu" aria-label="Navegación del portafolio">
-    <button class="site-menu__brand" type="button" aria-label="Alternar menú de navegación" aria-expanded="false">LM</button>
-    <a class="site-menu__link" href="#inicio" aria-current="page">
-      <span class="site-menu__icon" aria-hidden="true">01</span>
-      <span class="site-menu__label">Inicio</span>
-    </a>
-    <a class="site-menu__link" href="#sobre-mi">
-      <span class="site-menu__icon" aria-hidden="true">02</span>
-      <span class="site-menu__label">Sobre mí</span>
-    </a>
-    <a class="site-menu__link" href="#scrollTrack">
-      <span class="site-menu__icon" aria-hidden="true">03</span>
-      <span class="site-menu__label">Proyectos</span>
-    </a>
-    <a class="site-menu__link" href="#experiencia">
-      <span class="site-menu__icon" aria-hidden="true">04</span>
-      <span class="site-menu__label">Experiencia</span>
-    </a>
-    <button class="site-menu__link" type="button" data-contact-open>
-      <span class="site-menu__icon" aria-hidden="true">05</span>
-      <span class="site-menu__label">Contacto</span>
-    </button>
+    <button class="site-menu__brand" type="button" aria-label="Alternar menú de navegación" aria-expanded="false"></button>
+    <div class="site-menu-links">
+      <a class="site-menu__link" href="#inicio" aria-current="page">
+        <span class="site-menu__icon" aria-hidden="true">01</span>
+        <span class="site-menu__label">Inicio</span>
+      </a>
+      <a class="site-menu__link" href="#sobre-mi">
+        <span class="site-menu__icon" aria-hidden="true">02</span>
+        <span class="site-menu__label">Sobre mí</span>
+      </a>
+      <a class="site-menu__link" href="#scrollTrack">
+        <span class="site-menu__icon" aria-hidden="true">04</span>
+        <span class="site-menu__label">Proyectos</span>
+      </a>
+      <a class="site-menu__link" href="#experiencia">
+        <span class="site-menu__icon" aria-hidden="true">05</span>
+        <span class="site-menu__label">Experiencia</span>
+      </a>
+      <a class="site-menu__link" href="#mis-obras">
+        <span class="site-menu__icon" aria-hidden="true">03</span>
+        <span class="site-menu__label">Mis obras</span>
+      </a>
+      <button class="site-menu__link" type="button" data-contact-open>
+        <span class="site-menu__icon" aria-hidden="true">06</span>
+        <span class="site-menu__label">Contacto</span>
+      </button>
+    </div>
   </nav>
 
   <div class="contact-overlay" id="contact-popup" aria-hidden="true">
     <section class="contact-panel" role="dialog" aria-modal="true" aria-labelledby="contact-title" tabindex="-1">
+      <button class="contact-close" type="button" aria-label="Cerrar contacto" data-contact-close>
+        &times;
+      </button>
       <header class="contact-header">
-        <div>
-          <p class="contact-eyebrow">CONVERSEMOS</p>
-          <h2 id="contact-title">Cuéntame tu idea</h2>
-          <p class="contact-intro">
-            Elige el motivo y déjame tus datos para ponernos en contacto.
-          </p>
-        </div>
-        <button class="contact-close" type="button" aria-label="Cerrar contacto" data-contact-close>
-          &times;
-        </button>
+        <p class="contact-eyebrow">CONTACTO</p>
+        <h2 class="contact-intro">Cuéntame tu idea</h2>
+        <p class="contact-otro">Hablemos sobre tu próximo proyecto</p>
       </header>
 
       <div class="contact-tabs" role="tablist" aria-label="Motivo del contacto">
-        <button class="contact-tab" id="contact-tab-project" type="button" role="tab" aria-selected="true"
-          aria-controls="contact-tab-panel" tabindex="0" data-topic="Quiero que construyamos un proyecto">
-          Quiero que construyamos un proyecto
-        </button>
         <button class="contact-tab" id="contact-tab-hire" type="button" role="tab" aria-selected="false"
           aria-controls="contact-tab-panel" tabindex="-1" data-topic="Quiero contratarte">
-          Quiero contratarte
+          <i class="font-emoji">💼</i> Quiero contratarte
+        </button>
+        <button class="contact-tab" id="contact-tab-project" type="button" role="tab" aria-selected="true"
+          aria-controls="contact-tab-panel" tabindex="0" data-topic="Quiero que construyamos un proyecto">
+          <i class="font-emoji">💡</i> Tengo un proyecto que quiero que hagamos
         </button>
         <button class="contact-tab" id="contact-tab-other" type="button" role="tab" aria-selected="false"
           aria-controls="contact-tab-panel" tabindex="-1" data-topic="Otros temas">
-          Otros temas
+          <i class="font-emoji"></i> Otros temas
         </button>
       </div>
 
@@ -131,12 +135,9 @@
             </label>
           </div>
 
-          <p class="contact-notice" id="contact-notice" role="status" aria-live="polite">
-            Tu mensaje se enviará a través de FormSubmit.
-          </p>
           <button class="contact-submit" type="submit">
+            <i class="font-emoji">📩</i> 
             Enviar mensaje
-            <span aria-hidden="true">&rarr;</span>
           </button>
         </form>
       </div>
@@ -170,12 +171,12 @@
             <div class="book-content">
               <h2>Índice</h2>
               <ul>
-                <li>Mi historia</li>
-                <li>Mis hobbies</li>
-                <li>Mis gathijos</li>
-                <li>Formación profesional</li>
-                <li>Formación complementaria</li>
-                <li>Lo que me mueve y lo que construyo</li>
+                <li><button type="button" class="diary-index-link" data-page-target="bio-page">Mi historia</button></li>
+                <li><button type="button" class="diary-index-link" data-page-target="hobbies-page">Mis hobbies</button></li>
+                <li><button type="button" class="diary-index-link" data-page-target="cats-page">Mis gathijos</button></li>
+                <li><button type="button" class="diary-index-link" data-page-target="education-page">Formación profesional</button></li>
+                <li><button type="button" class="diary-index-link" data-page-target="complementary-page">Formación complementaria</button></li>
+                <li><button type="button" class="diary-index-link" data-page-target="purpose-page">Lo que me mueve y lo que construyo</button></li>
               </ul>
             </div>
           </div>
@@ -193,30 +194,87 @@
                 mundo exterior, pero también mi mundo interior.
               </p>
               <p>
+                Soy autodidacta, creativa y curiosa; amante de los
+                videojuegos, la comedia, los animales y la naturaleza. 👾🏳️‍🌈
+              </p>
+            </div>
+          </div>
+          <div class="book-page bio-back-page" aria-label="Mi historia, primeros estudios">
+            <div class="book-content">
+              <h2>Curiosidad y aprendizaje</h2>
+              <p>
                 Desde pequeña me interesé por la tecnología cuando toqué mi
                 primer computador con Windows 98: descubrir PowerPoint, Word,
                 Publisher y juegos que despertaban un interés diferente casi
                 se volvió una obsesión, lo que me llevó a estudiar Ingeniería
-                de Sistemas. Con el tiempo, ese camino se volvió un puente
-                entre dos mundos que amo: el orden y la lógica del código, y
-                la sensibilidad visual del diseño, el multimedia y el
-                movimiento.
+                de Sistemas.
+              </p>
+              <p>
+                En la escuela aprendí Photoshop, Illustrator, AutoCAD y, por
+                fuera, tomé cursos de teatro, pintura, danza, break dance y
+                música. También estudié un técnico los sábados, donde aprendí
+                mantenimiento de computadores, programación, bases de datos
+                y diseño gráfico.
               </p>
             </div>
           </div>
-          <div class="book-page bio-back-page" aria-label="Mi historia, continuación">
+          <div class="book-page bio-continuation-page" aria-label="Mi historia, estudios universitarios">
             <div class="book-content">
+              <h2>Estudios y nuevos caminos</h2>
+              <p>
+                Comencé Ingeniería de Software en la Manuela Beltrán, gracias
+                al apoyo de mi madre y mi abuela, quienes me dieron la
+                oportunidad de seguir mis sueños. Allí cursé dos semestres.
+                Después encontré en la Universidad de la Cámara de Comercio un
+                programa más interesante, con convenios internacionales y
+                oportunidades de intercambio, así que me trasladé. Estudié
+                allí poco más de tres semestres.
+              </p>
+            </div>
+          </div>
+          <div class="book-page bio-continuation-page" aria-label="Mi historia, cambios y retos">
+            <div class="book-content">
+              <h2>Cambios y retos</h2>
+              <p>
+                Monté un emprendimiento y fui a la quiebra. Gané una beca para
+                estudiar donde quisiera en el mundo, pero no tenía los
+                recursos ni la madurez mental para asumir ese reto. Luego
+                llegó la pandemia.
+              </p>
+              <p>
+                Aplacé mis estudios y comencé mi transición de género. Intenté
+                estudiar en Areandina y confirmé que no me gusta la educación
+                remota. Así pasó el tiempo: me dediqué a trabajar y construir
+                proyectos, decía que sí a todo y luego me trasnochaba
+                estudiando para hacerlos realidad.
+              </p>
+            </div>
+          </div>
+          <div class="book-page bio-continuation-page" aria-label="Mi historia, volver a empezar">
+            <div class="book-content">
+              <h2>Volver a empezar</h2>
+              <p>
+                Poco a poco fui construyendo mi propio universo de
+                conocimiento y habilidades. En 2025 casi pierdo la vida. Al
+                pensar en los sueños que quería lograr antes de que mi llama
+                se apagara, entendí que necesitaba hacer algo diferente y
+                asumí el reto de retomar mi carrera y mi vida. Sigo
+                estudiando, construyéndome y centrándome en disfrutar el
+                esfuerzo del presente y estos tiempos tan intensos pero
+                bonitos que vivimos.
+              </p>
+            </div>
+          </div>
+          <div class="book-page bio-continuation-page" aria-label="Mi experiencia profesional">
+            <div class="book-content">
+              <h2>Mi experiencia profesional</h2>
               <p>
                 A lo largo de mi carrera he trabajado en diversos proyectos,
                 desde desarrollo web hasta integración de sistemas, pasando
                 por e-commerce, plataformas empresariales y soluciones para
-                distintas industrias, siempre buscando mejorar mis
-                habilidades, aprender de forma autodidacta y hacer que la
-                tecnología se sienta cercana, útil y bien hecha.
-              </p>
-              <p>
-                Soy autodidacta, creativa y curiosa; amante de los
-                videojuegos, la comedia, los animales y la naturaleza. 👾🏳️‍🌈
+                distintas industrias. Busco mejorar mis habilidades, aprender
+                de forma autodidacta y hacer que la tecnología se sienta
+                cercana, útil y bien hecha.
               </p>
             </div>
           </div>
@@ -230,18 +288,23 @@
                 fresco, risas con amigos y esa energía de golden retriever que
                 no se queda quieta por mucho tiempo.
               </p>
+              <img src="./_media/Libro/hobbies-pic.png" alt="Mis hobbies en el automovilismo">
+            </div>
+          </div>
+          <div class="book-page hobbies-back-page" aria-label="Hobbies, otros planes que disfruto">
+            <div class="book-content">
+              <h2>Rodar, crear y disfrutar</h2>
               <p>
                 Me encanta salir a rodar en mi moto, sentir la pista y
-                disfrutar el viento, la velocidad; también me gusta subirme al skate,
-                caminar por senderos donde la naturaleza baje el ruido del
-                mundo, reírme con buenas comedias y perderme un rato en
-                videojuegos o en proyectos creativos en 3D y diseño. Cada plan
-                me recarga de una forma distinta y me recuerda que la vida
-                también se trata de disfrutar el trayecto.
+                disfrutar el viento y la velocidad. También me gusta subirme
+                al skate, caminar por senderos donde la naturaleza baje el
+                ruido del mundo, reírme con buenas comedias y perderme un
+                rato en videojuegos o en proyectos creativos en 3D y diseño.
+                Cada plan me recarga de una forma distinta y me recuerda que
+                la vida también se trata de disfrutar el trayecto.
               </p>
             </div>
           </div>
-          <div class="book-page hobbies-back-page" aria-label="Interior de hobbies"></div>
 
           <div class="book-page cats-page" aria-label="Mis gathijos">
             <div class="book-content">
@@ -254,6 +317,11 @@
                 tardes tranquilas o cuando simplemente necesito bajar el
                 ritmo.
               </p>
+            </div>
+          </div>
+          <div class="book-page cats-back-page" aria-label="Mis gathijos, lo que me enseñan">
+            <div class="book-content">
+              <h2>Lo que me enseñan</h2>
               <p>
                 Cuidarlos y compartir con ellos —junto con mi cariño por los
                 animales— me enseña paciencia, ternura y presencia en lo
@@ -261,7 +329,6 @@
               </p>
             </div>
           </div>
-          <div class="book-page cats-back-page" aria-label="Interior de mis gathijos"></div>
 
           <div class="book-page education-page" aria-label="Formación profesional">
             <div class="book-content">
@@ -281,8 +348,8 @@
             </div>
           </div>
           <div class="book-page education-back-page" aria-label="Interior de formación profesional">
-
             <div class="book-content">
+              <h2>Universidad y becas</h2>
               <ul>
                 <li>
                   <strong>Software Engineering</strong> (In Progress, 6th semester) |
@@ -304,6 +371,13 @@
                   <strong>Business Management Technologist</strong> (2025) |
                   National Learning Services SENA
                 </li>
+              </ul>
+            </div>
+          </div>
+          <div class="book-page education-back-page" aria-label="Formación profesional, técnicos">
+            <div class="book-content">
+              <h2>Formación técnica</h2>
+              <ul>
                 <li>
                   <strong>Professional Technician in Web and Multimedia Design</strong>
                   (2016) | CET Colsubsidio AIRBUS
@@ -337,14 +411,21 @@
             </div>
           </div>
           <div class="book-page complementary-back-page" aria-label="Interior de formación complementaria">
-
             <div class="book-content">
+              <h2>Cursos recientes</h2>
               <ul>
                 <li><strong>Java Programming</strong> | Oracle Academy (May. 2026)</li>
                 <li><strong>Introduction to Cloud Infrastructure in Azure</strong> | Microsoft Learn (Oct. 2026)</li>
                 <li><strong>2026 Aspire Leaders Program</strong> | Aspire Institute (Sep. 2026)</li>
                 <li><strong>JAVA Fundamentals</strong> | Oracle Academy (Oct. 2025)</li>
                 <li><strong>Database Design and Programming</strong> | Oracle Academy (Oct. 2025)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="book-page complementary-back-page" aria-label="Formación complementaria, cursos adicionales">
+            <div class="book-content">
+              <h2>Cursos adicionales</h2>
+              <ul>
                 <li><strong>Certificación en Fundamentos de Scrum (SFC™)</strong> | SCRUMstudy (2021)</li>
                 <li><strong>Angular avanzado: MEAN, JWT y animaciones</strong> | Udemy (2021)</li>
                 <li><strong>Máster en Frameworks de JavaScript</strong> | Udemy (2020)</li>
@@ -377,7 +458,11 @@
               </p>
             </div>
           </div>
-          <div class="book-page purpose-back-page" aria-label="Interior de lo que me mueve"></div>
+          <div class="book-page purpose-back-page" aria-label="Lo que me mueve, lo que queda">
+            <div class="book-content">
+              <img src="./_media/Libro/pasado.jpg" alt="foto del pasado pasado">
+            </div>
+          </div>
 
           <div class="book-page skills-page" aria-label="Skills">
             <div class="book-content">
@@ -445,8 +530,9 @@
 
   <div id="scrollTrack" class="video-container">
     <div class="sticky-video-wrapper">
-      <video class="video" id="miVideo" src="./_media/cabana.mp4" muted playsinline preload="auto"></video>
-      <video id="loopVideo" src="./_media/cabanaloop.webm" muted playsinline loop preload="auto"
+      <video class="video" id="miVideo" data-lazy-src="./_media/cabana.mp4" muted playsinline
+        preload="none"></video>
+      <video id="loopVideo" data-lazy-src="./_media/cabanaloop.webm" muted playsinline loop preload="none"
         class="video video--loop"></video>
     </div>
   </div>
@@ -457,9 +543,12 @@
       <section class="jobs">
         <div class="cards-section" x-data="experienceApp()">
           <template x-for="(project, index) in showcaseProjects" :key="project.id">
-            <article class="job-card" :id="'job-card-' + (index + 1)">
-              <video :src="project.media" :aria-label="'Vista previa de ' + project.name" autoplay loop muted
-                playsinline preload="metadata"></video>
+            <article class="job-card" :id="'job-card-' + (index + 1)" role="button" tabindex="0"
+              aria-haspopup="dialog" @click.prevent.stop="$store.projectModal.open(project)"
+              @keydown.enter.prevent.stop="$store.projectModal.open(project)"
+              @keydown.space.prevent.stop="$store.projectModal.open(project)">
+              <video :data-lazy-src="project.media" :aria-label="'Vista previa de ' + project.name"
+                x-init="window.observeShowcaseVideo($el)" loop muted playsinline preload="none"></video>
               <img class="job-company-logo" :src="project.companyLogo" :alt="'Logo de ' + project.companyName" />
               <h3 class="job-title" x-text="project.name"></h3>
               <p class="job-description" x-text="project.description"></p>
@@ -475,44 +564,9 @@
         <div x-data="experienceApp()" class="experiences" id="experiencia">
           <div class="experience-layout">
             <aside class="experience-sidebar" aria-label="Filtros de experiencias">
-              <section class="experience-filter-group">
-                <h2>Años</h2>
-                <div class="experience-filter-options">
-                  <button type="button" class="experience-filter-option"
-                    :class="{ 'experience-filter-option--active': selectedYear === '' }"
-                    :aria-pressed="selectedYear === ''" @click="selectedYear = ''; selectedCompany = ''">
-                    Todos los años
-                  </button>
-                  <template x-for="year in availableYears" :key="year">
-                    <button type="button" class="experience-filter-option"
-                      :class="{ 'experience-filter-option--active': selectedYear === year }"
-                      :aria-pressed="selectedYear === year" x-text="year"
-                      @click="selectedYear = year; selectedCompany = ''"></button>
-                  </template>
-                </div>
-              </section>
-
-              <section class="experience-filter-group">
-                <h2>Empresas</h2>
-                <div class="experience-filter-options">
-                  <button type="button" class="experience-filter-option"
-                    :class="{ 'experience-filter-option--active': selectedCompany === '' }"
-                    :aria-pressed="selectedCompany === ''" @click="selectedCompany = ''">
-                    Todas las empresas
-                  </button>
-                  <template x-for="company in companiesForSelectedYear" :key="company.id">
-                    <button type="button" class="experience-filter-option"
-                      :class="{ 'experience-filter-option--active': selectedCompany === company.id }"
-                      :aria-pressed="selectedCompany === company.id" x-text="company.company"
-                      @click="selectedCompany = company.id"></button>
-                  </template>
-                </div>
-              </section>
-            </aside>
-
-            <main class="experience-content">
+              
               <div class="filters">
-                <input type="text" x-model.debounce.500ms="search" placeholder="Filtrar por tecnología o empresa..." />
+                <input type="text" x-model.debounce.500ms="search" placeholder="Tecnología o empresa..." />
 
                 <div class="filter-list" role="list" aria-label="Filtros de tecnologías">
                   <button type="button" class="tag" :class="{ 'tag--active': selectedFilter === '' }"
@@ -520,23 +574,66 @@
                     Todos
                   </button>
                   <template x-for="tech in availableFilters" :key="tech">
-                    <button type="button" class="tag" :class="{ 'tag--active': selectedFilter === tech }" x-text="tech"
+                    <button type="button" class="tag tech-tag" :class="{ 'tag--active': selectedFilter === tech }" x-text="tech"
                       @click="selectedFilter = tech"></button>
                   </template>
                 </div>
               </div>
+                
+              <section class="experience-filter-group experience-filter-reset">
+                <button type="button" class="experience-filter-company"
+                  :class="{ 'experience-filter-company--active': selectedYear === '' && selectedCompany === '' }"
+                  :aria-pressed="selectedYear === '' && selectedCompany === ''"
+                  @click="selectedYear = ''; selectedCompany = ''">
+                  <span class="experience-filter-company-name">Toda la trayectoria</span>
+                  <span class="experience-filter-company-period">Ver todos los años y empresas</span>
+                </button>
+              </section>
 
+              <template x-for="company in experiences" :key="company.id">
+                <section class="experience-filter-group">
+                  <button type="button" class="experience-filter-company"
+                    :class="{ 'experience-filter-company--active': selectedCompany === company.id }"
+                    :aria-pressed="selectedCompany === company.id"
+                    @click="selectedCompany = selectedCompany === company.id ? '' : company.id">
+                    <span class="experience-filter-company-period" x-text="formatExperiencePeriod(company)"></span>
+                    <span class="experience-filter-company-name" x-text="company.company"></span>
+                    <span class="experience-filter-company-position" x-text="company.position"></span>
+                  </button>
+                  <div class="experience-filter-years" :aria-label="`Años en ${company.company}`">
+                    <template x-for="year in yearsForExperience(company)" :key="year">
+                      <button type="button" class="experience-filter-year"
+                        :class="{ 'experience-filter-year--active': selectedYear === year && (!selectedCompany || selectedCompany === company.id) }"
+                        :aria-pressed="selectedYear === year && (!selectedCompany || selectedCompany === company.id)"
+                        x-text="year"
+                        @click="selectExperienceYear(company, year)"></button>
+                    </template>
+                  </div>
+                </section>
+              </template>
+            </aside>
+
+            <main class="experience-content">
               <div class="grid">
+                <p class="experience-empty-state" x-show="filteredExperiences.length === 0">
+                  No se encontraron experiencias con estos filtros.
+                </p>
+              </div>
+              
                 <template x-for="company in filteredExperiences" :key="company.id">
                   <div class="company-group">
                     <div class="company-header">
+                      <p class="company-period" x-text="formatExperiencePeriod(company)"></p>
                       <h3 x-text="company.company"></h3>
                       <p x-text="company.position"></p>
                     </div>
 
                     <div class="cards">
-                      <template x-for="project in projectsForSelectedYear(company)" :key="project.id">
-                        <article class="card">
+                      <template x-for="project in projectsForSelectedFilters(company)" :key="project.id">
+                        <article class="card" role="button" tabindex="0" aria-haspopup="dialog"
+                          @click.prevent.stop="$store.projectModal.open(project, company)"
+                          @keydown.enter.prevent.stop="$store.projectModal.open(project, company)"
+                          @keydown.space.prevent.stop="$store.projectModal.open(project, company)">
                           <h4 x-text="project.name"></h4>
                           <p x-text="project.description"></p>
                           <div class="tags">
@@ -549,17 +646,166 @@
                     </div>
                   </div>
                 </template>
-                <p class="experience-empty-state" x-show="filteredExperiences.length === 0">
-                  No se encontraron experiencias con estos filtros.
-                </p>
-              </div>
             </main>
           </div>
+          <nav class="section-navigation" aria-label="Navegación de experiencias">
+            <a class="section-navigation__link" href="#mis-obras">Continuar a mis obras</a>
+          </nav>
         </div>
       </section>
     </div>
-  </div>
+  </div>`
 
+  <section class="modal-backdrop" x-data x-cloak x-show="$store.projectModal.isOpen"
+    x-effect="$store.projectModal.isOpen && $nextTick(() => $refs.projectDialog.focus())"
+    @click.self="$store.projectModal.close()" @keydown.escape.window="$store.projectModal.close()">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"
+      tabindex="-1" x-ref="projectDialog">
+      <button class="modal-close" type="button" aria-label="Cerrar detalles del proyecto"
+        @click="$store.projectModal.close()">&times;</button>
+      <aside class="modal-sidebar">
+        <div class="modal-brand">
+          <img x-show="$store.projectModal.companyLogo" :src="$store.projectModal.companyLogo"
+            :alt="'Logo de ' + $store.projectModal.companyName" />
+          <span class="modal-brand__fallback" x-show="!$store.projectModal.companyLogo"
+            x-text="$store.projectModal.companyName.slice(0, 2).toUpperCase()"></span>
+          <p x-text="$store.projectModal.companyName"></p>
+        </div>
+
+        <div class="modal-feature" aria-label="Vista destacada del proyecto">
+          <template x-if="$store.projectModal.media[$store.projectModal.activeMediaIndex]?.type === 'image'">
+            <img :src="$store.projectModal.media[$store.projectModal.activeMediaIndex].src"
+              :alt="$store.projectModal.project?.name + ' — ' + $store.projectModal.media[$store.projectModal.activeMediaIndex].name"
+              loading="lazy" decoding="async" />
+          </template>
+          <template x-if="$store.projectModal.media[$store.projectModal.activeMediaIndex]?.type === 'video'">
+            <video :src="$store.projectModal.media[$store.projectModal.activeMediaIndex].src"
+              controls playsinline autoplay preload="none"></video>
+          </template>
+          <template x-if="$store.projectModal.media[$store.projectModal.activeMediaIndex]?.type === 'youtube'">
+            <iframe :src="$store.projectModal.media[$store.projectModal.activeMediaIndex].src"
+              :title="$store.projectModal.project?.name + ' — video de YouTube'"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+          </template>
+          <div class="modal-feature__empty" x-show="!$store.projectModal.media.length">
+            <span>PROYECTO</span>
+            <p x-text="$store.projectModal.project?.name"></p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="modal-center">
+        <section class="modal-hero">
+          <div class="modal-hero__copy">
+            <p class="modal-eyebrow"
+              x-text="$store.projectModal.period ? 'PROYECTO · ' + $store.projectModal.period : 'PROYECTO'"></p>
+            <h2 id="project-modal-title" x-text="$store.projectModal.project?.name"></h2>
+            <p class="modal-description" x-text="$store.projectModal.project?.description"></p>
+            <a class="modal-project-link" x-show="$store.projectModal.project?.url"
+              :href="$store.projectModal.project?.url" target="_blank" rel="noopener noreferrer">
+              Explorar proyecto <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          
+          <aside class="modal-details">
+            <div class="modal-detail">
+              <span>EMPRESA</span>
+              <p x-text="$store.projectModal.companyName"></p>
+            </div>
+            <div class="modal-detail" x-show="$store.projectModal.period">
+              <span>PERIODO</span>
+              <p x-text="$store.projectModal.period"></p>
+            </div>
+            <div class="modal-detail" x-show="$store.projectModal.location">
+              <span>UBICACION</span>
+              <p x-text="$store.projectModal.location"></p>
+            </div>
+            <div class="modal-detail" x-show="$store.projectModal.position">
+              <span>ROL</span>
+              <p x-text="$store.projectModal.position"></p>
+            </div>
+            <div class="modal-detail modal-detail--technologies">
+              <span>TECNOLOGIAS</span>
+              <div class="modal-tags">
+                <template x-for="tech in ($store.projectModal.project?.technologies || [])" :key="tech">
+                  <span class="modal-tag" x-text="tech"></span>
+                </template>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <div class="modal-gallery" x-show="$store.projectModal.media.length > 1"
+          aria-label="Galería del proyecto">
+          <template x-for="(item, index) in $store.projectModal.media" :key="item.src">
+            <button type="button" class="modal-thumb"
+              :class="{ 'modal-thumb--active': $store.projectModal.activeMediaIndex === index }"
+              :aria-label="'Mostrar ' + item.name" :aria-pressed="$store.projectModal.activeMediaIndex === index"
+              @click="$store.projectModal.selectMedia(index)">
+              <img x-show="item.type === 'image'" :src="item.type === 'image' ? item.src : null" alt=""
+                loading="lazy" decoding="async" />
+              <span class="modal-thumb__video" x-show="item.type === 'video' || item.type === 'youtube'"
+                x-text="item.type === 'youtube' ? '▶ YOUTUBE' : '▶ VIDEO'" aria-hidden="true"></span>
+              <span class="modal-thumb__name" x-text="item.name"></span>
+            </button>
+          </template>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  
+
+  <section class="creaciones" id="mis-obras" aria-labelledby="creaciones-title">
+    <div class="creaciones__inner">
+      <header class="creaciones__header">
+        <p class="creaciones__intro">Una selección de proyectos personales y académicos</p>
+        <h2 id="creaciones-title">Mis obras</h2>
+        <p class="creaciones__description">
+          Fotografía, ilustración y experimentos visuales... un poco de lo que me apasiona.
+        </p>
+      </header>
+
+      <div class="creaciones__filters" role="group" aria-label="Filtrar obras por categoría">
+        <button class="creaciones__filter is-active" type="button" data-category="all" aria-pressed="true">
+          Todo
+        </button>
+        <button class="creaciones__filter" type="button" data-category="Fotografía" aria-pressed="false">
+          Fotografía
+        </button>
+        <button class="creaciones__filter" type="button" data-category="Electrónica" aria-pressed="false">
+          Electrónica
+        </button>
+        <button class="creaciones__filter" type="button" data-category="Ilustración" aria-pressed="false">
+          Ilustración
+        </button>
+        <button class="creaciones__filter" type="button" data-category="Infografía" aria-pressed="false">
+          Infografía
+        </button>
+        <button class="creaciones__filter" type="button" data-category="Logos" aria-pressed="false">
+          Logos
+        </button>
+        <button class="creaciones__filter" type="button" data-category="Motion graphics y grabación de video" aria-pressed="false">
+          Motion graphics y grabación de video
+        </button>
+        <button class="creaciones__filter" type="button" data-category="Tutoriales" aria-pressed="false">
+          Tutoriales
+        </button>
+        <button class="creaciones__filter" type="button" data-category="Documentos" aria-pressed="false">
+          Documentos
+        </button>
+      </div>
+
+      <p class="creaciones__count" data-work-count aria-live="polite" aria-atomic="true"></p>
+      <div class="creaciones__grid" data-creaciones-grid></div>
+      <nav class="section-navigation" aria-label="Navegación de mis obras">
+        <a class="section-navigation__link" href="#experiencia">Volver a experiencias</a>
+      </nav>
+    </div>
+  </section>
+
+  <script src="./_scripts/lazy-media.js"></script>
   <script src="./_scripts/scroll-animation.js"></script>
   <script src="./_scripts/description-parallax.js"></script>
   <script src="./_scripts/smooth-page-scroll.js"></script>
@@ -573,9 +819,8 @@
   <script src="./experiences.js"></script>
 
   <script src="./_scripts/experience-app.js"></script>
+  <script src="./_scripts/creaciones.js"></script>
 
-  <script src="./_scripts/external/jquery.min.js"></script>
-  <script src="./_scripts/external/turn.min.js"></script>
   <script src="./_scripts/diary.js"></script>
   <script src="./_scripts/scripts.js"></script>
   <script src="./_scripts/cover-movement-effect.js"></script>

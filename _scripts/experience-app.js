@@ -1,4 +1,63 @@
 document.addEventListener("alpine:init", () => {
+  Alpine.store("projectModal", {
+    isOpen: false,
+    project: null,
+    companyName: "",
+    companyLogo: "",
+    position: "",
+    location: "",
+    period: "",
+    media: [],
+    activeMediaIndex: 0,
+    open(project, company = {}) {
+      const sourceFiles = [
+        ...(project.mediaFiles || []),
+        ...(project.showcaseMedia ? [project.showcaseMedia] : []),
+      ];
+      const files = Array.from(new Set(sourceFiles));
+
+      this.project = project;
+      this.companyName =
+        company.companyName || company.company || project.companyName || "";
+      this.companyLogo =
+        company.logo ||
+        project.employerLogo ||
+        project.companyLogo ||
+        project.logo ||
+        "";
+      this.position = company.position || project.companyPosition || "";
+      this.location = company.location || project.companyLocation || "";
+      const dates =
+        project.dates || company.period || project.companyPeriod;
+      this.period = dates
+        ? [dates.start, dates.end].filter(Boolean).map((date) => date.slice(0, 4)).join(" – ")
+        : "";
+      this.media = files.map((src) => {
+        const isYoutube = /youtube(?:-nocookie)?\.com\/embed\//i.test(src);
+        const name = isYoutube
+          ? "Video YouTube"
+          : src.split("/").pop().split(/[?#]/)[0];
+        return {
+          src,
+          name,
+          type: isYoutube
+            ? "youtube"
+            : /\.(mp4|webm|ogg)$/i.test(name)
+              ? "video"
+              : "image",
+        };
+      });
+      this.activeMediaIndex = 0;
+      this.isOpen = true;
+    },
+    selectMedia(index) {
+      this.activeMediaIndex = index;
+    },
+    close() {
+      this.isOpen = false;
+    },
+  });
+
   Alpine.data("experienceApp", () => ({
     experiences: [],
     search: "",
@@ -22,6 +81,10 @@ document.addEventListener("alpine:init", () => {
           .map((project) => ({
             ...project,
             companyName: company.company,
+            companyPosition: company.position,
+            companyLocation: company.location,
+            companyPeriod: company.period,
+            employerLogo: company.logo || "",
             companyLogo: project.logo || company.logo || "",
             media:
               project.showcaseMedia ||
@@ -66,7 +129,20 @@ document.addEventListener("alpine:init", () => {
             this.yearsForProject(company, project),
           ),
         ),
-      );
+      ).sort((a, b) => b - a);
+    },
+    formatExperiencePeriod(company) {
+      const startYear = this.getYear(company?.period?.start);
+      const endYear = this.getYear(company?.period?.end);
+      if (startYear === null && endYear === null) return "Fechas no registradas";
+
+      const start = startYear ?? "Inicio pendiente";
+      const end = endYear ?? "Actualidad";
+      return `${start} – ${end}`;
+    },
+    selectExperienceYear(company, year) {
+      this.selectedYear = year;
+      if (this.selectedCompany) this.selectedCompany = company.id;
     },
     get availableYears() {
       return Array.from(
@@ -84,19 +160,19 @@ document.addEventListener("alpine:init", () => {
         Number(this.selectedYear),
       );
     },
-    projectsForSelectedYear(company) {
+    projectsForSelectedFilters(company) {
       const projects = Array.isArray(company?.projects) ? company.projects : [];
-      if (!this.selectedYear) return projects;
-
-      const selectedYear = Number(this.selectedYear);
-      return projects.filter((project) =>
-        this.yearsForProject(company, project).includes(selectedYear),
-      );
-    },
-    get companiesForSelectedYear() {
-      return this.experiences.filter((company) =>
-        this.matchesSelectedYear(company),
-      );
+      return projects.filter((project) => {
+        const matchesYear =
+          !this.selectedYear ||
+          this.yearsForProject(company, project).includes(
+            Number(this.selectedYear),
+          );
+        const matchesTechnology =
+          !this.selectedFilter ||
+          (project.technologies || []).includes(this.selectedFilter);
+        return matchesYear && matchesTechnology;
+      });
     },
     get availableFilters() {
       const filters = new Set();

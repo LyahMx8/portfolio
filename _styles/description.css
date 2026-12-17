@@ -19,7 +19,7 @@
   top: -120vh;
   left: -5%;
   width: 110%;
-  height: 1600px;
+  height: 1333px;
   z-index: -2;
   background-position: top center;
   background-size: 100% 100%;
@@ -75,15 +75,20 @@
 }
 .diary-layout {
   z-index: 4;
-  top: 160vh;
+  top: auto;
+  bottom: 0;
+  height: 799px;
 }
-.diary-layout::after {
+.my-diary::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  width: 90%;
-  margin-top: -20px;
+  width: 205%;
+  height: 180%;
+  transform: translateX(-50%);
+  left: 50%;
+  top: -10%;
   background: url("../_media/rocas-locas.png") top center / contain no-repeat;
 }
 
@@ -121,19 +126,25 @@
   height: 506px;
 }
 .book-page.p3 .book-content {
-  padding: 135px 66px;
+  padding: 135px 66px 0;
+}
+.book-content p {
+  font-size: 1.1rem;
+  line-height: 1.5rem;
 }
 
 .book-content h2 {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   line-height: 1.2em;
-  text-align: center;
+  text-align: left;
+  margin-left: 15px;
   margin-bottom: 15px;
+  font-family: var(--serif);
 }
 
 .book-content h3 {
   font-size: 1.8rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--serif);
   font-style: italic;
   line-height: 1.6em;
   text-align: center;
@@ -143,6 +154,46 @@
 .book-content ul li {
   list-style: disc;
   line-height: 1.5em;
+  padding-bottom: 14px;
+  font-family: Georgia;
+}
+
+.diary-index-link {
+  padding: 0;
+  background: none;
+  font-size: 1.2rem !important;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+}
+
+.diary-index-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.diary-return-index {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  width: 120px;
+  height: 40px;
+  background: url("../_media/indice.png") no-repeat center center / 100% 100%;
+}
+
+.diary-return-index:hover {
+  transform: translateY(2px);
+  filter: drop-shadow(8px 8px 8px rgba(0, 0, 0, 0.6));
+}
+
+.diary-return-index:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 .cover-page {
@@ -168,14 +219,30 @@
 .diary-control {
   position: absolute;
   height: 100%;
-  width: 40%;
+  width: 10%;
   z-index: 9;
+}
+.diary-control {
+  filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, 0.4));
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+.diary-control:active {
+  transform: translateY(2px);
+  filter: drop-shadow(0px 0px 0px rgba(0, 0, 0, 0));
 }
 .diary-control--previous {
   left: 0;
+  background-image: url(../_media/arrow-left.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
 }
 .diary-control--next {
   right: 0;
+  background-image: url(../_media/arrow-right.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
 }
 
 .diary-control:disabled {
@@ -299,16 +366,16 @@
 }
 
 #job-card-1 {
-  top: 17%;
-  left: 22%;
+  bottom: 5%;
+  left: 20%;
 }
 #job-card-2 {
-  bottom: 20%;
-  left: 10%;
+  top: 7%;
+  left: 5%;
 }
 #job-card-3 {
   top: 10%;
-  right: 23%;
+  right: 5%;
 }
 #job-card-4 {
   bottom: 10%;
@@ -375,7 +442,7 @@
 .job-description {
   position: absolute;
   font-size: 10px;
-  color: #2f2f2f;
+  color: var(--black);
   width: 109px;
   height: 50px;
   top: 56px;
@@ -393,7 +460,7 @@
   width: 110px;
   top: 22px;
   right: 24px;
-  color: #2f2f2f;
+  color: var(--black);
   font-size: 12px;
   font-weight: bold;
 }
@@ -408,9 +475,9 @@
 .chip {
   font-size: 10px;
   padding: 2px 6px;
-  background-color: #009bcf19;
+  background-color: color-mix(in srgb, var(--lightblue) 10%, transparent);
   border-radius: 12px;
-  border: 1px solid #009acf;
+  border: 1px solid var(--lightblue);
 }
 
 .empresas-stage {
@@ -419,22 +486,15 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 160vh;
+  height: 60%;
   pointer-events: none;
 }
 
 .empresas {
   position: sticky;
   top: 10vh;
-  margin: 0 60px;
   padding: 1rem 0;
   pointer-events: auto;
-}
-
-@media screen and (max-width: 600px) {
-  .empresas {
-    margin: 0 20px;
-  }
 }
 
 .empresas__title {
@@ -442,15 +502,16 @@
   color: var(--white);
   font-size: clamp(1.1rem, 2vw, 1.6rem);
   text-align: center;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 8px color-mix(in srgb, var(--black) 60%, transparent);
 }
 
 .empresas__viewport {
   width: 100%;
   overflow: hidden;
   padding: 0.5rem 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--black) 7%, var(--black) 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--black) 7%, var(--black) 93%, transparent);
+  scrollbar-width: none;
 }
 
 .empresas__track {
@@ -485,7 +546,7 @@
   max-width: 100%;
   max-height: 3.75rem;
   object-fit: contain;
-  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.16));
+  filter: drop-shadow(0 6px 20px color-mix(in srgb, var(--black) 16%, transparent));
 }
 
 @keyframes empresas-scroll {
@@ -517,12 +578,19 @@
     overflow-x: auto;
     -webkit-mask-image: none;
     mask-image: none;
-    scrollbar-width: none;
     -ms-overflow-style: none;
   }
+}
 
-  .empresas__viewport::-webkit-scrollbar {
-    display: none;
-  }
 
+.book-content video,
+.book-content img {
+  width: 100%;
+  max-width: 350px;
+  max-height: 254px;
+  margin-top: 15px;
+  object-fit: contain;
+}
+.empresas__viewport::-webkit-scrollbar {
+  display: none;
 }
