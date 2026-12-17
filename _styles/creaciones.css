@@ -78,11 +78,17 @@
 }
 
 .creaciones__count {
-  min-height: 2.75rem;
-  padding: 0.85rem 0;
+  min-height: 1.75rem;
+  padding: 0.55rem 0;
   color: var(--black);
   font-size: 0.85rem;
   line-height: 1.2;
+  font-style: italic;
+  font-weight: 700;
+  width: 100px;
+  background: var(--white);
+  border-radius: 19px;
+  text-align: center;
 }
 
 .creaciones__grid {
