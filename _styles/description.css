@@ -70,8 +70,8 @@
   right: 0;
   left: 0;
   margin: 0 auto;
+  transform:scale(0.7);
   width: min(100%, 980px);
-  transform: translate3d(0, var(--parallax-scroll-offset), 0) scale(0.7);
 }
 .diary-layout {
   z-index: 4;
@@ -104,6 +104,9 @@
   background-repeat: no-repeat;
   background-size: 103% 100%;
 }
+[class*="back-page"] {
+  background-image: url("../_media/Libro/Pagina4.png");
+}
 
 .book-content {
   padding: 75px 66px 0;
@@ -111,11 +114,11 @@
   overflow-y: auto;
 }
 
-.index-page { background-image: url("../_media/libro/Pagina3.png"); }
-.index-back-page { background-image: url("../_media/libro/Pagina1.png"); }
+.index-page { background-image: url("../_media/Libro/Pagina3.png"); }
+.index-back-page { background-image: url("../_media/Libro/Pagina1.png"); }
 .education-back-page, 
 .complementary-back-page {
-  background-image: url("../_media/libro/Pagina5.png");
+  background-image: url("../_media/Libro/Pagina5.png");
 } 
 .education-back-page .book-content, 
 .complementary-back-page .book-content { 
@@ -247,9 +250,6 @@
 }
 
 @media (max-width: 760px) {
-  .diary-controls {
-    transform: translate3d(0, var(--parallax-scroll-offset), 0);
-  }
 
   .book-content,
   .education-back-page .book-content,
@@ -582,6 +582,7 @@
   }
 }
 
+
 .book-content video,
 .book-content img {
   width: 100%;
@@ -589,4 +590,7 @@
   max-height: 254px;
   margin-top: 15px;
   object-fit: contain;
+}
+.empresas__viewport::-webkit-scrollbar {
+  display: none;
 }
