@@ -1,3 +1,125 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4b5737c8a7450e32e94dbf078d25b4b3e044b139d8779180af20096d03bfbf13
-size 3534
+[
+  {
+    "id": 101,
+    "empresaId": 7,
+    "nombre": "Cemex Go App & OLS",
+    "descripcion": "Componentes frontend para logística global.",
+    "tecnologias": ["Angular", "Ionic", "GraphQL"],
+    "categoria": "Industrial"
+  },
+  {
+    "id": 102,
+    "empresaId": 7,
+    "nombre": "Sales Planning App",
+    "descripcion": "Liderazgo frontend para NorthStar Bluescope.",
+    "tecnologias": ["Angular", "Azure DevOps"],
+    "categoria": "Enterprise"
+  },
+  {
+    "id": 103,
+    "empresaId": 7,
+    "nombre": "BPOne Platform",
+    "descripcion": "Optimización de plataforma para Banco Pichincha EC.",
+    "tecnologias": ["Angular", "UI/UX"],
+    "categoria": "Fintech"
+  },
+  {
+    "id": 201,
+    "empresaId": 6,
+    "nombre": "Ayuda en Acción Web",
+    "descripcion": "Optimización y mejora de performance web.",
+    "tecnologias": ["Wordpress", "SEO"],
+    "categoria": "NGO"
+  },
+  {
+    "id": 202,
+    "empresaId": 6,
+    "nombre": "Wordpress Product Editor for HomeTech",
+    "descripcion": "Plugin personalizado para gestión de productos.",
+    "tecnologias": ["PHP", "Javascript", "Wordpress"],
+    "categoria": "Tools"
+  },
+  {
+    "id": 202,
+    "empresaId": 6,
+    "nombre": "Fuego Entretenimiento",
+    "descripcion": "E-commerce de eventos",
+    "tecnologias": ["PHP", "Javascript", "Wordpress"],
+    "categoria": "E-commerce"
+  },
+  {
+    "id": 301,
+    "empresaId": 5,
+    "nombre": "Healthy Sexuals",
+    "descripcion": "Desarrollo desde cero para Gilead Sciences.",
+    "tecnologias": [".NET", "Blazor", "SASS"],
+    "categoria": "Pharma"
+  },
+  {
+    "id": 302,
+    "empresaId": 5,
+    "nombre": "VEKLURY® Site",
+    "descripcion": "Sitio oficial de Remdesivir creado con Blazor.",
+    "tecnologias": [".NET", "Blazor"],
+    "categoria": "Pharma"
+  },
+  {
+    "id": 303,
+    "empresaId": 5,
+    "nombre": "RINVOQ® (upadacitinib)",
+    "descripcion": "Funciones avanzadas y soporte QA para Abbvie.",
+    "tecnologias": ["AEM", "SASS"],
+    "categoria": "Pharma"
+  },
+  {
+    "id": 401,
+    "empresaId": 4,
+    "nombre": "Movies Shop",
+    "descripcion": "E-commerce de moda para cine y TV.",
+    "tecnologias": ["VTEX IO", "React"],
+    "url": "https://www.moviesshop.co",
+    "categoria": "E-commerce"
+  },
+  {
+    "id": 402,
+    "empresaId": 4,
+    "nombre": "MIC Shop",
+    "descripcion": "Tienda virtual multicanal de gran escala.",
+    "tecnologias": ["VTEX Legacy", "Javascript"],
+    "url": "https://www.mic.com.co/",
+    "categoria": "E-commerce"
+  },
+  {
+    "id": 403,
+    "empresaId": 4,
+    "nombre": "Glauser Jewelry",
+    "descripcion": "E-commerce de lujo con SAP CDC.",
+    "tecnologias": ["React", "SAP CDC", "Webpack"],
+    "url": "https://www.glauser.com.co/",
+    "categoria": "E-commerce"
+  },
+  {
+    "id": 501,
+    "empresaId": 3,
+    "nombre": "adidas Franchise Playbook",
+    "descripcion": "Playbook multilenguaje para retailers globales.",
+    "tecnologias": ["Angular CLI", "RxJS", "Laravel"],
+    "categoria": "Retail"
+  },
+  {
+    "id": 502,
+    "empresaId": 3,
+    "nombre": "adidas Faster Than",
+    "descripcion": "Plataforma de campaña interactiva.",
+    "tecnologias": ["Angular", "SASS"],
+    "categoria": "Marketing"
+  },
+  {
+    "id": 801,
+    "empresaId": 0,
+    "nombre": "Plataforma Merey",
+    "descripcion": "Ecosistema digital informativo y analítica.",
+    "tecnologias": ["PHP", "Marketing Analytics"],
+    "categoria": "Pharma/Local"
+  }
+]

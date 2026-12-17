@@ -1,3 +1,9 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:67cf4bb71166a99abf58c3850d8f544e90b6e46d16ea72d259ea1dd09a5a13e4
-size 332
+:root{
+	--font-sans: 'Noto Sans', sans-serif;
+	--emoji: 'Noto Color Emoji', sans-serif;
+	--serif: "Fraunces", Georgia, Times, serif;
+}
+
+.font-sans {font-family: var(--font-sans);}
+.font-serif {font-family: var(--serif);}
+.font-emoji {font-family: var(--emoji);}
