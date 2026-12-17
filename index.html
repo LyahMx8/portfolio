@@ -102,7 +102,7 @@
 
       <div class="contact-tab-panel" id="contact-tab-panel" role="tabpanel" aria-labelledby="contact-tab-project"
         tabindex="0">
-        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-busy="false">
           <input type="hidden" name="access_key" value="f7c84e05-254c-404f-90a7-e9776882d4fb">
           <input type="hidden" name="_subject" value="Nuevo contacto desde mi portafolio" />
           <input type="hidden" name="_template" value="table" />
@@ -111,46 +111,84 @@
           <div class="contact-fields">
             <label class="contact-field">
               <span>Nombre completo</span>
-              <input name="name" type="text" autocomplete="name" placeholder="Tu nombre" required />
+              <input name="name" type="text" autocomplete="name" placeholder="Tu nombre" minlength="2" maxlength="100"
+                required />
             </label>
             <label class="contact-field">
               <span>Empresa</span>
               <input name="company" type="text" autocomplete="organization" placeholder="Nombre de la empresa"
-                required />
+                minlength="2" maxlength="120" required />
             </label>
             <label class="contact-field contact-field--wide">
               <span>Correo electrónico</span>
-              <input name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required />
+              <input name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" maxlength="254"
+                required />
             </label>
             <label class="contact-field">
               <span>Indicativo del país</span>
-              <input name="countryCode" type="tel" inputmode="tel" autocomplete="tel-country-code"
-                pattern="\+[1-9][0-9]{0,2}" placeholder="+57" title="Usa el formato +57" required />
-            </label>
+              <select id="indicativo" name="countryCode" required>
+                <option value="+57" selected>🇨🇴 Colombia (+57)</option>
+                <option value="+1">🇺🇸 Estados Unidos / Canadá (+1)</option>
+                <option value="+34">🇪🇸 España (+34)</option>
+                <option value="+52">🇲🇽 México (+52)</option>
+                <option value="+54">🇦🇷 Argentina (+54)</option>
+                <option value="+56">🇨🇱 Chile (+56)</option>
+                <option value="+51">🇵🇪 Perú (+51)</option>
+                <option value="+593">🇪🇨 Ecuador (+593)</option>
+                <option value="+58">🇻🇪 Venezuela (+58)</option>
+
+                <option disabled>──────────</option>
+
+                <option value="+49">🇩🇪 Alemania (+49)</option>
+                <option value="+591">🇧🇴 Bolivia (+591)</option>
+                <option value="+55">🇧🇷 Brasil (+55)</option>
+                <option value="+86">🇨🇳 China (+86)</option>
+                <option value="+506">🇨🇷 Costa Rica (+506)</option>
+                <option value="+53">🇨🇺 Cuba (+53)</option>
+                <option value="+503">🇸🇻 El Salvador (+503)</option>
+                <option value="+33">🇫🇷 Francia (+33)</option>
+                <option value="+502">🇬🇹 Guatemala (+502)</option>
+                <option value="+504">🇭🇳 Honduras (+504)</option>
+                <option value="+91">🇮🇳 India (+91)</option>
+                <option value="+39">🇮🇹 Italia (+39)</option>
+                <option value="+81">🇯🇵 Japón (+81)</option>
+                <option value="+505">🇳🇮 Nicaragua (+505)</option>
+                <option value="+507">🇵🇦 Panamá (+507)</option>
+                <option value="+595">🇵🇾 Paraguay (+595)</option>
+                <option value="+351">🇵🇹 Portugal (+351)</option>
+                <option value="+1-787">🇵🇷 Puerto Rico (+1-787)</option>
+                <option value="+44">🇬🇧 Reino Unido (+44)</option>
+                <option value="+1-809">🇩🇴 República Dominicana (+1-809)</option>
+                <option value="+7">🇷🇺 Rusia (+7)</option>
+                <option value="+598">🇺🇾 Uruguay (+598)</option>
+              </select>
+          </label>
             <label class="contact-field">
               <span>Teléfono</span>
               <input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="300 000 0000"
-                required />
+                maxlength="25" required />
             </label>
             <label class="contact-field contact-field--wide">
               <span>Descripción <small>(máximo 500 caracteres)</small></span>
-              <textarea name="description" rows="4" maxlength="500" placeholder="Cuéntame un poco más..."
-                required></textarea>
+              <textarea name="description" rows="4" minlength="10" maxlength="500"
+                placeholder="Cuéntame un poco más..." required></textarea>
               <span class="contact-counter" aria-live="polite">
                 <span data-character-count>0</span> / 500
               </span>
             </label>
             <label class="contact-field contact-field--wide">
               <span>Enlace <small>(opcional)</small></span>
-              <input name="link" type="url" placeholder="https://" />
+              <input name="link" type="url" maxlength="2048" placeholder="https://" />
             </label>
           </div>
 
           <button class="contact-submit" type="submit">
-            <i class="font-emoji">📩</i> 
-            Enviar mensaje
+            <i class="font-emoji" aria-hidden="true">📩</i>
+            <span class="contact-submit__label" data-submit-label>Enviar mensaje</span>
           </button>
         </form>
+        <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"
+          aria-atomic="true"></p>
       </div>
     </section>
   </div>

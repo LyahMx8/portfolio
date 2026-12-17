@@ -201,6 +201,7 @@ body.contact-popup-open {
 
 .contact-tab:focus-visible,
 .contact-field input:focus-visible,
+.contact-field select:focus-visible,
 .contact-field textarea:focus-visible,
 .contact-submit:focus-visible {
   outline: 2px solid var(--lightblue);
@@ -235,6 +236,7 @@ body.contact-popup-open {
 }
 
 .contact-field input,
+.contact-field select,
 .contact-field textarea {
   width: 100%;
   min-width: 0;
@@ -252,6 +254,7 @@ body.contact-popup-open {
 }
 
 .contact-field input:focus,
+.contact-field select:focus,
 .contact-field textarea:focus {
   border-color: var(--lightblue);
   background: var(--white);
@@ -285,6 +288,7 @@ body.contact-popup-open {
   min-height: 50px;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   padding: 0 18px;
   margin-top: 20px;
   border-radius: 14px;
@@ -319,6 +323,36 @@ body.contact-popup-open {
 .contact-submit span {
   color: var(--white);
   font-size: 20px;
+}
+
+.contact-submit .contact-submit__label {
+  color: var(--white);
+  font-size: 14px;
+}
+
+.contact-submit:disabled,
+.contact-submit:disabled:hover {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+  box-shadow: none;
+}
+
+.contact-form-status {
+  min-height: 1.4em;
+  margin-top: 10px;
+  color: var(--blue);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.contact-form-status[data-state="error"] {
+  color: var(--darkpurple);
+}
+
+.contact-form-status[data-state="success"] {
+  color: var(--blue);
+  font-weight: 600;
 }
 
 @media (max-width: 520px) {
