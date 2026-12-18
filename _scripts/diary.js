@@ -39,7 +39,8 @@ document.addEventListener("DOMContentLoaded", function () {
     );
     const previous = $(".diary-control--previous");
     const next = $(".diary-control--next");
-    const mobileQuery = window.matchMedia("(max-width: 760px)");
+    const mobileQuery = window.innerWidth;
+    const mobile = mobileQuery < 768;
     const diaryTrigger = document.querySelector(
       "[data-scroll-target='my-diary']",
     );
@@ -60,24 +61,72 @@ document.addEventListener("DOMContentLoaded", function () {
       page.appendChild(button);
     });
 
+    let mobileSide = "left";
+
     function updateControls() {
       const page = book.turn("page");
       const pages = book.turn("pages");
-      previous.prop("disabled", page <= 1);
-      next.prop("disabled", page >= pages);
+
+      if (!mobile) {
+        previous.prop("disabled", page <= 1);
+        next.prop("disabled", page >= pages);
+        return;
+      }
+
+      const isLastPage =
+        page >= pages || (page === pages - 1 && mobileSide === "right");
+      next.prop("disabled", isLastPage);
+    }
+
+    function updateBookPan(targetPage) {
+      if (!mobile) {
+        book[0].style.removeProperty("margin-left");
+        return;
+      }
+
+      const currentPage = targetPage || book.turn("page");
+      const totalPages = book.turn("pages");
+      const pageWidth = book.find(".page-wrapper").first().width() ||
+        parseFloat(book.css("--book-page-width")) || 220;
+      const containerWidth = book.parent()[0].clientWidth;
+      const centerOffset = (containerWidth - pageWidth) / 2;
+
+      let marginLeft = 0;
+      if (currentPage === 1) {
+        mobileSide = "right";
+        // Portada: está en la mitad derecha del libro, la movemos a la izquierda para centrarla
+        marginLeft = -pageWidth + centerOffset;
+      } else if (currentPage === totalPages && totalPages % 2 === 0) {
+        mobileSide = "left";
+        // Contraportada: está en la mitad izquierda
+        marginLeft = -pageWidth - centerOffset;
+      } else if (mobileSide === "left") {
+        // Página PAR (izquierda del libro abierto)
+        marginLeft = centerOffset;
+      } else {
+        // Página IMPAR (derecha del libro abierto)
+        marginLeft = -pageWidth + centerOffset;
+      }
+
+      book[0].style.setProperty("margin-left", `${Math.round(marginLeft)}px`);
+      updateControls();
     }
 
     function resizeBook() {
-      const mobile = mobileQuery.matches;
+      const isMobile = window.innerWidth < 768;
       const controls = document.querySelector(".diary-controls");
       const controlsWidth = controls ? controls.clientWidth : window.innerWidth;
-      const width = mobile
-        ? Math.min(Math.round(window.innerWidth * 0.95), controlsWidth)
-        : Math.min(Math.max(420, controlsWidth - 96), 900);
-      const height = mobile
-        ? Math.round((width / 2) * 1.3)
+
+      // En móvil: 1 página = 84% del ancho de pantalla (el libro abierto mide el doble)
+      // En escritorio: el libro completo ocupa hasta 900px
+      const pageWidth = isMobile
+        ? Math.min(Math.round(window.innerWidth * 0.84), 360)
+        : Math.min(Math.max(420, controlsWidth - 96), 900) / 2;
+
+      const width = Math.round(pageWidth * 2);
+      const height = isMobile
+        ? Math.round(pageWidth * 1.38) // Proporción vertical cómoda para lectura móvil
         : Math.round(width * 0.614);
-      const pageWidth = width / 2;
 
       book.css({
         "--book-page-width": `${pageWidth}px`,
@@ -85,10 +134,17 @@ document.addEventListener("DOMContentLoaded", function () {
         "--book-width": `${width}px`,
         "--book-height": `${height}px`,
       });
+
+      // Siempre "double" para conservar el efecto de libro abierto
       book.turn("display", "double");
       book.turn("size", width, height);
-      book.turn("center");
+
+      if (!isMobile) {
+        book.turn("center");
+      }
+
       updateControls();
+      updateBookPan();
     }
 
     diaryTrigger?.addEventListener("click", function () {
@@ -120,6 +176,9 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
         }
 
+        const destPage = targetPage + 1;
+        mobileSide = destPage % 2 === 0 ? "left" : "right";
+
         book.turn("page", targetPage + 1);
         book.trigger("focus");
       },
@@ -130,25 +189,101 @@ document.addEventListener("DOMContentLoaded", function () {
       width: 700,
       height: 430,
       display: "double",
-      autoCenter: true,
-      duration: 900,
+      autoCenter: false, // Lo controlamos manualmente para evitar saltos en móvil
+      duration: 850,
       elevation: 180,
-      cornerSize: 180,
+      cornerSize: isMobileView() ? 90 : 180,
       turnCorners: "bl,br",
       gradients: true,
       acceleration: true,
       when: {
-        turned: function () {
+        turning: function (event, page) {
+          // Desliza el libro al mismo tiempo que empieza a pasar la hoja
+          updateBookPan(page);
+        },
+        turned: function (event, page) {
           updateControls();
+          updateBookPan(page);
         },
       },
     });
-    previous.on("click", function () {
-      book.turn("previous");
-    });
-    next.on("click", function () {
-      book.turn("next");
-    });
+
+    function isMobileView() {
+      return window.innerWidth < 768;
+    }
+
+    // Soporte para deslizar con el dedo (swipe) en móvil
+    let touchStartX = 0;
+    book[0].addEventListener(
+      "touchstart",
+      function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true },
+    );
+
+    book[0].addEventListener(
+      "touchend",
+      function (e) {
+        if (!isMobileView()) return;
+        const diffX = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diffX) > 45) {
+          if (diffX < 0)
+            goNextMobile(); // Deslizar izquierda -> siguiente página
+          else goPrevMobile(); // Deslizar derecha -> página anterior
+        }
+      },
+      { passive: true },
+    );
+
+    function goNextMobile() {
+      if (!isMobileView()) {
+        book.turn("next");
+        return;
+      }
+
+      const currentPage = book.turn("page");
+      const totalPages = book.turn("pages");
+
+      // Si estamos en portada (1), pasamos a la pareja 2-3 enfocando la izquierda (2)
+      if (currentPage === 1) {
+        mobileSide = "left";
+        book.turn("next");
+        return;
+      }
+
+      // Si estamos viendo la hoja izquierda y existe una derecha en este pliego, solo deslizamos
+      if (mobileSide === "left" && currentPage + 1 <= totalPages) {
+        mobileSide = "right";
+        updateBookPan(currentPage);
+      } else {
+        // Si ya estábamos en la derecha, pasamos la hoja y enfocamos la izquierda del nuevo pliego
+        mobileSide = "left";
+        book.turn("next");
+      }
+    }
+
+    function goPrevMobile() {
+      if (!isMobileView()) {
+        book.turn("previous");
+        return;
+      }
+
+      const currentPage = book.turn("page");
+
+      // Si estamos en la derecha de un pliego abierto (y no es la portada), deslizamos a la izquierda
+      if (mobileSide === "right" && currentPage > 1) {
+        mobileSide = "left";
+        updateBookPan(currentPage);
+      } else {
+        // Si estábamos en la izquierda, retrocedemos hoja y enfocamos la derecha del pliego anterior
+        book.turn("previous");
+      }
+    }
+
+    next.off("click").on("click", goNextMobile);
+    previous.off("click").on("click", goPrevMobile);
+
     book.on("keydown", function (event) {
       if (event.key === "ArrowLeft") {
         event.preventDefault();
@@ -167,7 +302,12 @@ document.addEventListener("DOMContentLoaded", function () {
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       function (entries) {
-        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        if (
+          !entries.some(function (entry) {
+            return entry.isIntersecting;
+          })
+        )
+          return;
         observer.disconnect();
         initializeDiary();
       },

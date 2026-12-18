@@ -31,7 +31,7 @@
   content: "";
   position: absolute;
   top: 0;
-  left: -2px;
+  left: 0;
   width: 146px;
   height: 123px;
   z-index: 2;
@@ -68,7 +68,7 @@
   display: grid;
   justify-items: center;
   gap: 0.85rem;
-  padding: 3rem 1rem 1.5rem;
+  padding: 1rem 1rem 1.5rem;
   background: linear-gradient(
     to bottom,
     #fbf1e6 0%,
@@ -122,7 +122,7 @@
   gap: 1.1rem;
   min-width: 0;
   min-height: 0;
-  padding: 0 1.6rem 1.6rem;
+  padding: 0 0 1.6rem;
 }
 
 .modal-hero {
@@ -154,7 +154,7 @@
   max-width: 9ch;
   margin: 0 0 1.2rem;
   color: var(--blue);
-  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
   font-family: var(--serif);
   letter-spacing: -0.045em;
