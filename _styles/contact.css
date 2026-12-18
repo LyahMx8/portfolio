@@ -67,6 +67,7 @@ body.contact-popup-open {
   overflow-y: auto;
   right: 143px;
   top: 22%;
+  opacity: .9;
   box-shadow: 0 10px 24px color-mix(in srgb, var(--lightblue) 20%, transparent);
   transform: translateX(calc(100% + 110px));
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);

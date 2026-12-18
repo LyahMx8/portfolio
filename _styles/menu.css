@@ -24,6 +24,13 @@
     background: transparent;
     border-color: transparent;
   }
+  
+  .site-menu-links {
+    left: 9px;
+  }
+  .site-menu--expanded::after {
+    left: 5px;
+  }
 }
 .site-menu--visible {
   opacity: 1;
@@ -63,7 +70,7 @@
   height: calc(100vh - 61px);
   max-height: 416px;
   top: 15px;
-  left: -4px;
+  left: 25px;
 }
 
 .site-menu-links {
@@ -76,7 +83,7 @@
   overflow-y: scroll;
   scrollbar-color: var(--blue) transparent;
   top: 76px;
-  left: 0;
+  left: 25px;
   right: 0;
   z-index: 0;
   opacity: 0;
@@ -217,7 +224,7 @@
 }
 
 .site-menu--expanded .site-menu__brand {
-  left: 6px;
+  left: 30px;
   right: 0;
   position: absolute;
   margin: 0 auto;

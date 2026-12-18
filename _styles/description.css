@@ -165,8 +165,8 @@
 
 .diary-return-index {
   position: absolute;
-  right: 1rem;
-  bottom: 1rem;
+  left: 25px;
+  bottom: 3rem;
   z-index: 10;
   width: 120px;
   height: 40px;
@@ -372,7 +372,7 @@
 }
 
 #job-card-1 {
-  bottom: 5%;
+  bottom: 20%;
   left: 20%;
 }
 #job-card-2 {
@@ -389,11 +389,11 @@
 }
 @media (max-width: 1129px) {
   #job-card-1 {
-    top: 15%;
+    bottom: 15%;
     left: 10%;
   }
   #job-card-2 {
-    bottom: 15%;
+    top: 15%;
     left: 5%;
   }
   #job-card-3 {
