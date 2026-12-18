@@ -8,7 +8,7 @@
 
 .site-menu {
   position: fixed;
-  top: 50%;
+  bottom: 20px;
   left: 20px;
   z-index: 10001;
   display: block;
@@ -70,7 +70,7 @@
   display: block;
   position: absolute;
   padding: 0 14px;
-  width: 180px;
+  width: 190px;
   height: calc(100vh - 150px);
   max-height: 315px;
   overflow-y: scroll;
@@ -217,7 +217,7 @@
 }
 
 .site-menu--expanded .site-menu__brand {
-  left: -28px;
+  left: 6px;
   right: 0;
   position: absolute;
   margin: 0 auto;
@@ -230,15 +230,6 @@
   opacity: 1;
   font-family: var(--serif);
   transform: translateX(0);
-}
-
-@media (max-width: 600px) {
-  .site-menu {
-    left: 8px;
-  }
-  .site-menu--expanded .site-menu__brand {
-    left: 8px;
-  }
 }
 
 @media (hover: none) {

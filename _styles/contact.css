@@ -61,7 +61,7 @@ body.contact-popup-open {
 
 .contact-panel {
   position: relative;
-  width: min(620px, 100%);
+  width: min(580px, 85%);
   padding: 40px;
   height: 60%;
   overflow-y: auto;
@@ -172,6 +172,7 @@ body.contact-popup-open {
   display: flex;
   align-items: center;
   flex: 1 0 0;
+  gap: 5px;
   padding: 9px 12px;
   border: 1px solid color-mix(in srgb, #ffff00 10%, #ffc400 90%);
   border-radius: 15px;
@@ -355,9 +356,16 @@ body.contact-popup-open {
   font-weight: 600;
 }
 
+@media (max-width: 680px) {
+  .contact-panel {
+    right: 50px;
+  }
+}
 @media (max-width: 520px) {
   .contact-panel {
     padding: 24px 18px;
+    top: 27%;
+    right: 25px;
   }
 
   .contact-tabs {

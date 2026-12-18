@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const verticalOnlyParallax = window.matchMedia("(min-width: 768px)");
   const scrollSpeed = 5;
-  const lakeScrollSpeeds = [3.5, 4, 4.2, 6];
+  const lakeScrollSpeeds = [3.5, 4, 4.2, 6.5];
   const pointerDepths = [12, 24, 36, 48];
   const lakeLayers = Array.from(
     description.querySelectorAll(".lago:not(.diary-layout)"),
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const depth = pointerDepths[index] || 0;
       const x = pointerX * depth;
       const y = window.scrollY * (1 - speed) + pointerY * depth;
-      layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      layer.style.transform = `translateY(${y}px)`;
     });
 
     if (diaryLayout) {
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const y =
         window.scrollY * (1 - diaryScrollSpeed) +
         pointerY * diaryPointerDepth;
-      diaryLayout.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      diaryLayout.style.transform = `translateY(${y}px)`;
     }
   }
 
