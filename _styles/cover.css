@@ -140,3 +140,15 @@
     transform: translate3d(0, 0, 0) scale(1.01);
   }
 }
+
+.profession {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size: 1.2rem;
+  font-family: var(--serif);
+  font-style: italic;
+  color: rgb(244, 189, 37);
+}
