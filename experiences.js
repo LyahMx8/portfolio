@@ -116,11 +116,16 @@ const experiences = [
         id: "proj_202",
         name: "Healthy Sexuals",
         client: "Gilead",
+        mediaFiles: [
+          "./_media/projects/healthysexual.mp4",
+          "./_media/projects/healthy sexuals.gif",
+          "./_media/projects/healthy sexuals 2.gif"
+        ],
         clientLogo: "./_media/empresas/gilead.png",
         logo: "./_media/empresas/healthy-sexuals.png",
         url: "https://healthysexuals.com",
         description:
-          "Construcción integral desde cero de plataforma educativa y de concientización sobre salud sexual y prevención para Gilead Sciences, implementando componentes interactivos con .NET, Razor y Blazor.",
+          "Construcción integral desde cero de plataforma educativa y de concientización sobre salud sexual y prevención para Gilead Sciences, implementando componentes interactivos con .NET, Razor y Blazor, con animaciones y microinteracciones avanzadas hechas de forma manual con css.",
         technologies: ["Razor", ".NET", "CSS", "HTML", "Javascript"],
       },
       {
@@ -234,26 +239,13 @@ const experiences = [
       {
         id: "proj_301",
         name: "Glauser",
+        mediaFiles: [
+          "./_media/projects/Glauser.mp4",
+        ],
         client: null,
         logo: "./_media/empresas/Glauser.png",
         description:
           "Desarrollo frontend pixel-perfect para el e-commerce de alta relojería y joyería de lujo en Colombia, optimizando la experiencia de compra digital.",
-        technologies: [
-          "Vtex Legacy",
-          "AngularJS",
-          "CSS",
-          "HTML",
-          "Javascript",
-          "JSON",
-        ],
-      },
-      {
-        id: "proj_302",
-        name: "Haceb (Vtex Legacy)",
-        client: null,
-        logo: "./_media/empresas/Haceb.png",
-        description:
-          "Implementación y personalización de vistas y flujos de compra en VTEX Legacy para una de las marcas líderes de electrodomésticos en Colombia.",
         technologies: [
           "Vtex Legacy",
           "AngularJS",
@@ -316,6 +308,7 @@ const experiences = [
         name: "Mic / LittleMIC",
         client: null,
         logo: "./_media/empresas/MIC.png",
+        mediaFiles: ["./_media/projects/MIC-LITTLEMIC.mp4"],
         description:
           "Construcción de ecommerce multimarca con microcomponentes en React sobre VTEX IO para la tienda multicanal de moda infantil y juvenil líder en Colombia.",
         technologies: [
@@ -333,6 +326,7 @@ const experiences = [
         name: "Movies",
         client: null,
         logo: "./_media/empresas/Movies-white.png",
+        mediaFiles: ["./_media/projects/Movies.mp4"],
         description:
           "Desarrollo e-commerce en VTEX IO con microcomponentes React para la marca de ropa urbana inspirada en licencias oficiales de cine, series y cultura pop.",
         technologies: [
@@ -634,6 +628,7 @@ const experiences = [
         name: "Avvio",
         client: null,
         logo: "./_media/empresas/avvio.png",
+        mediaFiles: ["./_media/projects/avvio modo futbol.mp4"],
         description:
           "Desarrollo fullstack de interfaz web y módulos interactivos para plataforma tecnológica de servicios digitales.",
         technologies: ["Wordpress", "PHP", "Angular", "NodeJS"],

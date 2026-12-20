@@ -317,6 +317,9 @@
 
 .section-navigation__link:active {
   transform: translateY(1px);
+  box-shadow:
+    0 1px 0 var(--pin),
+    0 12px 24px color-mix(in srgb, var(--blue) 24%, transparent);
 }
 
 @media (max-width: 760px) {
