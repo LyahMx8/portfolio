@@ -52,6 +52,10 @@
   bottom: 5%;
 }
 @media (max-width: 768px) {
+  .cover-logo {
+    height: 60%;
+  }
+
   .lyah {
     width: 60%;
     height: auto;

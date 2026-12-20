@@ -104,6 +104,11 @@
   position: relative;
   z-index: 2;
 }
+.creaciones__item:hover {
+  filter: brightness(1.2) drop-shadow(2px 4px 6px var(--black));
+  transition: filter 240ms ease;
+  transform: translateZ(10px);
+}
 .creaciones__item::after {
   content: "";
   position: absolute;
@@ -118,7 +123,7 @@
   z-index: 0;
   display: grid;
   width: 100%;
-  height: 125px;
+  height: 276px;
   z-index: -1;
   aspect-ratio: 4 / 3;
   place-items: center;
@@ -185,7 +190,7 @@
 .creaciones__local-video {
   display: block;
   width: 100%;
-  height: 100%;
+  height: 125px;
   object-fit: contain;
 }
 
@@ -216,6 +221,8 @@
   align-items: flex-end;
   padding: 1.25rem;
   background: var(--blue);
+  height: 84%;
+  justify-content: flex-end;
 }
 
 .creaciones__document-link {

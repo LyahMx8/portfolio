@@ -248,6 +248,17 @@
     padding: 1rem 0 3.5rem;
   }
 
+  .diary-return-index {bottom: 0;}
+  
+  .diary-index-link {
+    font-size: 1rem !important;
+  }
+
+  .book-content p {
+    font-size: 0.9rem;
+    line-height: 1.3rem;
+  }
+
   .my-diary {
     flex-shrink: 0;
     transition: margin-left 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -256,6 +267,8 @@
   .lago-4 {
     margin-top: 782px;
     height: 1082px;
+    background-size: 161% 152%;
+    background-position: bottom left;
   }
 
   .book-content h2 {
