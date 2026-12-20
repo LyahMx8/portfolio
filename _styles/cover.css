@@ -46,20 +46,11 @@
 }
 
 .lyah {
-  width: auto;
-  height: 50%;
+  width: 100%;
+  max-width: 330px;
+  height: auto;
   position: absolute;
   bottom: 5%;
-}
-@media (max-width: 768px) {
-  .cover-logo {
-    height: 60%;
-  }
-
-  .lyah {
-    width: 60%;
-    height: auto;
-  }
 }
 
 @keyframes bounce-logo {
@@ -155,4 +146,18 @@
   font-family: var(--serif);
   font-style: italic;
   color: rgb(244, 189, 37);
+}
+
+
+@media (max-width: 768px) {
+  .cover-logo {
+    height: 60%;
+    left: 10%;
+  }
+}
+@media (max-width: 640px) {
+  .portada-fondo {
+    background-size: 211% 110% !important;
+    background-position: 78% 50%;
+  }
 }
