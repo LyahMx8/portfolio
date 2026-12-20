@@ -66,18 +66,6 @@
   background:  color-mix(in srgb, var(--white) 20%, transparent);
 }
 
-.experience-filter-group::before {
-  position: absolute;
-  top: 0.3rem;
-  left: -0.32rem;
-  width: 0.6rem;
-  height: 0.6rem;
-  border: 2px solid var(--white);
-  border-radius: 50%;
-  background: var(--pin);
-  content: "";
-}
-
 .experience-filter-group:last-child {
   padding-bottom: 0;
 }
@@ -158,10 +146,6 @@
   border-bottom: 1px solid color-mix(in srgb, var(--pin) 55%, var(--white));
 }
 
-.experience-filter-reset::before {
-  background: var(--blue);
-}
-
 .experience-content {
   min-width: 0;
 }
@@ -235,7 +219,7 @@
   line-height: 1.4;
   max-height: 90px;
   display: block;
-  overflow: hidden;
+  overflow: auto;
   text-overflow: ellipsis;
 }
 
@@ -342,7 +326,9 @@
 
   .experience-sidebar {
     position: static;
-    max-height: 55vh;
+    width: 90%;
+    margin: 0 auto;
+    max-height: 35vh;
     display: flex;
     flex-direction: column;
     gap: 1rem;

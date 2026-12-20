@@ -100,7 +100,7 @@
 
 .creaciones__item {
   min-width: 0;
-  padding: 15px;
+  padding: 25px 10px;
   position: relative;
   z-index: 2;
 }
@@ -198,7 +198,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  padding: 0.65rem 0;
+  padding: 0.65rem;
 }
 
 .creaciones__title {

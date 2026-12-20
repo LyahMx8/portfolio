@@ -20,6 +20,11 @@
     left 1s ease;
 }
 @media (max-width: 768px) {
+
+  .site-menu--expanded .site-menu__brand {
+    left: 66px;
+  }
+  
   .site-menu {
     background: transparent;
     border-color: transparent;

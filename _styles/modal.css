@@ -16,6 +16,7 @@
 }
 
 .modal-content {
+  border-radius: 30px;
   max-height: 80vh;
   position: relative;
   display: grid;
@@ -369,9 +370,16 @@
   }
 }
 
+.book-content strong {
+    display: block;
+}
+
 @media (max-width: 620px) {
   .modal-content {
     background-image: url(../_media/modal-card-mobile.png);
+    width: 100%;
+    height: auto;
+    overflow-y: auto;
   }
 
   .modal-backdrop {
@@ -379,9 +387,6 @@
   }
 
   .modal-content {
-    width: 100%;
-    height: auto;
-    overflow-y: auto;
   }
 
   .modal-sidebar {
