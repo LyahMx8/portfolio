@@ -288,8 +288,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .my-diary {
-    scroll-behavior: auto;
+  .empresas__track {
+    animation: none;
+  }
+
+  .empresas__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
@@ -527,18 +532,42 @@
 
 .empresas__viewport {
   width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   padding: 0.5rem 0;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   -webkit-mask-image: linear-gradient(to right, transparent, var(--black) 7%, var(--black) 93%, transparent);
   mask-image: linear-gradient(to right, transparent, var(--black) 7%, var(--black) 93%, transparent);
   scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.empresas__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.empresas__viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .empresas__track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: empresas-scroll 150s linear infinite;
   animation-play-state: running;
+}
+
+/* Pausa la animación automática al tocar, enfocar o arrastrar */
+.empresas__viewport:hover .empresas__track,
+.empresas__viewport:focus-within .empresas__track,
+.empresas__viewport.is-dragging .empresas__track,
+.empresas__track.is-paused {
+  animation-play-state: paused;
 }
 
 .empresas__group {
@@ -566,6 +595,7 @@
   max-width: 100%;
   max-height: 3.75rem;
   object-fit: contain;
+  -webkit-user-drag: none;
   filter: drop-shadow(0 6px 20px color-mix(in srgb, var(--black) 16%, transparent));
 }
 
@@ -601,16 +631,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .empresas__viewport {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-    -ms-overflow-style: none;
-  }
-}
-
-
 .book-content video,
 .book-content img {
   width: 100%;
@@ -625,7 +645,4 @@
     width: 125%;
     margin-left: -13%;
   }
-}
-.empresas__viewport::-webkit-scrollbar {
-  display: none;
 }

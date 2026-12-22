@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
     layers.forEach(function (layer, i) {
       const offsetX = lastMouseX * multipliers[i];
       const offsetY = lastMouseY * multipliers[i];
-      layer.style.backgroundPosition = `${80 + offsetX}% ${50 + offsetY}%`;
+      layer.style.backgroundPosition = `${90 + offsetX}% ${50 + offsetY}%`;
 
       if (i >= 3) {
         let blur = Math.min(8, dist * 32);

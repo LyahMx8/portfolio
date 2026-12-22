@@ -100,7 +100,7 @@
 
 .creaciones__item {
   min-width: 0;
-  padding: 25px 10px;
+  padding: 14px 10px 12px;
   position: relative;
   z-index: 2;
 }
@@ -123,7 +123,7 @@
   z-index: 0;
   display: grid;
   width: 100%;
-  height: 276px;
+  height: 187px;
   z-index: -1;
   aspect-ratio: 4 / 3;
   place-items: center;
@@ -220,6 +220,7 @@
   min-height: 9rem;
   align-items: flex-end;
   padding: 1.25rem;
+  margin-bottom: -5px;
   background: var(--blue);
   height: 84%;
   justify-content: flex-end;
