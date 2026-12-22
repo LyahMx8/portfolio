@@ -30,11 +30,11 @@ const experiences = [
         dates: { start: "2025-01-01", end: "2025-12-01" },
         mediaFolder: "./_media/projects/Sales-Plan",
         mediaFiles: [
-          "./_media/projects/Sales-Plan/0o9999999999999999999999999999999.webp",
+          "./_media/projects/Sales-Plan/0o9999999999999999999999999999999.gif",
           "./_media/projects/Sales-Plan/Sales Plan App (1).mp4",
           "./_media/projects/Sales-Plan/Sales Plan App.mp4",
           "./_media/projects/Sales-Plan/featured.mp4",
-          "./_media/projects/Sales-Plan/hybrid.webp",
+          "./_media/projects/Sales-Plan/hybrid.gif",
         ],
         technologies: [
           "Typescript",
@@ -473,6 +473,13 @@ const experiences = [
         id: "proj_408",
         name: "adidas Superstar",
         client: "adidas",
+        
+        mediaFolder: "./_media/projects/Superstar",
+        mediaFiles: [
+          "./_media/projects/Superstar/Superstars.mp4",
+          "./_media/projects/Superstar/featured.mp4",
+          "./_media/projects/Superstar/adidas-mailing.jpg"
+        ],
         logo: "./_media/empresas/adidas.webp",
         description:
           "Experiencia web conmemorativa e interactiva desarrollada para celebrar el aniversario de la icónica silueta adidas Superstar.",
