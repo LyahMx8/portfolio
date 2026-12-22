@@ -24,7 +24,7 @@
   width: min(1080px, 94vw);
   overflow-y: auto;
   isolation: isolate;
-  background-image: url(../_media/modal-card.png);
+  background-image: url(../_media/modal-card.webp);
   background-size: 100% 100%;
   background-position: center;
 }
@@ -36,7 +36,7 @@
   width: 146px;
   height: 123px;
   z-index: 2;
-  background: url(../_media/modal-corner.png);
+  background: url(../_media/modal-corner.webp);
   background-size: 100% 100%;
   background-position: center;
 }
@@ -370,13 +370,9 @@
   }
 }
 
-.book-content strong {
-    display: block;
-}
-
 @media (max-width: 620px) {
   .modal-content {
-    background-image: url(../_media/modal-card-mobile.png);
+    background-image: url(../_media/modal-card-mobile.webp);
     width: 100%;
     height: auto;
     overflow-y: auto;

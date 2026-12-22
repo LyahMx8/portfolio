@@ -36,7 +36,7 @@ html {
   text-rendering: geometricPrecision;
   scroll-behavior: smooth;
   cursor:
-    url("../_media/katana-cursor/default.png") 30 1,
+    url("../_media/katana-cursor/default.webp") 30 1,
     pointer !important;
 }
 a[href],
@@ -50,9 +50,9 @@ input[type="radio"]:not(:disabled),
 select:not(:disabled),
 label[for],
 .site-menu,
-.site-menu__brand,
+.page-menu,
 .site-menu:hover,
-.site-menu__brand:hover,
+.page-menu:hover,
 summary,
 area[href],
 [role="button"]:not([aria-disabled="true"]),
@@ -64,37 +64,37 @@ area[href],
 
 @keyframes cursorAnimado {
   0% {
-    cursor: url("../_media/katana-cursor/1.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/1.webp") 30 2, auto;
   }
   10% {
-    cursor: url("../_media/katana-cursor/2.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/2.webp") 30 2, auto;
   }
   20% {
-    cursor: url("../_media/katana-cursor/3.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/3.webp") 30 2, auto;
   }
   30% {
-    cursor: url("../_media/katana-cursor/4.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/4.webp") 30 2, auto;
   }
   40% {
-    cursor: url("../_media/katana-cursor/5.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/5.webp") 30 2, auto;
   }
   50% {
-    cursor: url("../_media/katana-cursor/6.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/6.webp") 30 2, auto;
   }
   60% {
-    cursor: url("../_media/katana-cursor/5.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/5.webp") 30 2, auto;
   }
   70% {
-    cursor: url("../_media/katana-cursor/4.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/4.webp") 30 2, auto;
   }
   80% {
-    cursor: url("../_media/katana-cursor/3.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/3.webp") 30 2, auto;
   }
   90% {
-    cursor: url("../_media/katana-cursor/2.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/2.webp") 30 2, auto;
   }
   100% {
-    cursor: url("../_media/katana-cursor/1.png") 30 2, auto;
+    cursor: url("../_media/katana-cursor/1.webp") 30 2, auto;
   }
 }
 

@@ -37,7 +37,7 @@ body.contact-popup-open {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url(../_media/tori.png) no-repeat right/100% 100%;
+  background: url(../_media/tori.webp) no-repeat right/100% 100%;
   width: 500px;
   height: 100vh;
   right: 0;
@@ -50,7 +50,7 @@ body.contact-popup-open {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: url(../_media/farol.png) no-repeat right / 100% 100%;
+  background: url(../_media/farol.webp) no-repeat right / 100% 100%;
   width: 139px;
   height: 164px;
   right: 73px;
@@ -72,7 +72,7 @@ body.contact-popup-open {
   transform: translateX(calc(100% + 110px));
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   border-radius: 32px;
-  background: url(../_media/back.jpeg) repeat center / contain;
+  background: url(../_media/back.webp) repeat center / contain;
   overscroll-behavior: contain;
   scrollbar-color: transparent transparent;
 }
@@ -210,6 +210,12 @@ body.contact-popup-open {
   outline-offset: 2px;
 }
 
+.contact-field input:user-invalid,
+.contact-field select:user-invalid,
+.contact-field textarea:user-invalid {
+  border-color: var(--red);
+}
+
 .contact-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -229,6 +235,14 @@ body.contact-popup-open {
 
 .contact-field--wide {
   grid-column: 1 / -1;
+}
+
+.contact-field--shorter select {padding: 12px 5px;}
+.phone-sect {
+  display: grid !important;
+  gap: 10px;
+  grid-template-columns: 180px 1fr;
+  width: 100%;
 }
 
 .contact-field small {
@@ -311,7 +325,7 @@ body.contact-popup-open {
   bottom: 0;
   width: 76px;
   height: 67px;
-  background-image: url(../_media/flowers.png);
+  background-image: url(../_media/flowers.webp);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!menu || !cover) return;
 
   const links = Array.from(menu.querySelectorAll('a.site-menu__link[href^="#"]'));
-  const menuToggle = menu.querySelector(".site-menu__brand");
+  const menuToggle = menu.querySelector(".page-menu");
   const homeLink = links.find(function (link) {
     return link.hash === "#inicio";
   });

@@ -2,7 +2,7 @@ const experiences = [
   {
     id: "exp_7",
     company: "EPAM Neoris",
-    logo: "./_media/empresas/neoris-epam-white.png",
+    logo: "./_media/empresas/neoris-epam-white.webp",
     position: "Sr. Frontend Developer (Multi-Client Portfolio)",
     period: { start: "2024-07-01", end: "2026-02-01" },
     location: "Bogotá, Distrito Capital, Colombia · Híbrido",
@@ -22,7 +22,7 @@ const experiences = [
         id: "proj_101",
         name: "NorthStar Bluescope",
         client: null,
-        logo: "./_media/empresas/northstar.png",
+        logo: "./_media/empresas/northstar.webp",
         featured: true,
         showcase: true,
         description:
@@ -49,7 +49,7 @@ const experiences = [
         id: "proj_102",
         name: "Cemex",
         client: null,
-        logo: "./_media/empresas/cemex.png",
+        logo: "./_media/empresas/cemex.webp",
         dates: { start: "2025-01-01", end: "2025-12-01" },
         description:
           "Desarrollo de componentes frontend escalables para Cemex Go App y Cemex OLS, permitiendo a clientes B2B en más de 50 países gestionar, rastrear y modificar órdenes de materiales de construcción en tiempo real.",
@@ -70,7 +70,7 @@ const experiences = [
         id: "proj_103",
         name: "Banco Pichincha",
         client: null,
-        logo: "./_media/empresas/banco_pichincha_nuevo.png",
+        logo: "./_media/empresas/banco_pichincha_nuevo.webp",
         featured: true,
         dates: { start: "2025-01-01", end: "2025-12-01" },
         description:
@@ -93,7 +93,7 @@ const experiences = [
   {
     id: "exp_6",
     company: "Publicis Global Delivery (PGD)",
-    logo: "./_media/empresas/pgd.png",
+    logo: "./_media/empresas/pgd.webp",
     position: "Senior Frontend Engineer",
     period: { start: "2022-05-01", end: "2024-04-01" },
     location: "Bogotá, Distrito Capital, Colombia",
@@ -105,7 +105,7 @@ const experiences = [
         id: "proj_201",
         name: "Veklury",
         client: "Gilead",
-        logo: "./_media/empresas/gilead.png",
+        logo: "./_media/empresas/gilead.webp",
         featured: true,
         url: "https://veklury.com",
         description:
@@ -118,11 +118,11 @@ const experiences = [
         client: "Gilead",
         mediaFiles: [
           "./_media/projects/healthysexual.mp4",
-          "./_media/projects/healthy sexuals.gif",
-          "./_media/projects/healthy sexuals 2.gif"
+          "./_media/projects/healthy sexuals.webp",
+          "./_media/projects/healthy sexuals 2.webp"
         ],
-        clientLogo: "./_media/empresas/gilead.png",
-        logo: "./_media/empresas/healthy-sexuals.png",
+        clientLogo: "./_media/empresas/gilead.webp",
+        logo: "./_media/empresas/healthy-sexuals.webp",
         url: "https://healthysexuals.com",
         description:
           "Construcción integral desde cero de plataforma educativa y de concientización sobre salud sexual y prevención para Gilead Sciences, implementando componentes interactivos con .NET, Razor y Blazor, con animaciones y microinteracciones avanzadas hechas de forma manual con css.",
@@ -132,8 +132,8 @@ const experiences = [
         id: "proj_203",
         name: "Rinvoq",
         client: "abbvie",
-        clientLogo: "./_media/empresas/abbvie-logo-header.svg",
-        logo: "./_media/empresas/rinvoq.png",
+        clientLogo: "./_media/empresas/abbvie-logo-header.webp",
+        logo: "./_media/empresas/rinvoq.webp",
         url: "https://rinvoqpr.com",
         description:
           "Implementación de nuevas funcionalidades y resolución de incidencias QA para el portal del medicamento inmunológico de AbbVie, gestionado sobre Adobe Experience Manager (AEM).",
@@ -143,8 +143,8 @@ const experiences = [
         id: "proj_204",
         name: "Biktarvy",
         client: "Gilead",
-        clientLogo: "./_media/empresas/gilead.png",
-        logo: "./_media/empresas/biktarvy-logo.svg",
+        clientLogo: "./_media/empresas/gilead.webp",
+        logo: "./_media/empresas/biktarvy-logo.webp",
         url: "https://biktarvy.com",
         description:
           "Desarrollo y mantenimiento de componentes UI reutilizables y accesibles en AEM para el portal informativo de pacientes y profesionales de la salud del tratamiento antirretroviral de Gilead.",
@@ -154,8 +154,8 @@ const experiences = [
         id: "proj_205",
         name: "Help Stop The Virus",
         client: "Gilead",
-        clientLogo: "./_media/empresas/gilead.png",
-        logo: "./_media/empresas/stop_the_virus_logo.svg",
+        clientLogo: "./_media/empresas/gilead.webp",
+        logo: "./_media/empresas/stop_the_virus_logo.webp",
         url: "https://www.helpstopthevirus.com",
         description:
           "Plataforma informativa de Gilead enfocada en la educación y prevención del VIH, desarrollada con componentes modulares de alta fidelidad visual en Adobe Experience Manager.",
@@ -165,7 +165,7 @@ const experiences = [
         id: "proj_206",
         name: "Skyrizi",
         client: "abbvie",
-        clientLogo: "./_media/empresas/abbvie-logo-header.svg",
+        clientLogo: "./_media/empresas/abbvie-logo-header.webp",
         url: "https://skyrizi.com",
         description:
           "Desarrollo frontend y soporte de componentes digitales en AEM para el tratamiento dermatológico e inmunológico de AbbVie, garantizando consistencia de marca y diseño responsivo.",
@@ -175,7 +175,7 @@ const experiences = [
         id: "proj_207",
         name: "Venclexta",
         client: "abbvie",
-        clientLogo: "./_media/empresas/abbvie-logo-header.svg",
+        clientLogo: "./_media/empresas/abbvie-logo-header.webp",
         url: "https://venclexta.com",
         description:
           "Maquetación y desarrollo de experiencias web para el portal oncológico de AbbVie y Genentech, asegurando cumplimiento normativo y óptima experiencia de usuario.",
@@ -185,8 +185,8 @@ const experiences = [
         id: "proj_208",
         name: "Crohn's and Colitis",
         client: "abbvie",
-        clientLogo: "./_media/empresas/abbvie-logo-header.svg",
-        logo: "./_media/empresas/crohns-and-colitis.png",
+        clientLogo: "./_media/empresas/abbvie-logo-header.webp",
+        logo: "./_media/empresas/crohns-and-colitis.webp",
         url: "https://crohnsandcolitis.com",
         description:
           "Portal de recursos y soporte para pacientes con enfermedades inflamatorias intestinales, construido con componentes dinámicos y accesibles sobre AEM.",
@@ -196,8 +196,8 @@ const experiences = [
         id: "proj_209",
         name: "Eczema HQ",
         client: "abbvie",
-        clientLogo: "./_media/empresas/abbvie-logo-header.svg",
-        logo: "./_media/empresas/eczema-hq.svg",
+        clientLogo: "./_media/empresas/abbvie-logo-header.webp",
+        logo: "./_media/empresas/eczema-hq.webp",
         url: "https://eczemahq.com",
         description:
           "Sitio educativo interactivo sobre dermatitis atópica respaldado por AbbVie, enfocado en ofrecer información clara mediante interfaces limpias y responsivas.",
@@ -207,7 +207,7 @@ const experiences = [
         id: "proj_210",
         name: "Supernus",
         client: null,
-        logo: "./_media/empresas/supernus.png",
+        logo: "./_media/empresas/supernus.webp",
         url: "https://supernus.com",
         description:
           "Desarrollo frontend y actualización de activos digitales corporativos para la biofarmacéutica especializada en el sistema nervioso central Supernus Pharmaceuticals.",
@@ -217,7 +217,7 @@ const experiences = [
         id: "proj_211",
         name: "Apokyn",
         client: "Supernus",
-        logo: "./_media/empresas/supernus.png",
+        logo: "./_media/empresas/supernus.webp",
         url: "https://apokyn.com",
         description:
           "Mantenimiento y evolución de componentes web en AEM para el portal de tratamiento de episodios motores asociados a la enfermedad de Parkinson de Supernus.",
@@ -243,7 +243,7 @@ const experiences = [
           "./_media/projects/Glauser.mp4",
         ],
         client: null,
-        logo: "./_media/empresas/Glauser.png",
+        logo: "./_media/empresas/Glauser.webp",
         description:
           "Desarrollo frontend pixel-perfect para el e-commerce de alta relojería y joyería de lujo en Colombia, optimizando la experiencia de compra digital.",
         technologies: [
@@ -259,7 +259,7 @@ const experiences = [
         id: "proj_303",
         name: "Calzacosta",
         client: null,
-        logo: "./_media/empresas/calzacosta.svg",
+        logo: "./_media/empresas/calzacosta.webp",
         description:
           "Desarrollo de funcionalidades y ajustes de interfaz para la tienda virtual de la reconocida cadena colombiana de calzado y marroquinería.",
         technologies: [
@@ -307,7 +307,7 @@ const experiences = [
         id: "proj_306",
         name: "Mic / LittleMIC",
         client: null,
-        logo: "./_media/empresas/MIC.png",
+        logo: "./_media/empresas/MIC.webp",
         mediaFiles: ["./_media/projects/MIC-LITTLEMIC.mp4"],
         description:
           "Construcción de ecommerce multimarca con microcomponentes en React sobre VTEX IO para la tienda multicanal de moda infantil y juvenil líder en Colombia.",
@@ -325,7 +325,7 @@ const experiences = [
         id: "proj_308",
         name: "Movies",
         client: null,
-        logo: "./_media/empresas/Movies-white.png",
+        logo: "./_media/empresas/Movies-white.webp",
         mediaFiles: ["./_media/projects/Movies.mp4"],
         description:
           "Desarrollo e-commerce en VTEX IO con microcomponentes React para la marca de ropa urbana inspirada en licencias oficiales de cine, series y cultura pop.",
@@ -343,7 +343,7 @@ const experiences = [
         id: "proj_309",
         name: "Farmacias Pasteur",
         client: null,
-        logo: "./_media/empresas/farmacias-pasteur.png",
+        logo: "./_media/empresas/farmacias-pasteur.webp",
         showcase: true,
         mediaFolder: "./_media/projects/Pasteur",
         mediaFiles: [
@@ -353,14 +353,14 @@ const experiences = [
           "./_media/projects/Pasteur/mobile.mp4",
         ],
         description:
-          "Implementación de arquitectura moderna en VTEX IO y React para una de las cadenas de droguerías y productos de salud más importantes de Colombia.",
+          "Implementación de E-Commerce con arquitectura moderna low-code (json base pages) realizada con VTEX IO desde cero utilizando estilos propios y un conjunto de componentes custom realizados por nuestro equipo en React para una de las cadenas de droguerías y productos de salud más importantes de Colombia. Este proyecto se entregó en tiempo récord de 4 meses, cumpliendo con todos los requerimientos del cliente y superando las expectativas del cliente.",
         technologies: ["Vtex IO", "React Microcomponents"],
       },
       {
         id: "proj_310",
         name: "Pilatos",
         client: null,
-        clientLogo: "./_media/empresas/pilatos.png",
+        clientLogo: "./_media/empresas/pilatos.webp",
         description:
           "Desarrollo de interfaz y componentes a medida en VTEX IO para el retail multimarca de moda urbana y denim.",
         technologies: [
@@ -379,7 +379,7 @@ const experiences = [
         client: "Haceb",
         showcase: true,
         showcaseMedia: "./_media/projects/Haceb-SAP-CDC-integration.mp4",
-        logo: "./_media/empresas/Haceb.png",
+        logo: "./_media/empresas/Haceb.webp",
         description:
           "Integración de SAP Customer Data Cloud (Gigya) para la gestión centralizada de identidad, registro, inicio de sesión y consentimiento de datos de clientes en Haceb.",
         technologies: ["CDC", "Javascript", "GTM", "PHP", "MasterData"],
@@ -389,7 +389,7 @@ const experiences = [
   {
     id: "exp_4",
     company: "Wunderman Thompson Colombia",
-    logo: "./_media/empresas/wunderman.png",
+    logo: "./_media/empresas/wunderman.webp",
     position: "Front-end Developer",
     period: { start: "2019-09-01", end: "2020-09-01" },
     location: "Bogotá D.C., Colombia",
@@ -454,7 +454,7 @@ const experiences = [
         id: "proj_406",
         name: "Colombina",
         client: null,
-        logo: "./_media/empresas/colombina.png",
+        logo: "./_media/empresas/colombina.webp",
         description:
           "Desarrollo frontend y soporte backend en Laravel para experiencias digitales corporativas y promocionales de la multinacional colombiana de alimentos.",
         technologies: ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"],
@@ -473,6 +473,13 @@ const experiences = [
         id: "proj_408",
         name: "adidas Superstar",
         client: "adidas",
+        
+        mediaFolder: "./_media/projects/Superstar",
+        mediaFiles: [
+          "./_media/projects/Superstar/Superstars.mp4",
+          "./_media/projects/Superstar/featured.mp4",
+          "./_media/projects/Superstar/adidas-mailing.jpg"
+        ],
         logo: "./_media/empresas/adidas.webp",
         description:
           "Experiencia web conmemorativa e interactiva desarrollada para celebrar el aniversario de la icónica silueta adidas Superstar.",
@@ -482,7 +489,7 @@ const experiences = [
         id: "proj_409",
         name: "Honda Motos",
         client: null,
-        logo: "./_media/empresas/honda-motos.png",
+        logo: "./_media/empresas/honda-motos.webp",
         description:
           "Optimización integral del portal web de Honda Motos en Colombia, logrando una reducción del 88% en el peso de recursos y tiempos de carga de estilos.",
         technologies: ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"],
@@ -491,7 +498,7 @@ const experiences = [
         id: "proj_410",
         name: "adidas Reebok Esis",
         client: "Reebok",
-        logo: "./_media/empresas/reebok.png",
+        logo: "./_media/empresas/reebok.webp",
         description:
           "Sistema web interno de gestión y soporte operativo para las líneas comerciales de adidas y Reebok.",
         technologies: ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"],
@@ -528,7 +535,7 @@ const experiences = [
         id: "proj_414",
         name: "Universidad Sergio Arboleda",
         client: null,
-        logo: "./_media/empresas/sergio-arboleda.png",
+        logo: "./_media/empresas/sergio-arboleda.webp",
         url: "sergioarboleda.edu.co",
         description:
           "Portal web institucional para la Universidad Sergio Arboleda.",
@@ -539,7 +546,7 @@ const experiences = [
   {
     id: "exp_3",
     company: "Zalemto Studios",
-    logo: "./_media/empresas/logo-zalemto.png",
+    logo: "./_media/empresas/logo-zalemto.webp",
     position: "Founder, Developer",
     period: { start: "2019-01-01", end: "2023-01-01" },
     location: "Bogotá D.C., Colombia · Híbrido",
@@ -551,7 +558,7 @@ const experiences = [
         id: "proj_501",
         name: "Ecoquim",
         client: null,
-        logo: "./_media/empresas/ecoquim-LOGOTIPO.png",
+        logo: "./_media/empresas/ecoquim-LOGOTIPO.webp",
         description:
           "Diseño y desarrollo del portal corporativo y catálogo digital para empresa especializada en productos químicos industriales y ecológicos.",
         technologies: ["Wordpress", "PHP", "Javascript"],
@@ -570,7 +577,7 @@ const experiences = [
         id: "proj_503",
         name: "Ayuda en Acción Colombia",
         client: null,
-        logo: "./_media/empresas/AEA-Imagotipo.png",
+        logo: "./_media/empresas/AEA-Imagotipo.webp",
         description:
           "Auditoría técnica, SEO y optimización de rendimiento web para el portal de la ONG internacional enfocada en la lucha contra la pobreza y la desigualdad.",
         technologies: ["Wordpress", "PHP", "Javascript"],
@@ -579,7 +586,7 @@ const experiences = [
         id: "proj_504",
         name: "Fuego Entretenimiento",
         client: null,
-        logo: "./_media/empresas/fuego.png",
+        logo: "./_media/empresas/fuego.webp",
         description:
           "Diseño y desarrollo desde cero de plataforma e-commerce y boletería digital para la gestión y venta de eventos y espectáculos.",
         technologies: ["Wordpress", "PHP", "Javascript"],
@@ -588,7 +595,7 @@ const experiences = [
         id: "proj_506",
         name: "Kumbre",
         client: null,
-        clientLogo: "./_media/empresas/logo-kumbre.png",
+        clientLogo: "./_media/empresas/logo-kumbre.webp",
         description:
           "Creación de e-commerce, optimizado para velocidad de carga y posicionamiento en buscadores.",
         technologies: ["Wordpress", "PHP", "Javascript"],
@@ -618,7 +625,7 @@ const experiences = [
         id: "proj_601",
         name: "Cavelier Abogados",
         client: null,
-        logo: "./_media/empresas/Cavelier.png",
+        logo: "./_media/empresas/Cavelier.webp",
         description:
           "Desarrollo web corporativo para Cavelier Abogados, una de las firmas de propiedad intelectual y derecho empresarial más prestigiosas de Colombia.",
         technologies: ["Wordpress", "PHP", "Angular", "NodeJS"],
@@ -627,7 +634,7 @@ const experiences = [
         id: "proj_602",
         name: "Avvio",
         client: null,
-        logo: "./_media/empresas/avvio.png",
+        logo: "./_media/empresas/avvio.webp",
         mediaFiles: ["./_media/projects/avvio modo futbol.mp4"],
         description:
           "Desarrollo fullstack de interfaz web y módulos interactivos para plataforma tecnológica de servicios digitales.",
@@ -637,7 +644,7 @@ const experiences = [
         id: "proj_603",
         name: "Titularizadora Colombiana",
         client: null,
-        logo: "./_media/empresas/titularizadora.png",
+        logo: "./_media/empresas/titularizadora.webp",
         url: "titularizadora.com",
         description:
           "Implementación de landing page y consulta de información financiera para Titularizadora Colombiana, entidad clave del mercado hipotecario.",
@@ -647,7 +654,7 @@ const experiences = [
         id: "proj_604",
         name: "Indyon Streaming Crowdfunding",
         client: null,
-        logo: "./_media/empresas/Indyon.png",
+        logo: "./_media/empresas/Indyon.webp",
         url : "https://indyon.tv",
         description:
           "Arquitectura fullstack (MEAN stack) de plataforma de streaming y crowdfunding para cine independiente, integrando Vimeo API, control de acceso por roles y pagos.",
@@ -682,7 +689,7 @@ const experiences = [
         id: "proj_607",
         name: "Tejidos Kemb'al",
         client: null,
-        clientLogo: "./_media/empresas/kembal.jpg",
+        clientLogo: "./_media/empresas/kembal.webp",
         description:
           "E-commerce y vitrina cultural diseñada para promover y comercializar textiles artesanales tradicionales con proyección internacional.",
         technologies: ["Wordpress", "PHP", "Angular", "NodeJS"],
@@ -692,7 +699,7 @@ const experiences = [
   {
     id: "exp_1",
     company: "SERO Taller Audiovisual",
-    logo: "./_media/empresas/serotav.png",
+    logo: "./_media/empresas/serotav.webp",
     position: "Web developer and photographer",
     period: { start: "2017-06-01", end: "2017-12-01" },
     location: "Bogotá D.C., Colombia",
@@ -704,7 +711,7 @@ const experiences = [
         id: "proj_701",
         name: "Canon People Pro",
         client: "Canon Colombia",
-        clientLogo: "./_media/empresas/canon.png",
+        clientLogo: "./_media/empresas/canon.webp",
         url: "https://canon.com.co",
         description:
           "Desarrollo web y soporte fotográfico en activaciones presenciales de Canon Colombia, impartiendo clases rápidas de fotografía a peatones para concurso de marca.",
@@ -732,7 +739,7 @@ const experiences = [
         id: "proj_705",
         name: "MercadoLibre Tu Carro",
         client: null,
-        logo: "./_media/empresas/mercadolibre-tucarro.png",
+        logo: "./_media/empresas/mercadolibre-tucarro.webp",
         description:
           "Producción fotográfica comercial y soporte digital para publicación de vehículos en la plataforma líder de clasificados automotrices.",
         technologies: ["Javascript", "HTML", "PHP", "MySQL"],
@@ -741,7 +748,7 @@ const experiences = [
         id: "proj_707",
         name: "Colegio Pío X",
         client: null,
-        clientLogo: "./_media/empresas/sanpiox.png",
+        clientLogo: "./_media/empresas/sanpiox.webp",
         description:
           "Diseño y desarrollo del portal web institucional para facilitar la comunicación académica y administrativa con estudiantes y padres de familia. Realización de fotografía y video de eventos y actividades escolares.",
         technologies: ["Javascript", "HTML", "PHP", "MySQL"],
@@ -751,7 +758,7 @@ const experiences = [
   {
     id: "exp_0",
     company: "Laboratorios Merey Ltda",
-    logo: "./_media/empresas/LogoMerey.png",
+    logo: "./_media/empresas/LogoMerey.webp",
     position: "Web Developer, coordinador de diseño, fotógrafo",
     period: { start: "2016-06-01", end: "2016-12-01" },
     location: "Bogotá, Distrito Capital, Colombia · Presencial",
@@ -763,7 +770,7 @@ const experiences = [
         id: "proj_801",
         name: "Plataforma Merey",
         client: "Merey",
-        logo: "./_media/empresas/LogoMerey.png",
+        logo: "./_media/empresas/LogoMerey.webp",
         description:
           "Desarrollo web fullstack y tienda en línea para laboratorio cosmético y farmacéutico, complementado con fotografía de producto, carnetización, instalaciones y estrategia de marketing digital.",
         technologies: [

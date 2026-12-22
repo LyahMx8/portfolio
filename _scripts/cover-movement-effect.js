@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
     layers.forEach(function (layer, i) {
       const offsetX = lastMouseX * multipliers[i];
       const offsetY = lastMouseY * multipliers[i];
-      layer.style.backgroundPosition = `${80 + offsetX}% ${50 + offsetY}%`;
+      layer.style.backgroundPosition = `${90 + offsetX}% ${50 + offsetY}%`;
 
       if (i >= 3) {
         let blur = Math.min(8, dist * 32);
@@ -94,10 +94,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let lastX = null, lastY = null, lastTime = null;
   let logomedia = [
-    "./_media/Ria-Mota-1.png",
-    "./_media/Ria-Mota-2.png",
-    "./_media/Ria-Mota-3.png",
-    "./_media/Ria-Mota-4.png",
+    "./_media/Ria-Mota-1.webp",
+    "./_media/Ria-Mota-2.webp",
+    "./_media/Ria-Mota-3.webp",
+    "./_media/Ria-Mota-4.webp",
   ];
   let animating = false;
   let fastMoveCount = 0;
