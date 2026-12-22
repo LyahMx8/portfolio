@@ -44,6 +44,14 @@ const experiences = [
           "Javascript",
           "JSON",
         ],
+        atsEnrichment: {
+          domain: "Manufacturing / Steel Supply Chain / B2B Planning",
+          roleSignal: "Greenfield Frontend Architecture & Real-Time API Integration",
+          publicContext: "BlueScope opera plantas y cadenas de suministro de acero a escala global con foco en estandarización y eficiencia operativa.",
+          confirmedStackSignals: ["Angular", "TypeScript", "REST APIs", ".NET integration", "Design Systems / Micro-interactions"],
+          atsKeywords: ["Angular", "TypeScript", "Greenfield Architecture", "Enterprise UI", "REST API", "Performance Optimization", "Agile"],
+          interviewAngle: "Defiende decisiones de arquitectura desde cero, tipado estricto y desacoplamiento frente a APIs .NET."
+        }
       },
       {
         id: "proj_102",
@@ -65,6 +73,14 @@ const experiences = [
           "Javascript",
           "JSON",
         ],
+        atsEnrichment: {
+          domain: "Construction Materials / Global B2B SaaS",
+          roleSignal: "Multi-Region Enterprise Frontend & Order Tracking",
+          publicContext: "Plataformas B2B de alto volumen transaccional y logística multinacional (50+ países).",
+          confirmedStackSignals: ["Angular", "Ionic / Cross-platform context", "TypeScript", "B2B Workflows"],
+          atsKeywords: ["Enterprise Angular", "B2B Platform", "Scalable UI", "Cross-Platform", "TypeScript", "CI/CD Collaboration"],
+          interviewAngle: "Enfatiza resiliencia de UI, estados de órdenes en tiempo real y consistencia multi-país."
+        }
       },
       {
         id: "proj_103",
@@ -87,6 +103,14 @@ const experiences = [
           "Javascript",
           "JSON",
         ],
+        atsEnrichment: {
+          domain: "Fintech / Banking CRM",
+          roleSignal: "Frontend Leadership, GraphQL & High Test Coverage",
+          publicContext: "Banco Pichincha es uno de los referentes financieros de mayor escala en Ecuador.",
+          confirmedStackSignals: ["Angular", "GraphQL", "Jest (>90% coverage)", "Dynamic PDF Reporting"],
+          atsKeywords: ["Fintech", "Banking CRM", "Angular", "GraphQL", "Jest", "Unit Testing", "Financial Reporting", "TypeScript"],
+          interviewAngle: "Destaca calidad de código, cobertura >90% en Jest y manejo seguro de datos de clientes."
+        }
       },
     ],
   },
@@ -108,9 +132,18 @@ const experiences = [
         logo: "./_media/empresas/gilead.webp",
         featured: true,
         url: "https://veklury.com",
+        mediaFiles: ["./_media/projects/Veklury.mp4"],
         description:
           "Desarrollo desde cero del portal oficial del tratamiento antiviral Remdesivir de Gilead Sciences, cumpliendo con estrictos estándares regulatorios, de rendimiento y accesibilidad web (WCAG) del sector farmacéutico.",
         technologies: ["PHP", "CSS", "HTML", "Javascript", "Mysql"],
+        atsEnrichment: {
+          domain: "Pharma / Regulated Healthcare",
+          roleSignal: "Greenfield Compliance, Accessibility (WCAG) & Performance",
+          publicContext: "Portales farmacéuticos globales exigen estricta trazabilidad de contenido, accesibilidad y tiempos de carga.",
+          confirmedStackSignals: ["WCAG Accessibility", "Semantic HTML/CSS", "PHP/MySQL"],
+          atsKeywords: ["WCAG", "Accessibility", "A11y", "Healthcare Web", "Core Web Vitals", "Compliance", "Responsive UI"],
+          interviewAngle: "Úsalo para demostrar rigor normativo y accesibilidad en industrias reguladas."
+        }
       },
       {
         id: "proj_202",
@@ -143,6 +176,7 @@ const experiences = [
         id: "proj_204",
         name: "Biktarvy",
         client: "Gilead",
+        mediaFiles: ["./_media/projects/Biktarvy.mp4"],
         clientLogo: "./_media/empresas/gilead.webp",
         logo: "./_media/empresas/biktarvy-logo.webp",
         url: "https://biktarvy.com",
@@ -355,6 +389,14 @@ const experiences = [
         description:
           "Implementación de E-Commerce con arquitectura moderna low-code (json base pages) realizada con VTEX IO desde cero utilizando estilos propios y un conjunto de componentes custom realizados por nuestro equipo en React para una de las cadenas de droguerías y productos de salud más importantes de Colombia. Este proyecto se entregó en tiempo récord de 4 meses, cumpliendo con todos los requerimientos del cliente y superando las expectativas del cliente.",
         technologies: ["Vtex IO", "React Microcomponents"],
+        atsEnrichment: {
+          domain: "Retail / Pharmacy E-Commerce",
+          roleSignal: "Composable Storefront & Fast Delivery (4 Months)",
+          publicContext: "VTEX IO combina arquitectura composable/low-code, React, TypeScript y GraphQL sobre infraestructura escalable.",
+          confirmedStackSignals: ["VTEX IO", "React", "JSON Storefront", "Custom Components"],
+          atsKeywords: ["VTEX IO", "React", "E-Commerce Architecture", "Composable Commerce", "Design Systems", "Delivery"],
+          interviewAngle: "Prueba de versatilidad en React + entrega bajo cronograma exigente en retail de salud."
+        }
       },
       {
         id: "proj_310",
@@ -383,6 +425,14 @@ const experiences = [
         description:
           "Integración de SAP Customer Data Cloud (Gigya) para la gestión centralizada de identidad, registro, inicio de sesión y consentimiento de datos de clientes en Haceb.",
         technologies: ["CDC", "Javascript", "GTM", "PHP", "MasterData"],
+        atsEnrichment: {
+          domain: "Identity & Access Management (CIAM) / Retail",
+          roleSignal: "Customer Identity, Consent & Data Sync",
+          publicContext: "SAP Customer Data Cloud (Gigya) centraliza registro, login, perfiles y consentimiento con sincronización en tiempo real.",
+          confirmedStackSignals: ["SAP CDC / Gigya", "Consent Management", "GTM", "MasterData"],
+          atsKeywords: ["CIAM", "Identity Management", "GDPR/Consent", "SAP CDC", "GTM", "Data Integration", "Security"],
+          interviewAngle: "Diferenciador fuerte para vacantes enterprise que valoran identidad, privacidad y analítica."
+        }
       },
     ],
   },
@@ -418,10 +468,19 @@ const experiences = [
           "./_media/projects/Playbook/Adidas Playbook.png",
           "./_media/projects/Playbook/Playbook-mobile.mp4",
           "./_media/projects/Playbook/featured.mp4",
+          "https://www.youtube-nocookie.com/embed/LfYq5Sw8eQg",
         ],
         description:
           "Plataforma intranet multilenguaje desarrollada desde cero con Angular, Laravel y JWT para la capacitación, gestión de sesiones y consulta de lineamientos de franquiciados y retailers de adidas en Latinoamérica.",
         technologies: ["Angular CLI", "RxJS", "Webpack", "PHP", "Laravel"],
+        atsEnrichment: {
+          domain: "Sports Retail / Internal Enablement Platform",
+          roleSignal: "End-to-End Multilingual Portal & Auth (JWT)",
+          publicContext: "Portales internos multilenguaje para franquicias y retailers requieren control de acceso, i18n y mantenimiento continuo.",
+          confirmedStackSignals: ["Angular", "RxJS", "Laravel", "JWT", "i18n"],
+          atsKeywords: ["Angular", "RxJS", "Laravel", "JWT Auth", "i18n", "Enterprise Portal", "Full-Stack"],
+          interviewAngle: "Conecta tu etapa de agencia con ingeniería de producto y autenticación."
+        }
       },
       {
         id: "proj_403",
@@ -654,18 +713,18 @@ const experiences = [
         id: "proj_604",
         name: "Indyon Streaming Crowdfunding",
         client: null,
-        logo: "./_media/empresas/Indyon.webp",
-        url : "https://indyon.tv",
-        description:
-          "Arquitectura fullstack (MEAN stack) de plataforma de streaming y crowdfunding para cine independiente, integrando Vimeo API, control de acceso por roles y pagos.",
-        technologies: [
-          "Angular 6",
-          "Typescript",
-          "NodeJS",
-          "Express",
-          "MongoDB",
-          "REST",
-        ],
+        logo: "./_media/empresas/indyon.webp",
+        featured: true,
+        url: "http://indyon.tv",
+        technologies: ["Angular 6", "Typescript", "NodeJS", "Express", "MongoDB", "REST"],
+        atsEnrichment: {
+          domain: "Media / Crowdfunding SaaS",
+          roleSignal: "Full-Stack MEAN Ownership, RBAC & Payments",
+          publicContext: "Arquitectura integral con Angular, Node.js/Express y MongoDB más integraciones de video y pagos.",
+          confirmedStackSignals: ["Angular", "Node.js", "Express", "MongoDB", "RBAC", "REST APIs"],
+          atsKeywords: ["Full-Stack", "MEAN", "Node.js", "Express", "MongoDB", "RBAC", "Payment Integration", "REST"],
+          interviewAngle: "Demuestra autonomía full-stack de punta a punta antes de tu etapa enterprise."
+        }
       },
       {
         id: "proj_605",
