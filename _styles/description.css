@@ -106,6 +106,7 @@
   overflow-y: auto;
 }
 
+
 .index-page { background-image: url("../_media/Libro/Pagina3.png"); }
 .index-back-page { background-image: url("../_media/Libro/Pagina1.png"); }
 .education-back-page, 
@@ -115,6 +116,10 @@
 .book-page.p3 .book-content {
   padding: 37px 30px 0;
 }
+
+.book-content ul {list-style:none;margin-bottom: 25px;}
+
+
 .book-content p {
   font-size: 1.1rem;
   line-height: 1.5rem;
@@ -141,8 +146,10 @@
 .book-content ul li {
   list-style: disc;
   line-height: 1.5em;
-  padding-bottom: 14px;
+  padding-bottom: 5px;
+  margin-bottom: 9px;
   font-family: Georgia;
+  border-bottom: 1px dashed rgba(0,0,0,.6);
 }
 
 .diary-index-link {
@@ -152,7 +159,6 @@
   color: inherit;
   font: inherit;
   text-align: left;
-  text-decoration: underline;
   text-underline-offset: 0.35em;
   cursor: pointer;
 }
@@ -635,14 +641,13 @@
 .book-content img {
   width: 100%;
   max-width: 350px;
-  max-height: 254px;
   margin-top: 15px;
   object-fit: contain;
 }
 @media (max-width: 600px) {
   .book-content video,
   .book-content img {
-    width: 125%;
-    margin-left: -13%;
+    width: 103%;
+    margin-left: -3%;
   }
 }

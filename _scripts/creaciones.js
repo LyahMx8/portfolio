@@ -3,7 +3,7 @@
     { category: "Fotografía", src: "Canon People Pro.jpg" },
     { category: "Fotografía", src: "Chorro de quevedo.jpg" },
     { category: "Fotografía", src: "Canon People Pro Villa de Leyva.jpg" },
-    { category: "Fotografía", src: "barrio.jpeg " },
+    { category: "Fotografía", src: "barrio.jpeg" },
     { category: "Fotografía", src: "couple.jpg" },
     { category: "Fotografía", src: "Frente a Frente fotograma.jpg" },
     { category: "Fotografía", src: "iglesia.jpeg" },
