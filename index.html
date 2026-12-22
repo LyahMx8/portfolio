@@ -7,28 +7,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" type="image/webp" href="./_media/favicon.ico" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&amp;family=Noto+Sans:ital,wght@0,100;0,300;0,500;0,700;0,900;1,100;1,300;1,500;1,700;1,900&amp;display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&amp;display=swap"
-    />
     <link rel="stylesheet" href="./_styles/_colors.css" />
     <link rel="stylesheet" href="./_styles/_fonts.css" />
     <link rel="stylesheet" href="./_styles/global-styles.css" />
     <link rel="stylesheet" href="./_styles/cover.css" />
-    <link rel="stylesheet" href="./_styles/description.css" />
-    <link rel="stylesheet" href="./_styles/experiences.css" />
-    <link rel="stylesheet" href="./_styles/menu.css" />
-    <link rel="stylesheet" href="./_styles/contact.css" />
-    <link rel="stylesheet" href="./_styles/modal.css" />
-    <link rel="stylesheet" href="./_styles/creaciones.css" />
+    <link rel="stylesheet" href="./_styles/description.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="./_styles/experiences.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="./_styles/menu.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="./_styles/contact.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="./_styles/modal.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="./_styles/creaciones.css" media="print" onload="this.media='all'" />
 
     <meta
       property="og:title"
-      content="Lyah Motta - Fullstack Web Developer - Software  Engineer"
+      content="Lyah Motta - Fullstack Web Developer - Software Engineer - Creative human"
     />
     <meta
       property="og:description"
@@ -55,10 +47,19 @@
       name="twitter:image"
       content="https://lyahmx8.github.io/portfolio/_media/cover.webp"
     />
+
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght,WONK@0,9..144,50,300,1;0,9..144,50,400,1;0,9..144,50,600,1;0,9..144,50,900,1;1,9..144,50,300,1;1,9..144,50,400,1;1,9..144,50,600,1;1,9..144,50,900,1&family=Noto+Color+Emoji&family=Noto+Sans:ital,wght@0,300;0,400;0,600;0,900;1,300;1,400;1,600;1,900&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'">
   </head>
 
   <body>
     <span id="inicio" class="site-menu__page-start" aria-hidden="true"></span>
+<div class="lang-switcher" role="group" aria-label="Idioma">
+  <button type="button" data-lang-switch="es" aria-pressed="true">ES</button>
+  <button type="button" data-lang-switch="en" aria-pressed="false">EN</button>
+</div>
     <section class="portada" id="portada">
       <p style="opacity: 20%" class="profession">
         Software Engineer <br />
@@ -943,6 +944,7 @@
                   height="269"
                   loading="lazy"
                   decoding="async"
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -997,6 +999,7 @@
           class="zoom-image__background"
           alt=""
           decoding="async"
+          loading="lazy"
           fetchpriority="low"
         />
         <section class="jobs">
@@ -1027,6 +1030,7 @@
                 <img
                   class="job-company-logo"
                   :src="project.companyLogo"
+                  loading="lazy"
                   :alt="'Logo de ' + project.companyName"
                 />
                 <h3 class="job-title" x-text="project.name"></h3>
@@ -1242,6 +1246,7 @@
           <div class="modal-brand">
             <img
               x-show="$store.projectModal.companyLogo"
+              loading="lazy"
               :src="$store.projectModal.companyLogo"
               :alt="'Logo de ' + $store.projectModal.companyName"
             />
@@ -1382,7 +1387,7 @@
                 <img
                   x-show="item.type === 'image'"
                   :src="item.type === 'image' ? item.src : null"
-                  alt=""
+                  :alt="item.name"
                   loading="lazy"
                   decoding="async"
                 />
@@ -1519,38 +1524,58 @@
       </div>
     </section>
 
-    <script src="./_scripts/lazy-media.js"></script>
-    <script src="./_scripts/scroll-animation.js"></script>
-    <script src="./_scripts/description-parallax.js"></script>
-    <script src="./_scripts/smooth-page-scroll.js"></script>
-    <script src="./_scripts/site-menu.js"></script>
-    <script src="./_scripts/contact.js"></script>
+    <script defer src="./_scripts/lazy-media.js"></script>
+    <script defer src="./_scripts/scroll-animation.js"></script>
+    <script defer src="./_scripts/description-parallax.js"></script>
+    <script defer src="./_scripts/smooth-page-scroll.js"></script>
+    <script defer src="./_scripts/site-menu.js"></script>
+    <script defer src="./_scripts/contact.js"></script>
 
     <canvas id="slashCanvas"></canvas>
 
-    <script defer src="_scripts/external/alpine.min.js"></script>
+    <script defer src="./_scripts/external/alpine.min.js"></script>
+    <script defer src="./experiences.js"></script>
+    <script defer src="./_scripts/experience-app.js"></script>
+    <script defer src="./_scripts/creaciones.js"></script>
+    <script defer src="./_scripts/diary.js"></script>
+    <script defer src="./_scripts/scripts.js"></script>
+    <script defer src="./_scripts/cover-movement-effect.js"></script>
+    <script defer src="./_scripts/cursor.js"></script>
+    <script defer src="./_scripts/company-logo-carousel.js"></script>
+    <script defer src="./_scripts/i18n.js"></script>
 
-    <script src="./experiences.js"></script>
-
-    <script src="./_scripts/experience-app.js"></script>
-    <script src="./_scripts/creaciones.js"></script>
-
-    <script src="./_scripts/diary.js"></script>
-    <script src="./_scripts/scripts.js"></script>
-    <script src="./_scripts/cover-movement-effect.js"></script>
-    <script src="./_scripts/cursor.js" async></script>
-    <script src="./_scripts/company-logo-carousel.js"></script>
-
-    <script
-      async
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-TDL7QC3F"
-    ></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
+
+      (function () {
+        let gtmLoaded = false;
+
+        function loadGTM() {
+          if (gtmLoaded) return;
+          gtmLoaded = true;
+
+          window.dataLayer.push({
+            "gtm.start": new Date().getTime(),
+            event: "gtm.js",
+          });
+
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://googletagmanager.com";
+          document.head.appendChild(script);
+        }
+
+        ["scroll", "mousemove", "touchstart", "keydown"].forEach((evt) =>
+          window.addEventListener(evt, loadGTM, { once: true, passive: true })
+        );
+
+        window.addEventListener("load", () => setTimeout(loadGTM, 3500));
+      })();
     </script>
-  </body>
+
+      </body>
 </html>
