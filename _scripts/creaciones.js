@@ -68,7 +68,7 @@
     { category: "Logos", src: "Logo.PNG", folder: "Logos/GiftChest" },
     { category: "Logos", src: "Bright Bogota.png", folder: "Logos/Bright" },
     { category: "Logos", src: "Kintsugi mockup.png", folder: "Logos/Kintsugi" },
-    { category: "Logos", src: "Sin-titulo-2.png", folder: "Logos/Kintsugi" },
+    { category: "Logos", src: "Kintsugi.png", folder: "Logos/Kintsugi" },
     { category: "Logos", src: "MIR.png", folder: "Logos/MakeItReal" },
     { category: "Logos", src: "Moedigt color.png", folder: "Logos/Moedigt" },
     { category: "Logos", src: "Tarjetas.jpg", folder: "Logos/Movimiento Gaia" },

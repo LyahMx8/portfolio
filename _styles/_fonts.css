@@ -4,6 +4,6 @@
 	--serif: "Fraunces", Georgia, Times, serif;
 }
 
-.font-sans {font-family: var(--font-sans);}
-.font-serif {font-family: var(--serif);}
-.font-emoji {font-family: var(--emoji);}
+.font-sans {font-family: var(--font-sans) !important;}
+.font-serif {font-family: var(--serif) !important;}
+.font-emoji {font-family: var(--emoji) !important;letter-spacing: 0.02em !important;}

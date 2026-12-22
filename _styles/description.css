@@ -30,21 +30,21 @@
 
 .lago-1 {
   z-index: -4;
-  background-image: url("../_media/lago.png");
+  background-image: url("../_media/lago.webp");
 }
 
 .lago-2 {
   z-index: -3;
-  background-image: url("../_media/lago-2.png");
+  background-image: url("../_media/lago-2.webp");
 }
 
 .lago-3 {
   z-index: -2;
-  background-image: url("../_media/lago-3.png");
+  background-image: url("../_media/lago-3.webp");
 }
 .lago-4 {
   z-index: -1;
-  background-image: url("../_media/lago-4.png");
+  background-image: url("../_media/lago-4.webp");
   background-size: 100% 169%;
   background-position: bottom center;
   margin-top: 838px;
@@ -59,7 +59,7 @@
   right: 0;
   left: 0;
   margin: 0 auto;
-  transform:scale(0.7);
+  transform:scale(0.8);
   width: min(100%, 980px);
 }
 .diary-layout {
@@ -79,7 +79,7 @@
   transform: translateX(-50%);
   left: 50%;
   top: 0;
-  background: url("../_media/rocas-locas.png") top center / contain no-repeat;
+  background: url("../_media/rocas-locas.webp") top center / contain no-repeat;
 }
 
 .my-diary {
@@ -90,13 +90,13 @@
 .book-page {
   position: relative;
   overflow: hidden;
-  background-image: url("../_media/Libro/Pagina2.png");
+  background-image: url("../_media/Libro/Pagina2.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: 103% 100%;
 }
 [class*="back-page"] {
-  background-image: url("../_media/Libro/Pagina4.png");
+  background-image: url("../_media/Libro/Pagina4.webp");
 }
 
 .book-content {
@@ -107,11 +107,11 @@
 }
 
 
-.index-page { background-image: url("../_media/Libro/Pagina3.png"); }
-.index-back-page { background-image: url("../_media/Libro/Pagina1.png"); }
+.index-page { background-image: url("../_media/Libro/Pagina3.webp"); }
+.index-back-page { background-image: url("../_media/Libro/Pagina1.webp"); }
 .education-back-page, 
 .complementary-back-page {
-  background-image: url("../_media/Libro/Pagina5.png");
+  background-image: url("../_media/Libro/Pagina5.webp");
 }
 .book-page.p3 .book-content {
   padding: 37px 30px 0;
@@ -126,9 +126,10 @@
 }
 
 .book-content h2 {
-  font-size: 1.8rem;
+  font-size: 2.2rem;
   line-height: 1.2em;
   text-align: left;
+  font-style: italic;
   margin-left: 15px;
   margin-bottom: 15px;
   font-family: var(--serif);
@@ -146,16 +147,23 @@
 .book-content ul li {
   list-style: disc;
   line-height: 1.5em;
-  padding-bottom: 5px;
-  margin-bottom: 9px;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
   font-family: Georgia;
   border-bottom: 1px dashed rgba(0,0,0,.6);
+}
+
+.book-content strong {
+  display: block;
+  font-size: 1.1rem;
+  line-height: 1.3rem;
 }
 
 .diary-index-link {
   padding: 0;
   background: none;
   font-size: 1.2rem !important;
+  font-style: italic !important;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -176,7 +184,7 @@
   z-index: 10;
   width: 120px;
   height: 40px;
-  background: url("../_media/indice.png") no-repeat center center / 100% 100%;
+  background: url("../_media/indice.webp") no-repeat center center / 100% 100%;
 }
 
 .diary-return-index:hover {
@@ -190,15 +198,15 @@
 }
 
 .cover-page {
-  background-image: url("../_media/Libro/Portada.png");
+  background-image: url("../_media/Libro/Portada.webp");
 }
 .spine-page {
-  background-image: url("../_media/Libro/LomoIzq.png");
+  background-image: url("../_media/Libro/LomoIzq.webp");
   transform: scale(1.02) translateX(9px);
   background-size: 100% 100%;
 }
 .back-cover-page {
-  background-image: url("../_media/Libro/LomoDer.png");
+  background-image: url("../_media/Libro/LomoDer.webp");
 }
 
 #my-diary .page-wrapper {
@@ -225,14 +233,14 @@
 }
 .diary-control--previous {
   left: 0;
-  background-image: url(../_media/arrow-left.png);
+  background-image: url(../_media/arrow-left.webp);
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
 }
 .diary-control--next {
   right: 0;
-  background-image: url(../_media/arrow-right.png);
+  background-image: url(../_media/arrow-right.webp);
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
@@ -275,10 +283,6 @@
     height: 1082px;
     background-size: 161% 152%;
     background-position: bottom left;
-  }
-
-  .book-content h2 {
-    font-size: clamp(0.9rem, 3.8vw, 1.2rem);
   }
 
   .book-content h3 {
@@ -392,7 +396,7 @@
   position: absolute;
   width: 308px;
   height: 155px;
-  background: url("../_media/marco.png") no-repeat center center;
+  background: url("../_media/marco.webp") no-repeat center center;
   background-size: contain;
 }
 
@@ -641,7 +645,8 @@
 .book-content img {
   width: 100%;
   max-width: 350px;
-  margin-top: 15px;
+  height: fit-content;
+  margin-top: 10px;
   object-fit: contain;
 }
 @media (max-width: 600px) {

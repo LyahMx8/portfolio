@@ -62,13 +62,13 @@
               left 0.3s ease-in-out;
 }
 .site-menu--expanded::before {
-  background: url(../_media/columna.png) no-repeat left center / cover;
+  background: url(../_media/columna.webp) no-repeat left center / cover;
   width: 100%;
   left: 0;
 }
 
 .site-menu--expanded::after {
-  background: url(../_media/layout.png) no-repeat left center / 100% 100%;
+  background: url(../_media/layout.webp) no-repeat left center / 100% 100%;
   content: "";
   z-index: -1;
   position: absolute;
@@ -122,7 +122,7 @@
   padding: 0;
   z-index: 2;
   filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--black) 10%, transparent));
-  background-image: url(../_media/menu.png);
+  background-image: url(../_media/menu.webp);
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
@@ -158,7 +158,7 @@
     opacity 0.2s ease-in,
     transform 0.28s cubic-bezier(0.4, 0, 1, 1),
     box-shadow 0.25s ease;
-  background: url(../_media/boton.png) no-repeat center center / 100% 100%;
+  background: url(../_media/boton.webp) no-repeat center center / 100% 100%;
 }
 
 .site-menu__link:nth-child(1) { transition-delay: 0s; }
@@ -185,7 +185,7 @@
 .site-menu__link:hover,
 .site-menu__link:focus-visible,
 .site-menu__link[aria-current="page"] {
-  background: url(../_media/boton-active.png) no-repeat center center / 100% 100%;
+  background: url(../_media/boton-active.webp) no-repeat center center / 100% 100%;
 }
 
 .site-menu__link:hover {

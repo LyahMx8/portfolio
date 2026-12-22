@@ -94,10 +94,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let lastX = null, lastY = null, lastTime = null;
   let logomedia = [
-    "./_media/Ria-Mota-1.png",
-    "./_media/Ria-Mota-2.png",
-    "./_media/Ria-Mota-3.png",
-    "./_media/Ria-Mota-4.png",
+    "./_media/Ria-Mota-1.webp",
+    "./_media/Ria-Mota-2.webp",
+    "./_media/Ria-Mota-3.webp",
+    "./_media/Ria-Mota-4.webp",
   ];
   let animating = false;
   let fastMoveCount = 0;
