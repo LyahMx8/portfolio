@@ -1,0 +1,22 @@
+{
+  "name": "Lyah Motta - Fullstack Developer | Creative Designer • Portfolio",
+  "short_name": "Lyah Motta Portfolio",
+  "description": "Soy una desarrolladora fullstack y diseñadora creativa, aquí puedes descubrir mis obras, proyectos, experimentos y experiencias.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e9a3d8",
+  "icons": [
+    {
+      "src": "./_media/ico192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./_media/ico512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

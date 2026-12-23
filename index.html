@@ -7,10 +7,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" type="image/webp" href="./_media/favicon.ico" />
-    <link rel="stylesheet" href="./_styles/_colors.css" />
-    <link rel="stylesheet" href="./_styles/_fonts.css" />
     <link rel="stylesheet" href="./_styles/global-styles.css" />
-    <link rel="stylesheet" href="./_styles/cover.css" />
+    <link 
+      rel="stylesheet"
+      href="./_styles/cover.css"
+      media="print"
+      onload="this.media = 'all'" />
     <link
       rel="stylesheet"
       href="./_styles/description.css"
@@ -84,6 +86,10 @@
       media="print"
       onload="this.media = 'all'"
     />
+
+    <meta name="theme-color" content="#e9a3d8" />
+  
+    <link rel="manifest" href="./manifest.json" />
   </head>
 
   <body>
@@ -97,10 +103,6 @@
       </button>
     </div>
     <section class="portada" id="portada">
-      <p style="opacity: 20%" class="profession">
-        Software Engineer <br />
-        Fullstack Web Developer
-      </p>
       <div class="cover-logo" id="logo-lyah">
         <img
           src="./_media/Ria-Mota-1.webp"
@@ -469,6 +471,12 @@
       <div class="lago lago-2"></div>
       <div class="lago lago-3"></div>
       <div class="lago lago-4"></div>
+      
+      <p class="profession">
+        Software Engineer <br />
+        Fullstack Web Developer
+      </p>
+
       <div class="empresas-stage">
         <section
           class="empresas"
@@ -1093,6 +1101,7 @@
                   <input
                     type="text"
                     x-model.debounce.500ms="search"
+                    name="buscar"
                     placeholder="Tecnología o empresa..."
                   />
 
