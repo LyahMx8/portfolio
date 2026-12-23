@@ -273,6 +273,7 @@ const experiences = [
       {
         id: "proj_301",
         name: "Glauser",
+        url: "https://www.glauser.com.co/",
         mediaFiles: [
           "./_media/projects/Glauser.webm",
         ],
@@ -293,6 +294,7 @@ const experiences = [
         id: "proj_303",
         name: "Calzacosta",
         client: null,
+        url: "https://www.calzacosta.com.co/",
         logo: "./_media/empresas/calzacosta.webp",
         description:
           "Desarrollo de funcionalidades y ajustes de interfaz para la tienda virtual de la reconocida cadena colombiana de calzado y marroquinería.",
@@ -308,6 +310,7 @@ const experiences = [
       {
         id: "proj_304",
         name: "adidas Colombia",
+        url: "https://www.adidas.com.co/",
         client: null,
         logo: "./_media/empresas/adidas.webp",
         description:
@@ -326,6 +329,7 @@ const experiences = [
         name: "Vivanda",
         client: null,
         logo: "./_media/empresas/Vivanda.webp",
+        url: "https://www.vivanda.com.pe/",
         description:
           "Desarrollo frontend para la cadena de supermercados premium de Perú, optimizando la navegación de catálogo y el proceso de checkout en VTEX.",
         technologies: [
@@ -342,6 +346,7 @@ const experiences = [
         name: "Mic / LittleMIC",
         client: null,
         logo: "./_media/empresas/MIC.webp",
+        url: "https://www.mic.com.co/",
         mediaFiles: ["./_media/projects/MIC-LITTLEMIC.mp4","./_media/projects/Mic-LittleMic/Mobile.webm"],
         description:
           "Construcción de ecommerce multimarca con microcomponentes en React sobre VTEX IO para la tienda multicanal de moda infantil y juvenil líder en Colombia.",
@@ -360,6 +365,7 @@ const experiences = [
         name: "Movies",
         client: null,
         logo: "./_media/empresas/Movies-white.webp",
+        url: "https://www.moviesshop.co/",
         mediaFiles: [
           "./_media/projects/Movies.mp4",
           "./_media/projects/moviesshop/featured.webm",
@@ -381,6 +387,7 @@ const experiences = [
         id: "proj_309",
         name: "Farmacias Pasteur",
         client: null,
+        url: "https://www.farmaciaspasteur.com.co/",
         logo: "./_media/empresas/farmacias-pasteur.webp",
         showcase: true,
         mediaFolder: "./_media/projects/Pasteur",
@@ -406,6 +413,7 @@ const experiences = [
         id: "proj_310",
         name: "Pilatos",
         client: null,
+        url: "https://pilatos.com.co/",
         clientLogo: "./_media/empresas/pilatos.webp",
         description:
           "Desarrollo de interfaz y componentes a medida en VTEX IO para el retail multimarca de moda urbana y denim.",
@@ -424,6 +432,7 @@ const experiences = [
         name: "SAP CDC - Haceb",
         client: "Haceb",
         showcase: true,
+        url: "https://www.haceb.com/",
         showcaseMedia: "./_media/projects/Haceb-SAP-CDC-integration.webm",
         logo: "./_media/empresas/Haceb.webp",
         description:
@@ -465,6 +474,7 @@ const experiences = [
         id: "proj_402",
         name: "adidas Playbook",
         client: "adidas",
+        url: "https://adidasplaybook.com",
         logo: "./_media/empresas/adidas.webp",
         featured: true,
         showcase: true,
