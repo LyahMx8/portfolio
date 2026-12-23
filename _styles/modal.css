@@ -83,7 +83,7 @@
   width: min(100%, 150px);
   height: 52px;
   object-fit: contain;
-  object-position: left center;
+  object-position: center center;
 }
 
 .modal-brand p {
@@ -176,18 +176,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  margin-top: 10px;
   min-height: 2.9rem;
   padding: 0.7rem 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--white) 50%, transparent);
+  border: 1px solid var(--blue);
   border-radius: 999px;
   color: color-mix(in srgb, var(--blue) 95%, transparent);
   font-size: 0.82rem;
-  transition: background 160ms ease, border-color 160ms ease;
+  font-weight: 600;
+  background: transparent;
 }
-
 .modal-project-link:hover {
-  border-color: color-mix(in srgb, var(--blue) 85%, transparent);
   background: color-mix(in srgb, var(--blue) 12%, transparent);
+
 }
 
 .modal-feature {
@@ -409,7 +410,8 @@
 
   .modal-brand img {
     width: 7rem;
-    height: 2.5rem;
+    height: 2.5rem;  
+    object-position: left center;
   }
 
   .modal-brand p {

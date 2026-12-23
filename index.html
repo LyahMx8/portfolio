@@ -1038,8 +1038,8 @@
           loading="lazy"
           fetchpriority="low"
         />
-        <section class="jobs">
-          <div class="cards-section" x-data="experienceApp()">
+        <section class="jobs" x-data="experienceApp()">
+          <div class="cards-section">
             <template
               x-for="(project, index) in showcaseProjects"
               :key="project.id"
@@ -1083,7 +1083,7 @@
             </template>
           </div>
 
-          <div x-data="experienceApp()" class="experiences" id="experiencia">
+          <div class="experiences" id="experiencia">
             <div class="experience-layout">
               <aside
                 class="experience-sidebar"
@@ -1291,7 +1291,6 @@
               x-show="!$store.projectModal.companyLogo"
               x-text="$store.projectModal.companyName.slice(0, 2).toUpperCase()"
             ></span>
-            <p x-text="$store.projectModal.companyName"></p>
           </div>
 
           <div class="modal-feature" aria-label="Vista destacada del proyecto">
