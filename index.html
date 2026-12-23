@@ -11,12 +11,42 @@
     <link rel="stylesheet" href="./_styles/_fonts.css" />
     <link rel="stylesheet" href="./_styles/global-styles.css" />
     <link rel="stylesheet" href="./_styles/cover.css" />
-    <link rel="stylesheet" href="./_styles/description.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="./_styles/experiences.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="./_styles/menu.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="./_styles/contact.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="./_styles/modal.css" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="./_styles/creaciones.css" media="print" onload="this.media='all'" />
+    <link
+      rel="stylesheet"
+      href="./_styles/description.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="./_styles/experiences.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="./_styles/menu.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="./_styles/contact.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="./_styles/modal.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="./_styles/creaciones.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
 
     <meta
       property="og:title"
@@ -48,18 +78,24 @@
       content="https://lyahmx8.github.io/portfolio/_media/cover.webp"
     />
 
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght,WONK@0,9..144,50,300,1;0,9..144,50,400,1;0,9..144,50,600,1;0,9..144,50,900,1;1,9..144,50,300,1;1,9..144,50,400,1;1,9..144,50,600,1;1,9..144,50,900,1&family=Noto+Color+Emoji&family=Noto+Sans:ital,wght@0,300;0,400;0,600;0,900;1,300;1,400;1,600;1,900&display=swap"
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght,WONK@0,9..144,50,300,1;0,9..144,50,400,1;0,9..144,50,600,1;0,9..144,50,900,1;1,9..144,50,300,1;1,9..144,50,400,1;1,9..144,50,600,1;1,9..144,50,900,1&family=Noto+Color+Emoji&family=Noto+Sans:ital,wght@0,300;0,400;0,600;0,900;1,300;1,400;1,600;1,900&display=swap"
       rel="stylesheet"
       media="print"
-      onload="this.media='all'">
+      onload="this.media = 'all'"
+    />
   </head>
 
   <body>
     <span id="inicio" class="site-menu__page-start" aria-hidden="true"></span>
-<div class="lang-switcher" role="group" aria-label="Idioma">
-  <button type="button" data-lang-switch="es" aria-pressed="true">ES</button>
-  <button type="button" data-lang-switch="en" aria-pressed="false">EN</button>
-</div>
+    <div class="lang-switcher" role="group" aria-label="Idioma">
+      <button type="button" data-lang-switch="es" aria-pressed="true">
+        ES
+      </button>
+      <button type="button" data-lang-switch="en" aria-pressed="false">
+        EN
+      </button>
+    </div>
     <section class="portada" id="portada">
       <p style="opacity: 20%" class="profession">
         Software Engineer <br />
@@ -1524,18 +1560,18 @@
       </div>
     </section>
 
-    <script defer src="./_scripts/lazy-media.js"></script>
+    <script src="./_scripts/lazy-media.js"></script>
     <script defer src="./_scripts/scroll-animation.js"></script>
     <script defer src="./_scripts/description-parallax.js"></script>
     <script defer src="./_scripts/smooth-page-scroll.js"></script>
     <script defer src="./_scripts/site-menu.js"></script>
     <script defer src="./_scripts/contact.js"></script>
-
+    
     <canvas id="slashCanvas"></canvas>
-
-    <script defer src="./_scripts/external/alpine.min.js"></script>
-    <script defer src="./experiences.js"></script>
-    <script defer src="./_scripts/experience-app.js"></script>
+    
+    <script defer async src="./_scripts/external/alpine.min.js"></script>
+    <script src="./experiences.js"></script>
+    <script src="./_scripts/experience-app.js"></script>
     <script defer src="./_scripts/creaciones.js"></script>
     <script defer src="./_scripts/diary.js"></script>
     <script defer src="./_scripts/scripts.js"></script>
@@ -1570,12 +1606,21 @@
         }
 
         ["scroll", "mousemove", "touchstart", "keydown"].forEach((evt) =>
-          window.addEventListener(evt, loadGTM, { once: true, passive: true })
+          window.addEventListener(evt, loadGTM, { once: true, passive: true }),
         );
 
         window.addEventListener("load", () => setTimeout(loadGTM, 3500));
       })();
     </script>
-
-      </body>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then((reg) => console.log("Caché lista:", reg.scope))
+            .catch((err) => console.error("Error al registrar SW:", err));
+        });
+      }
+    </script>
+  </body>
 </html>

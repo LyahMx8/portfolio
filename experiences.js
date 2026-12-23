@@ -150,7 +150,7 @@ const experiences = [
         name: "Healthy Sexuals",
         client: "Gilead",
         mediaFiles: [
-          "./_media/projects/healthysexual.mp4",
+          "./_media/projects/healthysexual.webm",
           "./_media/projects/healthy sexuals.webp",
           "./_media/projects/healthy sexuals 2.webp"
         ],
@@ -176,7 +176,7 @@ const experiences = [
         id: "proj_204",
         name: "Biktarvy",
         client: "Gilead",
-        mediaFiles: ["./_media/projects/Biktarvy.mp4"],
+        mediaFiles: ["./_media/projects/Biktarvy.webm"],
         clientLogo: "./_media/empresas/gilead.webp",
         logo: "./_media/empresas/biktarvy-logo.webp",
         url: "https://biktarvy.com",
@@ -274,7 +274,7 @@ const experiences = [
         id: "proj_301",
         name: "Glauser",
         mediaFiles: [
-          "./_media/projects/Glauser.mp4",
+          "./_media/projects/Glauser.webm",
         ],
         client: null,
         logo: "./_media/empresas/Glauser.webp",
@@ -342,7 +342,7 @@ const experiences = [
         name: "Mic / LittleMIC",
         client: null,
         logo: "./_media/empresas/MIC.webp",
-        mediaFiles: ["./_media/projects/MIC-LITTLEMIC.mp4"],
+        mediaFiles: ["./_media/projects/MIC-LITTLEMIC.mp4","./_media/projects/Mic-LittleMic/Mobile.webm"],
         description:
           "Construcción de ecommerce multimarca con microcomponentes en React sobre VTEX IO para la tienda multicanal de moda infantil y juvenil líder en Colombia.",
         technologies: [
@@ -360,7 +360,11 @@ const experiences = [
         name: "Movies",
         client: null,
         logo: "./_media/empresas/Movies-white.webp",
-        mediaFiles: ["./_media/projects/Movies.mp4"],
+        mediaFiles: [
+          "./_media/projects/Movies.mp4",
+          "./_media/projects/moviesshop/featured.webm",
+          "./_media/projects/moviesshop/mapa.webm",
+        ],
         description:
           "Desarrollo e-commerce en VTEX IO con microcomponentes React para la marca de ropa urbana inspirada en licencias oficiales de cine, series y cultura pop.",
         technologies: [
@@ -420,7 +424,7 @@ const experiences = [
         name: "SAP CDC - Haceb",
         client: "Haceb",
         showcase: true,
-        showcaseMedia: "./_media/projects/Haceb-SAP-CDC-integration.mp4",
+        showcaseMedia: "./_media/projects/Haceb-SAP-CDC-integration.webm",
         logo: "./_media/empresas/Haceb.webp",
         description:
           "Integración de SAP Customer Data Cloud (Gigya) para la gestión centralizada de identidad, registro, inicio de sesión y consentimiento de datos de clientes en Haceb.",
@@ -451,6 +455,7 @@ const experiences = [
         id: "proj_401",
         name: "adidas FasterThan",
         client: "adidas",
+        mediaFiles: ["./_media/projects/fasterthan.webm"],
         logo: "./_media/empresas/adidas.webp",
         description:
           "Aplicación web interactiva de alto impacto visual desarrollada end-to-end para la campaña global de running de adidas.",
@@ -691,10 +696,17 @@ const experiences = [
       },
       {
         id: "proj_602",
-        name: "Avvio",
+        name: "Avvio Modo Colombia",
         client: null,
         logo: "./_media/empresas/avvio.webp",
-        mediaFiles: ["./_media/projects/avvio modo futbol.mp4"],
+        mediaFiles: [
+          "./_media/projects/Modo-Colombia/formulario.webp",
+          "./_media/projects/avvio modo futbol.webm",
+          "./_media/projects/Modo-Colombia/celular.webp",
+          "./_media/projects/Modo-Colombia/formmobile.webp",
+          "./_media/projects/Modo-Colombia/showcase.webm",
+          "./_media/projects/Modo-Colombia/upload.webm",
+        ],
         description:
           "Desarrollo fullstack de interfaz web y módulos interactivos para plataforma tecnológica de servicios digitales.",
         technologies: ["Wordpress", "PHP", "Angular", "NodeJS"],

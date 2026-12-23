@@ -74,7 +74,7 @@
     { category: "Logos", src: "Tarjetas.jpg", folder: "Logos/Movimiento Gaia" },
     { category: "Logos", src: "Yoko se escapo.jpg", folder: "Logos/Yoko se escapo" },
     { category: "Logos", src: "Comp_1.mp4", folder: "Logos/MakeItReal", type: "video", poster: "MIR_Logo.png" },
-    { category: "Logos", src: "iso.png", folder: "Web/COZYCARRIGE", type: "image" },
+    { category: "Logos", src: "iso.webp", folder: "Web/COZYCARRIGE", type: "image" },
     
     { category: "Webs y aplicaciones", src: "BOLD test.mp4", folder: "Web", type: "video" },
     { category: "Webs y aplicaciones", src: "calculadora.mp4", folder: "Web", type: "video" },
