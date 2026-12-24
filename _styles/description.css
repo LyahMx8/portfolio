@@ -5,6 +5,7 @@
   height: 1357px;
   overflow-x: clip;
   perspective: 700px;
+  contain-intrinsic-size: auto 1357px; 
   --parallax-scroll-offset: 0px;
   --parallax-scroll-distance: 0px;
 }
@@ -84,7 +85,7 @@
 
 .my-diary {
   max-width: 100%;
-  z-index: auto;
+  z-index: 0;
 }
 
 .book-page {
@@ -401,7 +402,7 @@
 }
 
 #job-card-1 {
-  bottom: 20%;
+  bottom: 10%;
   left: 20%;
 }
 #job-card-2 {
@@ -542,8 +543,7 @@
 
 .empresas__viewport {
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   padding: 0.5rem 0;
   cursor: grab;
   touch-action: pan-x pan-y;

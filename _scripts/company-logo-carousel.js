@@ -73,38 +73,72 @@ if (logoTrack && logoViewport) {
     return group;
   };
 
-  logoTrack.append(createLogoGroup(false), createLogoGroup(true));
+  const firstGroup = createLogoGroup(false);
+  const duplicateGroup = createLogoGroup(true);
+  logoTrack.append(firstGroup, duplicateGroup);
+
+  // Prepara el track para composición acelerada por GPU
+  logoTrack.style.willChange = "transform";
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  // Velocidad aprox (150s sobre el bucle)
   const SPEED_PX_PER_SEC = 28;
 
+  let groupWidth = 0;
+  let currentOffset = 0; // Reemplaza scrollLeft
   let isVisible = true;
   let isPointerDown = false;
   let isDragging = false;
   let startX = 0;
-  let startScrollLeft = 0;
+  let startOffset = 0;
   let resumeTimer = null;
   let lastFrameTime = 0;
   let rafId = null;
 
-  const getLoopWidth = () => {
-    const firstGroup = logoTrack.querySelector(".empresas__group");
-    if (firstGroup && firstGroup.getBoundingClientRect().width > 0) {
-      return firstGroup.getBoundingClientRect().width;
+  // 1. Observador de tamaño (sin reflows)
+  const groupResizeObserver = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.contentRect.width > 0) {
+        groupWidth = entry.contentRect.width;
+        applyTransform();
+      }
     }
-    return logoTrack.scrollWidth / 2;
+  });
+
+  if (firstGroup) {
+    groupResizeObserver.observe(firstGroup);
+  }
+
+  // Normaliza la posición y aplica translate3d directo en la GPU
+  const applyTransform = () => {
+    if (groupWidth > 0) {
+      if (currentOffset >= groupWidth) {
+        currentOffset %= groupWidth;
+      } else if (currentOffset < 0) {
+        currentOffset = (currentOffset % groupWidth) + groupWidth;
+      }
+    }
+    logoTrack.style.transform = `translate3d(${-currentOffset}px, 0, 0)`;
   };
 
-  const normalizeScroll = () => {
-    const loopWidth = getLoopWidth();
-    if (loopWidth <= 0) return;
+  // Control estricto del ciclo requestAnimationFrame
+  const stopLoop = () => {
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
 
-    if (logoViewport.scrollLeft >= loopWidth) {
-      logoViewport.scrollLeft -= loopWidth;
-    } else if (logoViewport.scrollLeft < 0) {
-      logoViewport.scrollLeft += loopWidth;
+  const canRun = () =>
+    isVisible &&
+    !isPointerDown &&
+    !isDragging &&
+    !resumeTimer &&
+    !prefersReducedMotion.matches;
+
+  const startLoop = () => {
+    if (rafId === null && canRun()) {
+      lastFrameTime = performance.now();
+      rafId = window.requestAnimationFrame(tick);
     }
   };
 
@@ -118,44 +152,41 @@ if (logoTrack && logoViewport) {
   const scheduleResume = (delayMs = 300) => {
     clearResumeTimer();
     resumeTimer = window.setTimeout(() => {
+      resumeTimer = null;
       isPointerDown = false;
       isDragging = false;
       logoViewport.classList.remove("is-dragging");
       logoTrack.classList.remove("is-paused");
-      lastFrameTime = performance.now();
+      startLoop(); // Reactiva el RAF solo al terminar la pausa
     }, delayMs);
   };
 
   const tick = (now) => {
-    if (!lastFrameTime) lastFrameTime = now;
+    if (!canRun()) {
+      stopLoop();
+      return;
+    }
+
     const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
     lastFrameTime = now;
 
-    const shouldAutoScroll =
-      isVisible &&
-      !isPointerDown &&
-      !isDragging &&
-      !resumeTimer &&
-      !prefersReducedMotion.matches;
-
-    if (shouldAutoScroll) {
-      const loopWidth = getLoopWidth();
-      if (loopWidth > 0) {
-        logoViewport.scrollLeft += SPEED_PX_PER_SEC * dt;
-        normalizeScroll();
-      }
+    if (groupWidth > 0) {
+      currentOffset += SPEED_PX_PER_SEC * dt;
+      applyTransform();
     }
 
     rafId = window.requestAnimationFrame(tick);
   };
 
+  // Interacción con puntero / arrastre (actualiza translate3d directamente)
   logoViewport.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
 
     clearResumeTimer();
+    stopLoop(); // Detiene el RAF inmediatamente mientras se interactúa
     isPointerDown = true;
     startX = event.clientX;
-    startScrollLeft = logoViewport.scrollLeft;
+    startOffset = currentOffset;
     logoTrack.classList.add("is-paused");
 
     if (event.pointerType === "mouse") {
@@ -166,10 +197,10 @@ if (logoTrack && logoViewport) {
   });
 
   logoViewport.addEventListener("pointermove", (event) => {
-    if (!isPointerDown || !isDragging || event.pointerType !== "mouse") return;
+    if (!isPointerDown || !isDragging) return;
     const dx = event.clientX - startX;
-    logoViewport.scrollLeft = startScrollLeft - dx;
-    normalizeScroll();
+    currentOffset = startOffset - dx;
+    applyTransform();
   });
 
   const endPointerInteraction = (event) => {
@@ -190,33 +221,50 @@ if (logoTrack && logoViewport) {
   logoViewport.addEventListener("pointerup", endPointerInteraction);
   logoViewport.addEventListener("pointercancel", endPointerInteraction);
 
+  // Soporte táctil o trackpad horizontal (wheel)
   logoViewport.addEventListener(
-    "scroll",
-    () => {
-      normalizeScroll();
-      if (!isPointerDown) {
+    "wheel",
+    (event) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        event.preventDefault();
+        clearResumeTimer();
+        stopLoop();
+        currentOffset += event.deltaX;
+        applyTransform();
         logoTrack.classList.add("is-paused");
         scheduleResume(1800);
       }
     },
-    { passive: true }
+    { passive: false }
   );
 
+  // 2. Observador de visibilidad: detiene/arranca el RAF completamente
   if ("IntersectionObserver" in window && logoCarousel) {
-    const carouselObserver = new IntersectionObserver(([entry]) => {
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting;
       if (isVisible) {
-        lastFrameTime = performance.now();
+        startLoop();
+      } else {
+        stopLoop();
       }
     });
-    carouselObserver.observe(logoCarousel);
+    visibilityObserver.observe(logoCarousel);
   }
 
-  window.addEventListener("load", normalizeScroll, { once: true });
-  rafId = window.requestAnimationFrame(tick);
+  // Escucha cambios en preferencias de movimiento reducido
+  prefersReducedMotion.addEventListener("change", () => {
+    if (prefersReducedMotion.matches) {
+      stopLoop();
+    } else {
+      startLoop();
+    }
+  });
+
+  startLoop();
 
   window.addEventListener("beforeunload", () => {
-    if (rafId) window.cancelAnimationFrame(rafId);
+    stopLoop();
+    groupResizeObserver.disconnect();
     clearResumeTimer();
   });
 }

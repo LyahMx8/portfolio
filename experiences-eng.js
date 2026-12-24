@@ -1,8 +1,8 @@
 const experiences = [
   {
     "id": "exp_7",
-    "company": "EPAM Neoris",
-    "position": "Sr. Frontend Developer (Multi-Client Portfolio)",
+    "company": "EPAM / NEORIS",
+    "position": "Senior Frontend Developer",
     "period": { "start": "2024-07-01", "end": "2026-02-01" },
     "location": "Bogotá, Distrito Capital, Colombia · Híbrido",
     "description": "Engineered scalable frontend components for the Cemex Go App and Cemex OLS web platforms, enabling global B2B clients to purchase, track, modify, and manage multi-ton material orders across 50+ countries. Developed cross-platform features using Angular and Ionic, optimizing application performance with pixel-perfect UI.",

@@ -1,9 +1,9 @@
 const experiences = [
   {
     id: "exp_7",
-    company: "EPAM Neoris",
+    company: "EPAM / NEORIS",
     logo: "./_media/empresas/neoris-epam-white.webp",
-    position: "Sr. Frontend Developer (Multi-Client Portfolio)",
+    position: "Senior Frontend Developer",
     period: { start: "2024-07-01", end: "2026-02-01" },
     location: "Bogotá, Distrito Capital, Colombia · Híbrido",
     description:
