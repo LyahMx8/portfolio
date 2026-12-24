@@ -15,6 +15,8 @@ body.contact-popup-open {
   z-index: 10020;
   width: 0px;
   display: flex;
+  left: auto;
+  right: 0;
   justify-content: flex-end;
   background: color-mix(in srgb, var(--blue) 13%, transparent);
   -webkit-backdrop-filter: blur(5px);
@@ -31,26 +33,31 @@ body.contact-popup-open {
 .contact-overlay.is-open {
   transition:
     opacity 0.35s ease,
-    width 1s ease-in-out 0.35s,
+    width 0.3s ease-in-out 0.35s,
     visibility 0.35s linear 0.55s;
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
   transition-delay: 0s;
   width: 100%;
+
 }
-.contact-overlay.is-open::before {
+.contact-overlay::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: url(../_media/tori.webp) no-repeat right/100% 100%;
-  width: 500px;
   height: 100vh;
+  width: 0;
   right: 0;
   left: auto;
   top: 0;
   display: block;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contact-overlay.is-open::before {
+  width: 500px;
 }
 .contact-overlay::after {
   content: "";
