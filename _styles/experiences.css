@@ -242,18 +242,16 @@
   color: var(--black);
   font-size: 0.82rem;
 }
+.tech-tag {
+  background: transparent;
+  padding: 0 4px;
+}
 
 .tag--active {
   background: var(--blue);
   color: var(--white);
+  padding: 0.35rem 0.65rem;
 }
-.tech-tag {
-  background: transparent;
-  padding: 0 4px;
-  text-decoration: underline;
-}
-
-.tech-tag.tag--active {color: var(--red)}
 
 .section-navigation {
   position: sticky;
