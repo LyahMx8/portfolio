@@ -13,6 +13,7 @@ body.contact-popup-open {
   position: fixed;
   inset: 0;
   z-index: 10020;
+  width: 0px;
   display: flex;
   justify-content: flex-end;
   background: color-mix(in srgb, var(--blue) 13%, transparent);
@@ -23,14 +24,20 @@ body.contact-popup-open {
   visibility: hidden;
   transition:
     opacity 0.35s ease,
+    width 1s ease-in-out 0.35s,
     visibility 0.35s linear 0.55s;
-}
-
+  }
+  
 .contact-overlay.is-open {
+  transition:
+    opacity 0.35s ease,
+    width 1s ease-in-out 0.35s,
+    visibility 0.35s linear 0.55s;
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
   transition-delay: 0s;
+  width: 100%;
 }
 .contact-overlay.is-open::before {
   content: "";

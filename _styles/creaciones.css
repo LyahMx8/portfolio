@@ -3,6 +3,8 @@
   padding: clamp(4rem, 8vw, 8rem) 1.5rem;
   background: url(../_media/creaciones-bg.webp) no-repeat center top / cover;
   background-attachment: fixed;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 6261px; 
 }
 
 .creaciones__inner {

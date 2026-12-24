@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
+      previous.prop("disabled", page <= 1 || (page === 2 && mobileSide === "left"));
       const isLastPage =
         page >= pages || (page === pages - 1 && mobileSide === "right");
       next.prop("disabled", isLastPage);

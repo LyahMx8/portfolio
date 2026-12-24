@@ -55,8 +55,6 @@
     { category: "Ilustración", src: "Personaje.webp", folder: "Ilustraciones/Movilidad Peatonal" },
     { category: "Ilustración", src: "KamabokomGonpachiro.webp", folder: "Ilustraciones" },
     { category: "Ilustración", src: "HISTORIETA.webp", folder: "Ilustraciones" },
-    { category: "Ilustración", src: "Redbull recreation.webp", folder: "Ilustraciones" },
-    { category: "Ilustración", src: "Navidad 2015.webp", folder: "Ilustraciones" },
 
     { category: "Infografía", src: "Caso-de-menor-persona-juridica.webp" },
     { category: "Infografía", src: "Infografia - formatos de imagen_mini.webp" },
@@ -193,14 +191,15 @@
       media.appendChild(video);
     } else if (work.type === "document") {
       media.classList.add("creaciones__document");
-      media.style.backgroundImage = `url(${work.poster})`;
-      media.style.backgroundSize = `cover`;
-      media.style.backgroundPosition = `center`;
+      if (work.poster) {
+        media.style.backgroundImage = `url("${work.poster}")`;
+        media.style.backgroundSize = "cover";
+        media.style.backgroundPosition = "center";
+      }
       const link = document.createElement("a");
       link.className = "creaciones__document-link";
       link.href = getAssetPath(work);
       link.target = "_blank";
-      link.tagName = "";
       link.rel = "noopener noreferrer";
 
       const type = document.createElement("span");

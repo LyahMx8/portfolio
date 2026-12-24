@@ -35,12 +35,14 @@
 
 .experience-layout {
   display: grid;
-  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  grid-template-columns: minmax(190px, 248px) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1rem;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 6824px; 
 }
 
 .experience-sidebar {
@@ -50,10 +52,13 @@
   overflow-y: auto;
   padding: 1rem;
   border-radius: 1rem;
-  scrollbar-color:  var(--red) transparent;
-  background: color-mix(in srgb, var(--white) 20%, transparent);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--black) 6%, transparent);
+  scrollbar-color: #e371745e transparent;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(148deg,rgba(255, 255, 255, 0.12) 6%, rgb(201 234 255 / 70%) 62%, rgba(255, 255, 255, 0.37) 100%);
 }
 
 .experience-filter-group {
@@ -61,9 +66,13 @@
   margin-left: 0.4rem;
   margin-bottom: 0.4rem;
   padding: 1rem 1.15rem;
+  border-bottom: 1px solid #ffffff6b;
+}
+
+.experience-filter-company--active {
   border-radius: 24px;
-  border-left: 1px solid color-mix(in srgb, var(--pin) 75%, var(--white));
-  background:  color-mix(in srgb, var(--white) 20%, transparent);
+  border: 1px solid #3b99d4;
+  background: color-mix(in srgb, #b4e2ff 40%, transparent);
 }
 
 .experience-filter-group:last-child {
@@ -87,7 +96,7 @@
   color: var(--blue);
   font-family: var(--serif);
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -104,11 +113,6 @@
   font-weight: 600;
 }
 
-.experience-filter-company:hover .experience-filter-company-name,
-.experience-filter-company--active .experience-filter-company-name {
-  color: var(--purple);
-}
-
 .experience-filter-years {
   display: flex;
   flex-wrap: wrap;
@@ -119,7 +123,7 @@
 .experience-filter-year {
   min-width: 2.8rem;
   padding: 0.3rem 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--pin) 65%, var(--white));
+  border: 1px solid #cacaca;
   border-radius: 999px;
   background: color-mix(in srgb, var(--white) 72%, transparent);
   color: var(--blue);
@@ -143,7 +147,6 @@
 .experience-filter-reset {
   margin-bottom: 0.8rem;
   padding-bottom: 0.8rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--pin) 55%, var(--white));
 }
 
 .experience-content {
@@ -239,18 +242,16 @@
   color: var(--black);
   font-size: 0.82rem;
 }
+.tech-tag {
+  background: transparent;
+  padding: 0 4px;
+}
 
 .tag--active {
   background: var(--blue);
   color: var(--white);
+  padding: 0.35rem 0.65rem;
 }
-.tech-tag {
-  background: transparent;
-  padding: 0 4px;
-  text-decoration: underline;
-}
-
-.tech-tag.tag--active {color: var(--red)}
 
 .section-navigation {
   position: sticky;

@@ -5,6 +5,7 @@
   height: 1357px;
   overflow-x: clip;
   perspective: 700px;
+  contain-intrinsic-size: auto 1357px; 
   --parallax-scroll-offset: 0px;
   --parallax-scroll-distance: 0px;
 }
@@ -84,7 +85,7 @@
 
 .my-diary {
   max-width: 100%;
-  z-index: -1;
+  z-index: 0;
 }
 
 .book-page {
@@ -401,7 +402,7 @@
 }
 
 #job-card-1 {
-  bottom: 20%;
+  bottom: 10%;
   left: 20%;
 }
 #job-card-2 {
@@ -542,8 +543,7 @@
 
 .empresas__viewport {
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
   padding: 0.5rem 0;
   cursor: grab;
   touch-action: pan-x pan-y;
@@ -595,15 +595,13 @@
   flex: 0 0 9.5rem;
   align-items: center;
   justify-content: center;
-  width: 9.5rem;
-  height: 5.5rem;
   padding: 0.75rem;
 }
 
 .empresas__item img {
   display: block;
-  max-width: 100%;
-  max-height: 3.75rem;
+  width: 9.5rem;
+  height: 5rem;
   object-fit: contain;
   -webkit-user-drag: none;
   filter: drop-shadow(0 6px 20px color-mix(in srgb, var(--black) 16%, transparent));
@@ -631,13 +629,12 @@
 
   .empresas__item {
     flex-basis: 7.5rem;
-    width: 7.5rem;
-    height: 4.75rem;
     padding: 0.6rem;
   }
 
   .empresas__item img {
-    max-height: 3.25rem;
+    width: 7.5rem;
+    height: 4.75rem;
   }
 }
 
