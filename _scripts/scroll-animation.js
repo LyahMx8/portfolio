@@ -6,6 +6,7 @@
   const jobs = document.querySelector(".jobs");
 
   let ticking = false;
+  let trackStart = 0;
   let trackRange = 1;
   let isLooping = false;
   let isLoopStarting = false;
@@ -14,11 +15,25 @@
   let latestProgress = 0;
   let queuedVideoTime = null;
 
-  const zoomStartProgress = 0.4;
-  const zoomEndProgress = 0.8;
+  // 1. El video principal se reproduce completo (0% a 100%) hasta este punto del scroll:
+  const videoEndProgress = 0.45;
+
+  // 2. El zoom out arranca justo en la transición y termina al final del scroll (1.0) ya con el loop de fondo:
+  const zoomStartProgress = 0.48;
+  const zoomEndProgress = 1.0;
+
   const maxScale = 3;
   const minScale = 1;
   const seekTolerance = 0.035;
+
+  const mobileBreakpoint = 768;
+  const mobileStartOffset = 0;
+
+  function getVideoTargetTime(progress) {
+    if (!video || !Number.isFinite(video.duration)) return 0;
+    const videoProgress = Math.min(Math.max(progress / videoEndProgress, 0), 1);
+    return videoProgress * video.duration;
+  }
 
   function seekMainVideo(time) {
     if (
@@ -65,7 +80,7 @@
     }
 
     playback.then(function () {
-      if (requestId !== loopRequestId || latestProgress < zoomEndProgress) {
+      if (requestId !== loopRequestId || latestProgress < videoEndProgress) {
         loopVideo.pause();
         return;
       }
@@ -90,7 +105,7 @@
     isLoopStarting = false;
     isLooping = false;
     loopPlaybackFailed = false;
-    loopVideo.pause();
+    if (loopVideo) loopVideo.pause();
     showMainVideo();
   }
 
@@ -103,8 +118,8 @@
     });
 
     video.addEventListener("loadedmetadata", function () {
-      if (latestProgress < zoomEndProgress) {
-        seekMainVideo(latestProgress * video.duration);
+      if (latestProgress < videoEndProgress) {
+        seekMainVideo(getVideoTargetTime(latestProgress));
       }
     });
 
@@ -116,33 +131,37 @@
   function updateScrollMetrics() {
     if (!scrollTrack) return;
 
-    trackRange = Number.parseFloat(
+    const baseRange = Number.parseFloat(
       getComputedStyle(scrollTrack).getPropertyValue("--scroll-distance"),
     );
-    if (!Number.isFinite(trackRange) || trackRange <= 0) {
+    if (!Number.isFinite(baseRange) || baseRange <= 0) {
       throw new Error("La distancia de scroll debe ser mayor que cero.");
     }
+
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const isMobile = window.innerWidth <= mobileBreakpoint;
+    const offset = isMobile ? mobileStartOffset : 0;
+
+    trackStart = scrollTrack.getBoundingClientRect().top + scrollTop + offset;
+    trackRange = Math.max(baseRange - offset, 1);
   }
 
   function onScrollFrame() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const trackStart = scrollTrack
-      ? scrollTrack.getBoundingClientRect().top + scrollTop
-      : 0;
     const scrollProgress = scrollTrack
       ? Math.min(Math.max((scrollTop - trackStart) / trackRange, 0), 1)
       : 0;
     latestProgress = scrollProgress;
-    window.setShowcaseMediaActive?.(scrollProgress >= zoomStartProgress);
 
+    window.setShowcaseMediaActive?.(scrollProgress >= zoomStartProgress);
     jobs?.classList.toggle("jobs--scrollable", scrollProgress >= zoomEndProgress);
 
     if (scrollTrack && video && loopVideo) {
-      if (scrollProgress >= zoomEndProgress) {
+      if (scrollProgress >= videoEndProgress) {
         startLoopVideo();
         if (!isLooping) {
           showMainVideo();
-          seekMainVideo(scrollProgress * video.duration);
+          seekMainVideo(video.duration);
         }
       } else {
         if (isLooping || isLoopStarting || loopPlaybackFailed) {
@@ -151,7 +170,7 @@
           showMainVideo();
         }
 
-        seekMainVideo(scrollProgress * video.duration);
+        seekMainVideo(getVideoTargetTime(scrollProgress));
       }
     }
 

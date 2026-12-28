@@ -237,7 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
       form.reset();
       if (selectedTab) selectTab(selectedTab, false);
       characterCount.textContent = "0";
-      setStatus("success", "¡Mensaje enviado! Gracias por escribirme; te responderé pronto.");
+      setStatus("success", "¡Mensaje enviado! \n Gracias por escribirme; te responderé pronto.");
     } finally {
       setSubmitting(false);
     }
