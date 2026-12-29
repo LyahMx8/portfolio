@@ -21,7 +21,6 @@
   margin-bottom: 0.8rem;
   color: var(--blue);
   font-size: 0.95rem;
-  font-weight: 700;
   line-height: 1.4;
 }
 
@@ -44,23 +43,30 @@
 
 .creaciones__filters {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 3;
   gap: 0.55rem;
-  padding: 1.1rem 0;
+  padding: .5rem 0;
+  margin-bottom: 1em;
   border-top: 1px solid color-mix(in srgb, var(--blue) 18%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--blue) 18%, transparent);
 }
 
 .creaciones__filter {
   min-height: 2.5rem;
-  padding: 0.55rem 0.95rem;
-  border: 1px solid color-mix(in srgb, var(--blue) 24%, transparent);
+  white-space: nowrap;
+  font-style: italic;
+  padding: 10px 15px;
+  border: 1px solid #B3AFC4;
+  border-bottom: 3px solid #B3AFC4;
   border-radius: 999px;
   color: var(--blue);
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.2;
   cursor: pointer;
-  background: rgba(255, 255, 255, .6);
+  background: #fff;
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
@@ -82,15 +88,20 @@
 .creaciones__count {
   min-height: 1.75rem;
   padding: 0.55rem 0;
-  color: var(--black);
-  font-size: 0.85rem;
+  margin-bottom: -12px;
+  color: var(--blue);
+  font-size: .9rem;
+  font-weight: 600;
   line-height: 1.2;
   font-style: italic;
-  font-weight: 700;
+  font-family: var(--serif);
   width: 100px;
   background: var(--white);
   border-radius: 19px;
   text-align: center;
+  box-shadow: 5px 5px 10px color-mix(in srgb, var(--blue) 22%, transparent);
+  z-index: 3;
+  position: relative;
 }
 
 .creaciones__grid {
@@ -250,16 +261,6 @@
   .creaciones {
     padding-right: 1rem;
     padding-left: 1rem;
-  }
-
-  .creaciones__filters {
-    gap: 0.45rem;
-  }
-
-  .creaciones__filter {
-    padding-right: 0.75rem;
-    padding-left: 0.75rem;
-    font-size: 0.82rem;
   }
 
   .creaciones__grid {

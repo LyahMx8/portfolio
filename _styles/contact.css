@@ -57,7 +57,8 @@ body.contact-popup-open {
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .contact-overlay.is-open::before {
-  width: 500px;
+  max-width: 500px;
+  width: 100%;
 }
 .contact-overlay::after {
   content: "";

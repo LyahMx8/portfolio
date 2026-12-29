@@ -50,6 +50,9 @@
   background: color-mix(in srgb, var(--blue) 13%, transparent);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
+  transition:
+    top 1s ease,
+    left 1s ease;
 }
 .site-menu::before {
   content: "";
@@ -66,6 +69,8 @@
   background: url(../_media/columna.webp) no-repeat left center / auto 100%;
   width: 100%;
   left: 0;
+  transition: width 0.3s ease-in-out,
+              left 0.3s ease-in-out;
 }
 
 .site-menu-links {
@@ -95,11 +100,11 @@
   transform: translateX(0) scale(1);
   visibility: visible;
   padding: 46px 22px 26px;
+  background: url(../_media/layout.webp) no-repeat left center / 100% 108%;
   transition:
     opacity 0.24s ease-out,
     transform 0.34s cubic-bezier(0, 0, 0.2, 1),
     visibility 0s;
-      background: url(../_media/layout.webp) no-repeat left center / 100% 108%;
 }
 
 .page-menu {

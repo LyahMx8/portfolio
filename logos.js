@@ -2,7 +2,6 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-// Mapeo de tus marcas a su dominio oficial
 const marcas = {
   'northstar-bluescope': 'bluescope.com',
   'cemex': 'cemex.com',

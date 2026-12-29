@@ -21,10 +21,11 @@
   background-position: 50% 50%;
   background-repeat: no-repeat;
   pointer-events: none;
+  will-change: transform, filter;
 }
 
 .portada-fondo__1 { background-image: url("../_media/cover/1.webp"); z-index: 6; }
-.portada-fondo__2 { background-image: url("../_media/cover/2.webp"); z-index: 5; }
+.portada-fondo__2 { background-image: url("../_media/cover/2.webp"); z-index: 5; background-size: cover; }
 .portada-fondo__3 { background-image: url("../_media/cover/3.webp"); z-index: 4; }
 .portada-fondo__4 { background-image: url("../_media/cover/4.webp"); z-index: 3; }
 .portada-fondo__5 { background-image: url("../_media/cover/5.webp"); z-index: 2; }
@@ -202,11 +203,14 @@
   gap: 0.35rem;
   padding: 0.4rem 0.8rem;
   border-radius: 100px;
+  transition: all 0.25s ease;
+}
+.lang-btn span {
+  color: rgba(255, 255, 255, 0.8);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.8);
-  transition: all 0.25s ease;
+
 }
 
 .lang-flag {
@@ -232,14 +236,9 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* Ocultar banderas o ajustar espacio en pantallas muy pequeñas */
 @media (max-width: 480px) {
-  .lang-btn {
-    padding: 0.35rem 0.6rem;
-    font-size: 0.75rem;
-  }
   .lang-flag {
-    display: none; /* Simplifica en móvil */
+    display: none;
   }
 }
 
