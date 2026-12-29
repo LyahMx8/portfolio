@@ -52,7 +52,6 @@
   transform: rotate(-2deg);
 }
 
-
 .modal-sidebar {
   position: relative;
   display: flex;
@@ -75,7 +74,13 @@
   flex-direction: column;
   width: 100%;
   padding: 0 1rem 1.5rem;
-  background: linear-gradient( to bottom, #fbf1e6 0%, #fbf1e6 48%, rgba(251, 241, 230, 0.45) 92%, transparent 100% );
+  background: linear-gradient(
+    to bottom,
+    #fbf1e6 0%,
+    #fbf1e6 48%,
+    rgba(251, 241, 230, 0.45) 92%,
+    transparent 100%
+  );
 }
 
 .modal-brand img {
@@ -110,7 +115,7 @@
   display: block;
   margin-bottom: 0.35rem;
   font-family: var(--serif);
-  font-size: .8rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 7px;
@@ -121,6 +126,7 @@
   grid-template-rows: minmax(0, 1fr) auto;
   gap: 1.1rem;
   min-width: 0;
+  width: 100%;
   min-height: 0;
   padding: 0 1.8rem 1.6rem;
 }
@@ -188,7 +194,6 @@
 }
 .modal-project-link:hover {
   background: color-mix(in srgb, var(--blue) 12%, transparent);
-
 }
 
 .modal-feature {
@@ -344,10 +349,22 @@
     flex-direction: column;
   }
   
+  .modal-center {
+    margin-bottom: 20px;
+    margin-left: 20px;
+    align-self: start;
+    height: fit-content;
+  }
+  .modal-sidebar,
+  .modal-center {
+    flex-shrink: 0;
+    min-height: auto;
+    height: auto;
+  }
+
   .modal-sidebar {
     margin: 0;
-    height: 650px;
-    max-height: 650px;
+    height: 350px;
   }
 
   .modal-center {
@@ -355,11 +372,6 @@
     display: flex;
     flex-direction: column;
     padding: 1.1rem;
-  }
-
-  .modal-hero {
-    display: flex;
-    flex-direction: column;
   }
 
   .modal-details {
@@ -405,12 +417,18 @@
     flex-direction: row;
     justify-content: flex-end;
     align-items: center;
-    background: linear-gradient( to top, #fbf1e6 0%, #fbf1e6 48%, rgba(251, 241, 230, 0.45) 92%, transparent 100% );
-    }
+    background: linear-gradient(
+      to top,
+      #fbf1e6 0%,
+      #fbf1e6 48%,
+      rgba(251, 241, 230, 0.45) 92%,
+      transparent 100%
+    );
+  }
 
   .modal-brand img {
     width: 7rem;
-    height: 2.5rem;  
+    height: 2.5rem;
     object-position: left center;
   }
 
@@ -475,4 +493,142 @@
 
 .modal-details::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/** 
+* 
+* special-modal
+*
+**/
+
+/* Player a pantalla completa */
+.player-overlay[hidden] {
+  display: none;
+}
+.player-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 16px;
+  background: rgba(8, 7, 12, 0.74);
+  isolation: isolate;
+}
+.player-backdrop {
+  position: absolute;
+  z-index: -2;
+  inset: -35px;
+  background:
+    linear-gradient(rgba(10, 8, 15, 0.58), rgba(10, 8, 15, 0.78)),
+    url("./one-last-trip-cover.jpg") center / cover no-repeat,
+    radial-gradient(ellipse at center, #73516f, #171420 70%);
+  filter: blur(28px);
+  transform: scale(1.08);
+}
+.player-shell {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.player-toolbar {
+  display: flex;
+  width: min(100%, 1200px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.player-title {
+  overflow: hidden;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.player-actions {
+  display: flex;
+  gap: 8px;
+}
+.icon-button {
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: white;
+  background: rgba(24, 20, 31, 0.58);
+  backdrop-filter: blur(12px);
+}
+.game-frame-wrap {
+  width: min(calc(100vw - 32px), calc(70dvh * 16 / 9));
+  aspect-ratio: var(--game-ratio);
+  max-height: 70dvh;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: #050505;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.5);
+}
+.game-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #050505;
+}
+.player-hint {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.78rem;
+  text-align: center;
+}
+body.player-open {
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .page {
+    width: min(100% - 28px, 560px);
+  }
+
+  .modal-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-info {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .play-button {
+    width: 100%;
+  }
+  .player-overlay {
+    padding: 12px;
+  }
+  .player-shell {
+    gap: 12px;
+  }
+  .game-frame-wrap {
+    width: min(calc(100vw - 24px), calc(90dvh * 16 / 9));
+    max-height: 90dvh;
+  }
+  .player-toolbar {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }

@@ -79,12 +79,12 @@
     { category: "Webs y aplicaciones", src: "Captura.webp", folder: "Web/COZYCARRIGE", type: "image" },
     { category: "Webs y aplicaciones", src: "Captura2.webp", folder: "Web/COZYCARRIGE", type: "image" },
     
-    { category: "Motion graphics y grabación de video", type: "youtube", id: "VvyqaNpiQ44", title: "Pieza audiovisual 1" },
-    { category: "Motion graphics y grabación de video", type: "youtube", id: "t7cIGUmWTGo", title: "Pieza audiovisual 2" },
-    { category: "Motion graphics y grabación de video", type: "youtube", id: "IjbAZRg1Hcg", title: "Pieza audiovisual 3" },
-    { category: "Motion graphics y grabación de video", type: "youtube", id: "2vNZFpGo_kE", title: "Pieza audiovisual 4" },
-    { category: "Motion graphics y grabación de video", type: "youtube", id: "RNd6ZQHbxqg", title: "Pieza audiovisual 5" },
-    { category: "Motion graphics y grabación de video", type: "youtube", id: "txi2KugEZGg", title: "Pieza audiovisual 6" },
+    { category: "Video - Motion graphics", type: "youtube", id: "VvyqaNpiQ44", title: "Pieza audiovisual 1" },
+    { category: "Video - Motion graphics", type: "youtube", id: "t7cIGUmWTGo", title: "Pieza audiovisual 2" },
+    { category: "Video - Motion graphics", type: "youtube", id: "IjbAZRg1Hcg", title: "Pieza audiovisual 3" },
+    { category: "Video - Motion graphics", type: "youtube", id: "2vNZFpGo_kE", title: "Pieza audiovisual 4" },
+    { category: "Video - Motion graphics", type: "youtube", id: "RNd6ZQHbxqg", title: "Pieza audiovisual 5" },
+    { category: "Video - Motion graphics", type: "youtube", id: "txi2KugEZGg", title: "Pieza audiovisual 6" },
 
     { category: "Tutoriales", type: "youtube", id: "yTzGGvY-n4o", title: "Tutorial 1" },
     { category: "Tutoriales", type: "youtube", id: "i1XM0w_uu8s", title: "Tutorial 2" },
@@ -93,6 +93,7 @@
 
     { category: "Documentos", type: "document", src: "casa.pptx", title: "Casa" },
     { category: "Documentos", type: "document", src: "historia de terror.pdf", title: "Historia de terror" },
+    { category: "Videojuegos", type: "iframe", poster: "./_media/creaciones/Web/one-last-trip.png", title: "Juego de barcos 2D" },
   ];
 
   const section = document.getElementById("mis-obras");
@@ -177,6 +178,26 @@
         button.replaceWith(frame);
       }, { once: true });
 
+      media.appendChild(button);
+    } else if (work.type === "iframe") {
+      const button = document.createElement("button");
+      button.className = "creaciones__video-trigger";
+      button.id = "open-game";
+      button.type = "button";
+      button.setAttribute("aria-label", "Abrir " + work.title);
+      button.addEventListener("click", () => {
+        if (typeof window.openPlayer === "function") {
+          window.openPlayer();
+        }
+      });
+      
+      const thumbnail = document.createElement("img");
+      thumbnail.src = work.poster;
+      thumbnail.alt = work.title;
+      thumbnail.loading = "lazy";
+      thumbnail.decoding = "async";
+      
+      button.append(thumbnail);
       media.appendChild(button);
     } else if (work.type === "video") {
       const video = document.createElement("video");

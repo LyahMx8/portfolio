@@ -57,7 +57,8 @@ body.contact-popup-open {
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .contact-overlay.is-open::before {
-  width: 500px;
+  max-width: 500px;
+  width: 100%;
 }
 .contact-overlay::after {
   content: "";
@@ -346,8 +347,8 @@ body.contact-popup-open {
 }
 
 .contact-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px color-mix(in srgb, var(--lightblue) 27%, transparent);
+  transform: translateY(-2px) !important;
+  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--blue) 20%, transparent));
 }
 
 .contact-submit span {
@@ -381,8 +382,12 @@ body.contact-popup-open {
 }
 
 .contact-form-status[data-state="success"] {
-  color: var(--blue);
+  color: var(--white);
   font-weight: 600;
+  background: var(--lightblue);
+  padding: 3px 5px;
+  border-radius: 10px;
+  text-align: center;
 }
 
 @media (max-width: 680px) {

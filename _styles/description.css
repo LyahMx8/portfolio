@@ -263,10 +263,21 @@
     padding: 1rem 0 3.5rem;
   }
 
+  
+.book-content ul li {
+  margin-bottom: 10px;
+}
+
   .diary-return-index {bottom: 0;}
   
   .diary-index-link {
-    font-size: 1rem !important;
+    font-size: .9rem !important;
+    line-height: 1.1rem;
+  }
+
+  .book-content h2 {
+    font-size: 1.4rem;
+    line-height: 1.3em;
   }
 
   .book-content p {

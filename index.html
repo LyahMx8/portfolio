@@ -7,7 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" type="image/webp" href="./_media/favicon.ico" />
-    <link rel="stylesheet" rel="preconnect" href="./_styles/global-styles.css" />
+    <link
+      rel="stylesheet"
+      rel="preconnect"
+      href="./_styles/global-styles.css"
+    />
     <link
       rel="stylesheet"
       href="./_styles/cover.css"
@@ -163,7 +167,9 @@
         </a>
         <button class="site-menu__link" type="button" data-contact-open>
           <span class="site-menu__icon" aria-hidden="true">02</span>
-          <span class="site-menu__label" style="text-decoration: underline;">Contacto</span>
+          <span class="site-menu__label" style="text-decoration: underline"
+            >Contacto</span
+          >
         </button>
         <a class="site-menu__link" href="#sobre-mi">
           <span class="site-menu__icon" aria-hidden="true">03</span>
@@ -189,7 +195,7 @@
       <div class="lago lago-2"></div>
       <div class="lago lago-3"></div>
       <div class="lago lago-4"></div>
-      
+
       <div class="empresas-stage">
         <div class="hero-subtitle">
           <p class="hero-role">
@@ -202,7 +208,8 @@
             <span aria-hidden="true">·</span> Digital Experiences
           </p>
           <p class="hero-tagline">
-            Building things with technology<br> and creativity.
+            Building things with technology<br />
+            and creativity.
             <svg
               class="hero-heart"
               viewBox="0 0 24 24"
@@ -216,7 +223,7 @@
             </svg>
           </p>
         </div>
-        
+
         <section
           class="empresas"
           role="region"
@@ -887,8 +894,9 @@
                 </section>
 
                 <template x-for="company in experiences" :key="company.id">
-                  <section class="experience-filter-group"
-                      :class="{ 'experience-filter-company--active': selectedCompany === company.id }"
+                  <section
+                    class="experience-filter-group"
+                    :class="{ 'experience-filter-company--active': selectedCompany === company.id }"
                   >
                     <button
                       type="button"
@@ -1260,6 +1268,14 @@
           <button
             class="creaciones__filter"
             type="button"
+            data-category="Videojuegos"
+            aria-pressed="false"
+          >
+            Videojuegos
+          </button>
+          <button
+            class="creaciones__filter"
+            type="button"
             data-category="Logos"
             aria-pressed="false"
           >
@@ -1268,7 +1284,7 @@
           <button
             class="creaciones__filter"
             type="button"
-            data-category="Motion graphics y grabación de video"
+            data-category="Video - Motion graphics"
             aria-pressed="false"
           >
             Motion graphics y grabación de video
@@ -1306,7 +1322,7 @@
       </div>
     </section>
 
-        <div class="contact-overlay" id="contact-popup" aria-hidden="true">
+    <div class="contact-overlay" id="contact-popup" aria-hidden="true">
       <section
         class="contact-panel"
         role="dialog"
@@ -1609,6 +1625,49 @@
         </div>
       </section>
     </div>
+    
+    <section
+      class="player-overlay"
+      id="player"
+      role="dialog"
+      aria-modal="true"
+      aria-label="One Last Trip game player"
+      hidden
+    >
+      <div class="player-backdrop" aria-hidden="true"></div>
+      <div class="player-shell">
+        <div class="player-toolbar">
+          <div class="player-title">One Last Trip</div>
+          <div class="player-actions">
+            <button
+              class="icon-button"
+              id="fullscreen-game"
+              type="button"
+              aria-label="Pantalla completa"
+              title="Pantalla completa"
+            >
+              ⛶
+            </button>
+            <button
+              class="icon-button"
+              id="close-game"
+              type="button"
+              aria-label="Cerrar juego"
+              title="Cerrar"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="game-frame-wrap" id="game-frame-wrap">
+          <!-- El iframe se crea al abrir el player y se destruye al cerrarlo. -->
+        </div>
+        <p class="player-hint">
+          Presiona ESC para cerrar · Usa ⛶ para pantalla completa
+        </p>
+      </div>
+    </section>
 
     <canvas id="slashCanvas"></canvas>
 
@@ -1623,6 +1682,7 @@
     <script defer src="./_scripts/experience-app.js"></script>
     <script defer src="./_scripts/external/alpine.min.js"></script>
     <script defer src="./_scripts/creaciones.js"></script>
+    <script defer src="./_scripts/iframegame.js"></script>
     <script defer src="./_scripts/diary.js"></script>
     <script defer src="./_scripts/scripts.js"></script>
     <script defer src="./_scripts/cover-movement-effect.js"></script>

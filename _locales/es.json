@@ -1,0 +1,182 @@
+{
+    "meta": {
+        "title": "Lyah Motta ~ Portafolio"
+    },
+    "nav": {
+        "home": "01 Inicio",
+        "contact": "02 Contacto",
+        "about": "03 Sobre mí",
+        "projects": "04 Proyectos",
+        "experience": "05 Experiencia",
+        "works": "06 Mis obras"
+    },
+    "hero": {
+        "role": "— Software Developer —",
+        "tags": [
+            "Engineering",
+            "· Design",
+            "· Digital Experiences"
+        ],
+        "tagline_1": "Building things with technology",
+        "tagline_2": "and creativity."
+    },
+    "diary": {
+        "index_title": "Índice",
+        "index_items": [
+            "Mi historia",
+            "Formación profesional",
+            "Formación complementaria",
+            "Stack de tecnologías",
+            "Mis hobbies",
+            "Mis gathijos",
+            "Lo que me mueve y lo que construyo"
+        ],
+        "story_title": "Mi historia",
+        "story_p1": "Siempre fui un pequeño con una mente llena de curiosidad hacia todo lo que me rodeaba. Viví explorando y aprendiendo, soñando con construir cosas, las visualizaba en mi mente y agarraba cualquier objeto que encontrara para hacerlas realidad, así que con cartón y plástico hice robots, baterías, carros, instrumentos y todo lo que naciera con mi aburrimiento y cualquier cosa que encontrara. A veces hacía (hago) preguntas incómodas porque no soporto el elefante en la habitación, no lo hacía por juzgar aunque así se malinterpretaba, sino que mi curiosidad me impulsaba a saber más, entender más, conocer más y aprender más.",
+        "curiosity_title": "Curiosidad y aprendizaje",
+        "curiosity_p1": "Desde pequeña me interesé por la tecnología cuando toqué mi primer computador con Windows 98: descubrir PowerPoint, Word, Publisher y juegos que despertaban un interés diferente que casi se volvió una obsesión, lo que me llevó a estudiar Ingeniería de Software.",
+        "curiosity_p2": "En la escuela durante los últimos años aprendimos a restaurar imágenes antiguas, colorizarlas, hacer ediciones y efectos en Photoshop, mis primeros pasos en algo parecido a \"programar\" fue en AutoCAD creando edificios, apartamentos y estructuras con coordenadas e instrucciones, me encantaba blogger y creaba páginas y modificaba el código sin entenderlo solo analizando las palabras que decía en inglés. Tomé cursos de teatro, pintura, danza, break dance, liderazgo y música, todo lo que fuera arte me encantaba y aprender tantas maneras de comunicación y expresión abrieron mi mente. También hice cursos técnicos los sábados, donde comencé a aprender sobre mantenimiento de computadores, programación, bases de datos y diseño gráfico.",
+        "education_title": "Formación profesional",
+        "education_p1": "Mi formación no ha sido una línea recta, sino una suma de etapas que fueron dando forma a mi manera de pensar, diseñar y resolver problemas. Comencé mis estudios de Ingeniería de Software en la Universidad Manuela Beltrán, pero después de dos semestres decidí buscar una formación con una perspectiva tecnológica más amplia. Continué en la Universidad Empresarial de la Cámara de Comercio de Bogotá, donde cursé tres semestres y obtuve una beca que me brindaba la posibilidad de estudiar en la universidad internacional que quisiera, pero por diferentes circunstancias no pude aprovecharla y me vi obligada a aplazar mis estudios, luego llegó la pandemia, realicé mi transición de género y agarrar la autoestima suficiente para volver a salir a la calle luego de vivir encerrada durante tanto tiempo, me costó; ahora después de 4 años estoy de nuevo en el camino para convertirme en la profesional que mi niña interior deseó ser.",
+        "university_title": "Universidad y becas",
+        "university_items": [
+            "Software Engineering (En curso, 6.º semestre) | Fundación Universitaria Compensar",
+            "Software Engineering Foundation & Transfer Credits (2017 – 2021) | Uniempresarial — Completé 3 semestres de fundamentación en ingeniería de software. Obtuve una beca académica completa para estudiar en el exterior por excelencia académica."
+        ],
+        "technical_title": "Formación técnica",
+        "technical_items": [
+            "Técnico Profesional en Diseño Web y Multimedia (2016) | CET Colsubsidio AIRBUS",
+            "Técnico en Mantenimiento de Sistemas de Cómputo (2015) | Cenescala College",
+            "Técnico en Administración de Bases de Datos (2015) | Cenescala College"
+        ],
+        "complementary_title": "Formación complementaria",
+        "complementary_p1": "Gran parte de lo que sé, nació de las ganas de explorar por mi cuenta: cursos, prácticas, experimentos, documentación, herramientas nuevas y horas probando cómo funcionan las cosas por dentro.",
+        "complementary_p2": "Me gusta mezclar saberes técnicos, diseño, animación, metodologías ágiles y nuevas herramientas sin quedarme en una sola cajita. Cuando algo me llama la atención, me meto de lleno hasta entenderlo y hacerlo mío.",
+        "recent_courses_title": "Cursos recientes",
+        "recent_courses": [
+            "Java Programming | Oracle Academy (May. 2026)",
+            "Introduction to Cloud Infrastructure in Azure | Microsoft Learn (Oct. 2026)",
+            "2026 Aspire Leaders Program | Aspire Institute (Sep. 2026)",
+            "JAVA Fundamentals | Oracle Academy (Oct. 2025)",
+            "Database Design and Programming | Oracle Academy (Oct. 2025)"
+        ],
+        "extra_courses_title": "Cursos adicionales",
+        "extra_courses": [
+            "Certificación en Fundamentos de Scrum (SFC™) | SCRUMstudy (2021)",
+            "Angular avanzado: MEAN, JWT y animaciones | Udemy (2021)",
+            "Máster en Frameworks de JavaScript | Udemy (2020)",
+            "Introducción al desarrollo de videojuegos en Unity | Universidad de los Andes / Coursera (2018)",
+            "Modelado de productos en 3D y motion graphics After Effects y Cinema 4D | Autodesk / Naska Digital (2016)",
+            "Programación para todos - Python | Universidad de Michigan / Coursera (May. 2017)"
+        ],
+        "toolkit_title": "Mi kit de herramientas",
+        "toolkit": {
+            "dev": "🔹 Desarrollo y Tecnologías: PHP (nativo y Laravel), Angular (desde AngularJS hasta últimas versiones, RxJS), React, Node.js, NestJS, Express, JavaScript (ES6+), TypeScript, HTML5, CSS3 (Sass, Less, BEM), Java, .NET (Razor, Blazor), Ionic, Apache Cordova, jQuery.",
+            "db": "🔹 Bases de Datos y Datos: SQL y NoSQL, MySQL, MariaDB, TypeORM, MongoDB, GraphQL.",
+            "apis": "🔹 Servicios, APIs y Testing: REST, SOAP, GraphQL, WebSockets, JWT, Jest.",
+            "cms": "🔹 CMS, E-commerce y Repositorios: WordPress (plugins y administración), Joomla, Sitecore, Adobe Experience Manager (AEM), VTEX (Legacy e IO, MasterData), SAP CDC, Git.",
+            "cloud": "🔹 Cloud, Servidores y DevOps: Azure, Amazon Web Services (AWS), Firebase, RedHat, Apache, Unix, Linux, CloudBees, cPanel, Hostinger, GoDaddy, DreamHost.",
+            "design": "🔹 Diseño, Multimedia y 3D: Photoshop, After Effects, Illustrator, Premiere Pro, Figma, Blender, Cinema 4D, 3ds Max, Unity.",
+            "agile": "🔹 Ágil, Gestión y Herramientas Dev: Scrum, Kanban, Jira, Confluence, Notion, Trello, Webpack, Gulp, Google Tag Manager (GTM), VSCode, XAMPP, HeidySQL, Robo3T, Charles, herramientas de IA (Claude Code, Gemini, GPT, Cursor, Copilot, Ollama)."
+        },
+        "hobbies_title": "Hobbies y pasiones",
+        "hobbies_p1": "Cuando cierro el editor y dejo descansar las pantallas, aparece una parte de mí que busca movimiento, aire fresco, risas con amigos y mi energía de golden retriever que no se queda quieta por mucho tiempo.",
+        "riding_title": "Rodar, crear y disfrutar",
+        "riding_p1": "Me encanta salir a rodar en moto, sentir la pista del autódromo y acelerar sin tener que soltar el pedal y disfrutar el viento y los paisajes hermosos que dibuja este mundo. También me gusta subirme al skate aunque siento más el piso que la tabla, caminar por senderos donde la naturaleza baje el ruido del mundo, reírme con buenas comedias y perderme un rato en videojuegos, películas y series o en proyectos creativos que me inspiren. Cada plan me recarga de una forma distinta y me recuerda que la vida también se trata de disfrutar el trayecto.",
+        "cats_title": "Mis gathijos 🐾",
+        "cats_p1": "Hay un capítulo aparte para quienes llenan mi casa de ronroneos, miradas curiosas y compañía incondicional. Mis gathijos son parte de mi cotidianidad y de mi refugio emocional: los que me acompañan en madrugadas de código, en tardes tranquilas o cuando simplemente necesito bajar el ritmo.",
+        "exp_intro_title": "Mi experiencia profesional",
+        "exp_intro_p1": "A lo largo de mi carrera he trabajado en diversos proyectos, desde desarrollo web hasta integración de sistemas, migraciones, pasando por e-commerce, plataformas empresariales y soluciones para distintas industrias. Busco mejorar mis habilidades, aprender y hacer que la tecnología se sienta cercana, útil, segura y fluida.",
+        "drives_title": "Lo que me mueve y lo que construyo",
+        "drives_p1": "Si hay algo que atraviesa todo lo que hago -desde aquellos juguetes de cartón hasta los sistemas en los que trabajo hoy- es el impulso de transformar ideas en algo real que conecte, sume y tenga sentido.",
+        "drives_p2": "No me interesa solo que algo funcione; me importa cómo se siente, cómo acompaña a las personas y qué huella deja. Este diario es apenas un pedacito de ese camino: una mezcla de código, curiosidad, afecto y ganas de seguir descubriendo qué viene después.",
+        "thanks": "¡Gracias!"
+    },
+    "experience": {
+        "filter_all": "Todos",
+        "all_career": "Toda la trayectoria",
+        "all_years": "Ver todos los años y empresas",
+        "empty_state": "No se encontraron experiencias con estos filtros.",
+        "continue_to_works": "Continuar a mis obras",
+        "modal": {
+            "badge": "PROYECTO",
+            "explore_cta": "Explorar proyecto ↗",
+            "company": "EMPRESA",
+            "period": "PERIODO",
+            "location": "UBICACIÓN",
+            "role": "ROL",
+            "technologies": "TECNOLOGÍAS"
+        }
+    },
+    "works": {
+        "kicker": "Una selección de proyectos personales y académicos",
+        "title": "Mis obras",
+        "subtitle": "Fotografía, ilustración y experimentos visuales... un poco de lo que me apasiona.",
+        "categories": {
+            "all": "Todo",
+            "photography": "Fotografía",
+            "electronics": "Electrónica",
+            "illustration": "Ilustración",
+            "infographic": "Infografía",
+            "web_apps": "Webs y aplicaciones",
+            "logos": "Logos",
+            "motion_video": "Motion graphics y grabación de video",
+            "tutorials": "Tutoriales",
+            "others": "Otros"
+        },
+        "back_to_experience": "Volver a experiencias"
+    },
+    "contact": {
+        "kicker": "CONTACTO",
+        "title": "Cuéntame tu idea",
+        "subtitle": "Hablemos sobre tu próximo proyecto",
+        "topics": {
+            "hire": "💼 Quiero contratarte",
+            "project": "💡 Tengo un proyecto que quiero que hagamos",
+            "other": "Otros temas"
+        },
+        "form": {
+            "full_name": "Nombre completo",
+            "company": "Empresa (opcional)",
+            "email": "Correo electrónico",
+            "country_code": "Indicativo del país",
+            "phone": "Teléfono",
+            "description": "Descripción (máximo 500 caracteres)",
+            "link": "Enlace (opcional)",
+            "submit": "📩 Enviar mensaje"
+        },
+        "countries": {
+            "CO": "🏎🇨🇴 Colombia (+57)",
+            "US_CA": "🇺🇸 🇨🇦 Estados Unidos / Canadá (+1)",
+            "ES": "🇪🇸 España (+34)",
+            "MX": "🇲🇽 México (+52)",
+            "AR": "🇦🇷 Argentina (+54)",
+            "CL": "🇨🇱 Chile (+56)",
+            "PE": "🇵🇪 Perú (+51)",
+            "EC": "🇪🇨 Ecuador (+593)",
+            "VE": "🇻🇪 Venezuela (+58)",
+            "DE": "🇩🇪 Alemania (+49)",
+            "BO": "🇧🇴 Bolivia (+591)",
+            "BR": "🇧🇷 Brasil (+55)",
+            "CN": "🇨🇳 China (+86)",
+            "CR": "🇨🇷 Costa Rica (+506)",
+            "CU": "🇨🇺 Cuba (+53)",
+            "SV": "🇸🇻 El Salvador (+503)",
+            "FR": "🇫🇷 Francia (+33)",
+            "GT": "🇬🇹 Guatemala (+502)",
+            "HN": "🇭🇳 Honduras (+504)",
+            "IN": "🇮🇳 India (+91)",
+            "IT": "🇮🇹 Italia (+39)",
+            "JP": "🇯🇵 Japón (+81)",
+            "NI": "🇳🇮 Nicaragua (+505)",
+            "PA": "🇵🇦 Panamá (+507)",
+            "PY": "🇵🇾 Paraguay (+595)",
+            "PT": "🇵🇹 Portugal (+351)",
+            "PR": "🇵🇷 Puerto Rico (+1-787)",
+            "GB": "🇬🇧 Reino Unido (+44)",
+            "DO": "🇩🇴 República Dominicana (+1-809)",
+            "RU": "🇷🇺 Rusia (+7)",
+            "UY": "🇺🇾 Uruguay (+598)"
+        }
+    }
+}
